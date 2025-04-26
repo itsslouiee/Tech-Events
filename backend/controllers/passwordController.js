@@ -48,7 +48,7 @@ const sendOtp = async (req, res) => {
     }
 };
 
-//verifying OTP & changing the password 
+//verifying OTP 
 const verifyOtp = async (req, res) => {
     try {
         const {otp} = req.body;
