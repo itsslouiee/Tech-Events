@@ -32,7 +32,9 @@ const sendOtp = async (req, res) => {
         res.cookie('resetToken', token, { 
             httpOnly: true, 
             maxAge: 24 * 60 * 60 * 1000, // 24 hours
-            sameSite: 'strict'
+            sameSite: 'lax',
+            secure: process.env.NODE_ENV === 'production',
+            path: '/'
         });
 
         // Send OTP via email
@@ -140,6 +142,10 @@ const resetPassword = async (req, res) => {
         // Update password and clear OTP
         user.password = hashedPassword;
         await user.save();
+
+         // Clear the reset token cookie
+        res.clearCookie('resetToken');
+        
         res.json({ message: "Password reset successful" });
     } catch (error) {
         res.status(500).json({ 
@@ -150,7 +156,7 @@ const resetPassword = async (req, res) => {
 };
 
 
-// For forget password 
+// RESEND 
 const resendOtp = async (req, res) => {
   try {
     const token = req.cookies.resetToken;
@@ -185,6 +191,18 @@ const resendOtp = async (req, res) => {
       email,
       "New Password Reset OTP",
       `Your new verification code is: <strong>${otp}</strong>. This code will expire in 24 hours.`);
+
+     // Create a new JWT with the email
+    const newToken = jwt.sign({ email }, process.env.JWT_SECRET_KEY, { expiresIn: '24h' });
+    
+    // Update the cookie with the new token
+    res.cookie('resetToken', newToken, { 
+        httpOnly: true, 
+        maxAge: 24 * 60 * 60 * 1000, // 24 hours
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+        path: '/'
+    });
     
     return res.status(200).json({ 
       message: 'New OTP sent successfully' 

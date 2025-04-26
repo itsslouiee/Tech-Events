@@ -244,12 +244,13 @@ const login = async (req, res) => {
 
 //Logout of Organizer
 const logout = (req, res) => {
-
   try {
     res.cookie("accessToken", "", { 
-      httpOnly: true,  
-      sameSite: "Strict",
-      maxAge: 1
+      httpOnly: true, 
+      sameSite: "lax",  
+      secure: process.env.NODE_ENV === 'production',  
+      path: '/',
+      maxAge: 0 // Cookie expires immediately
     });
 
     res.status(200).json({ message: "Logged out successfully" });

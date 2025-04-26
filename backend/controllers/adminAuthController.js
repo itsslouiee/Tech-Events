@@ -48,13 +48,14 @@ const login = async (req, res) => {
 
 //Admin logout
 const logout = (req, res) => {
-
   try {
-    res.cookie("accessToken", "", { 
-      httpOnly: true,  // Prevents frontend JavaScript access
-      sameSite: "Strict", // CSRF Protection
-      maxAge: 1 // Cookie expires immediately
+    res.clearCookie("accessToken", { 
+      httpOnly: true, 
+      sameSite: "lax",  
+      secure: process.env.NODE_ENV === 'production',  
+      path: '/' 
     });
+    // No need for maxAge when using clearCookie()
 
     res.status(200).json({ message: "Logged out successfully" });
 
