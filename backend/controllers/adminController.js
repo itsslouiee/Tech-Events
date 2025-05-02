@@ -1,4 +1,5 @@
 const Organizer = require('../models/EventOrganizer');
+const Admin = require('../models/Admin');
 const sendEmail = require("../utils/sendEmail");
 const cloudinary = require("../config/cloudinary");
 const {extractPublicId} = require("../utils/uploadHelper");
@@ -171,12 +172,29 @@ const rejectRegistration = async (req, res) => {
     }
 };
 
+//fetch all admins
+const getAdmins = async (req, res) => {
+    try {
+        const admins = await Admin.find({}, 'name email profilePic _id');
+        
+        res.status(200).json({ 
+            message: 'Admins fetched successfully',
+            count: admins.length, 
+            admins: admins 
+        });
+    } catch (error) {
+        res.status(500).json({ 
+            message: "Failed to fetch admins", error: error.message });
+    }
+};
+
 
 module.exports = { approveRegistration,
  rejectRegistration,
  getPendingRegistrations,
  getApprovedOrganizers, 
- deleteOrganizer};
+ deleteOrganizer,
+ getAdmins};
 
 
 
