@@ -1,8 +1,6 @@
 //wagi is3a routes n crud fcts n events pr lorganisateur 
 const express = require("express");
 const router = express.Router();
-
-
 const { verifyToken, verifyOrganizer } = require("../middlewares/auth");
 const {
     createEvent,

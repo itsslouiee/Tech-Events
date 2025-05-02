@@ -7,6 +7,7 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const authRoutes = require("./routes/authRoutes");
 const organizerRoutes = require('./routes/organizerRoutes');
+const organizerEventRoutes = require('./routes/organizerEventRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const eventRoutes = require("./routes/eventRoutes");
 const mainRoutes = require("./routes/mainRoutes");

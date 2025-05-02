@@ -1,22 +1,19 @@
 const mongoose = require("mongoose");
 const Event = require("../models/Event");
 const EventOrganizer = require('../models/EventOrganizer');
+
 const getEventDetails = async (req, res) => {
     const { id } = req.params;
-
     // Vérifie si l'ID est un ObjectId valide
     if (!mongoose.Types.ObjectId.isValid(id)) {
         return res.status(400).json({ error: "Invalid event ID format" });
     }
-
     try {
         const event = await Event.findById(id)
             .populate('organizerId', 'organizationName email logo');
-
         if (!event) {
             return res.status(404).json({ error: "Événement non trouvé" });
         }
-
         res.json(event);
     } catch (error) {
         res.status(500).json({ error: error.message });
@@ -26,13 +23,11 @@ const getEventDetails = async (req, res) => {
 // Fonction getEventsByCategory
 const getEventsByCategory = async (req, res) => {
     const { category } = req.params;
-    
     try {
         const events = await Event.find({ 
             category: category,
             status: "approved" 
         }).populate('organizerId', 'organizationName logo');
-
         res.json({ success: true, data: events });
     } catch (error) {
         res.status(500).json({ success: false, error: "Erreur serveur" });
@@ -41,7 +36,6 @@ const getEventsByCategory = async (req, res) => {
 
 
 // Déclaration de la fonction
-
 const getApprovedEventsForAdmin = async (req, res) => {
   try {
     const { category } = req.query;
