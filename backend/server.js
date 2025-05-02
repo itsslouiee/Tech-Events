@@ -36,6 +36,16 @@ app.use("/organizer", organizerRoutes);
 app.use("/admin", adminRoutes);
 app.use("/event", eventRoutes);
 app.use("/main", mainRoutes);
+app.use('/organizer/events', organizerEventRoutes);
+
+// Ajoutez ce middleware APRÈS vos routes
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ 
+    success: false, 
+    error: process.env.NODE_ENV === 'development' ? err.message : 'Server error' 
+  });
+});
 
 // Testing the route
 app.get("/", (req, res) => {
