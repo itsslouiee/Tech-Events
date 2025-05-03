@@ -202,7 +202,6 @@ const getOrganizerEvents = async (req, res) => {
   try {
       const events = await Event.find({ organizerId: req.user.id })
                               .sort({ createdAt: -1 });
-
       res.status(200).json({
           success: true,
           count: events.length,
