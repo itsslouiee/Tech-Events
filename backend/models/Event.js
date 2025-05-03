@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 
 	
 const eventSchema = new mongoose.Schema({
-	eventName: { type: String, required: true },
+	eventName: {type: String, required: true},
     organizerId: { 
         type: mongoose.Schema.Types.ObjectId, 
         ref: 'EventOrganizer',
@@ -58,16 +58,16 @@ const eventSchema = new mongoose.Schema({
     amount: { type: Number, default: 0 },
 
  	locationType: { type: String, enum: ["Online", "Onsite"], required: true },
-    city: { type: String}, // Only needed if Onsite
+    city: { type: String, default: null}, // Only needed if Onsite
 
 	sponsoredBy: { type: [{ sponsorName: String, sponsorLogo: String }], default: [],_id: false },// an array of sponsor objects
 
-    eventLink: { type: String, required: true }, // Website or registration form
+    eventLink: { type: String, required: true}, // Website or registration form
 
     verificationDoc: {type: String, required: true},
 
     additionalInfo: { type: String }, // if they want to add anything
-    views: { type: Number, default: 0 },
+    views: { type: Number, default: 0},
     status: { 
         type: String, 
         enum: ["pending", "approved", "rejected"], 

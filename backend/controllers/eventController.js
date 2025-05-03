@@ -12,7 +12,7 @@ const getEventDetails = async (req, res) => {
         const event = await Event.findById(id)
             .populate('organizerId', 'organizationName email logo');
         if (!event) {
-            return res.status(404).json({ error: "Événement non trouvé" });
+            return res.status(404).json({ error: "Event not found" });
         }
         res.json(event);
     } catch (error) {
@@ -22,7 +22,7 @@ const getEventDetails = async (req, res) => {
 
 // Fonction getEventsByCategory
 const getEventsByCategory = async (req, res) => {
-    const { category } = req.params;
+    const {category} = req.params;
     try {
         const events = await Event.find({ 
             category: category,
@@ -38,7 +38,7 @@ const getEventsByCategory = async (req, res) => {
 // Déclaration de la fonction
 const getApprovedEventsForAdmin = async (req, res) => {
   try {
-    const { category } = req.query;
+    const {category} = req.query;
     
     // Construction du filtre
     const filter = { status: 'approved' };
@@ -69,7 +69,7 @@ const getApprovedEventsForAdmin = async (req, res) => {
     res.status(500).json({
       success: false,
       error: "Server error",
-      details: process.env.NODE_ENV === 'development' ? error.message : undefined
+      details: error.message
     });
   }
 };
@@ -109,7 +109,7 @@ const getPendingEventsForAdmin = async (req, res) => {
     res.status(500).json({
       success: false,
       error: "Server error",
-      details: process.env.NODE_ENV === 'development' ? error.message : undefined
+      details:error.message
     });
   }
 };
@@ -164,9 +164,7 @@ const getTimelineEvents = async (req, res) => {
     }
   };
 
-// 2. Nouvelles fonctions CRUD pour l'organisateur
-
-
+// Nouvelles fonctions CRUD pour l'organisateur
 const createEvent = async (req, res) => {
   try {
       const eventData = {
@@ -344,7 +342,7 @@ const getTrendingEvents = async (req, res) => {
     res.status(500).json({ error: "Server error" });
   }
 };
-// 3. Export final avec toutes les fonctions
+//export final avec toutes les fonctions
 module.exports = {
   getEventDetails,
   getEventsByCategory,

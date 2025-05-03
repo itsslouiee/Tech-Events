@@ -26,16 +26,15 @@ const trendingOrganizers = async (req, res) => {
 // see all organizers list with sorting option (Alph name, event count, views)
 const seeAllOrganizers = async (req, res) => {
   try {
-    const { sortBy = 'name' } = req.query; // Default: alphabetical
+    const {sortBy = 'name'} = req.query; //default by name
     
-    // Define sorting options
     const sortOptions = {
       name: { organizationName: 1 },       // A-Z
       views: { views: -1 },                // Highest views first
       events: { eventCount: -1 },          // Highest nbr of events first
     };
 
-    // Validate sortBy input
+    //validating sortBy input
     const isValidSort = Object.keys(sortOptions).includes(sortBy);
     const sortCriteria = isValidSort ? sortOptions[sortBy] : sortOptions.name;
 
@@ -73,9 +72,9 @@ const trendingEvents = async (req, res) => {
       name: event.eventName,
       eventLogo: event.logo, // Event logo
       organizerLogo: event.organizerId?.logo || null, // Organizer logo
-      deadline: event.deadline, // Raw date (frontend formats)
+      deadline: event.deadline,
       location: event.locationType === "Online" ? "Online" : event.city, // "Online" or city
-      prize: event.prizes[0] || null, // First prize only
+      prize: event.prizes[0] || null, // first prize only
     }));
 
     res.status(200).json({
@@ -94,27 +93,24 @@ const trendingEvents = async (req, res) => {
 //Latest events 
 const latestEvents = async (req, res) => {
   try {
-    // 1. Fetch approved events with future deadlines, sorted by deadline
     const events = await Event.find({ 
       status: "approved",
-      deadline: { $gte: new Date() } // Only events with open registration
+      deadline: { $gte: new Date() } //we are ordering them using DEADLINE
     })
-    .populate('organizerId', 'logo') // Only organizer logo
+    .populate('organizerId', 'logo') //organizer logo 
     .sort({ deadline: 1 }) // Soonest deadline first
-    .select('eventName logo deadline locationType city prizes') // ONLY these fields
+    .select('eventName logo deadline locationType city prizes')
     .lean();
 
-    // 2. Minimal response format
     const upcomingEvents = events.map(event => ({
       name: event.eventName,
       eventLogo: event.logo,
       organizerLogo: event.organizerId?.logo || null,
-      deadline: event.deadline, //frontend will handle the formats
+      deadline: event.deadline, //frontend will handle the formats here
       location: event.locationType === "Online" ? "Online" : event.city,
-      prize: event.prizes[0] || null // First prize only
+      prize: event.prizes[0] || null // first prize only
     }));
 
-    // 3. Send response
     res.json({
       success: true,
       events: upcomingEvents

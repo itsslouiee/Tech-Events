@@ -5,14 +5,7 @@ const {trackOrganizerViews} = require("../middlewares/viewsTracker");
 const {signup, login, logout, verifyEmail} = require('../controllers/organizerAuthController');
 const {changePassword } = require("../controllers/passwordController");
 const {deleteSubmittedEvent} = require("../controllers/submitEventController");
-const { 
-  getOrganizerProfile,
-  editIntro,
-  editAbout,
-  editOrgLogo,
-  deleteOrganizerProfile,
-  getPublicOrganizerProfile 
-} = require("../controllers/organizerController");
+const {getOrganizerProfile, editIntro, editAbout, editOrgLogo, deleteOrganizerProfile, getPublicOrganizerProfile } = require("../controllers/organizerController");
 const upload = require('../middlewares/upload'); // Importing multer setup
 
 // AUTH

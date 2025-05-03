@@ -40,6 +40,23 @@ const submitEvent = async (req, res) => {
       return res.status(400).json({ error: "Please fill in all required fields." });
     }
     
+    // Date validations
+    if (new Date(startDate) >= new Date(endDate)) {
+      return res.status(400).json({ error: "Start date must be before end date." });
+    }
+    if (new Date(deadline) >= new Date(startDate)) {
+      return res.status(400).json({ error: "Deadline must be before the event start date." });
+    }
+
+    // Location validation
+    if (locationType === "Onsite" && !city) {
+      return res.status(400).json({ error: "City is required for onsite events." });
+    }
+
+    //validating cost and amount
+    if (cost === "paying" && (amount === null || amount <= 0)) {
+     return res.status(400).json({ error: "Amount must be a positive number for paid events." });
+    }
 
     // not sure if this is correct
     const existingEvent = await Event.findOne({ eventName, organizerId: organizerId, startDate });
