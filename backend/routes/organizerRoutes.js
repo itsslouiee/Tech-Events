@@ -4,7 +4,7 @@ const {verifyToken, verifyOrganizer} = require('../middlewares/auth');
 const {trackOrganizerViews} = require("../middlewares/viewsTracker");
 const {signup, login, logout, verifyEmail} = require('../controllers/organizerAuthController');
 const {changePassword } = require("../controllers/passwordController");
-const { deleteSubmittedEvent } = require("../controllers/submitEventController");
+const {deleteSubmittedEvent} = require("../controllers/submitEventController");
 const { 
   getOrganizerProfile,
   editIntro,
