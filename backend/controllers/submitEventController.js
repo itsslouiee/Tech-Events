@@ -331,7 +331,7 @@ const editSubmittedEvent = async (req, res) => {
   }
 };
 
-const deleteSubmittedEvent = async (req, res) => {
+const cancelSubmittedEvent = async (req, res) => {
     try {
         const { eventId } = req.params;
         
@@ -451,7 +451,7 @@ if (deletedEvent.media?.length > 0) {
 
 
 
-module.exports = {submitEvent, editSubmittedEvent, deleteSubmittedEvent};
+module.exports = {submitEvent, editSubmittedEvent, cancelSubmittedEvent};
 
 
 

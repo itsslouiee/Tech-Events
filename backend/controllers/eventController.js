@@ -164,37 +164,6 @@ const getTimelineEvents = async (req, res) => {
     }
   };
 
-// Nouvelles fonctions CRUD pour l'organisateur
-const createEvent = async (req, res) => {
-  try {
-      const eventData = {
-          ...req.body,
-          organizerId: req.user.id,
-          status: "pending"
-      };
-
-      if (new Date(eventData.endDate) < new Date(eventData.startDate)) {
-          return res.status(400).json({ 
-              success: false, 
-              error: "La date de fin doit être après la date de début" 
-          });
-      }
-
-      const newEvent = new Event(eventData);
-      await newEvent.save();
-
-      res.status(201).json({
-          success: true,
-          message: "Événement créé avec succès",
-          data: newEvent
-      });
-  } catch (error) {
-      res.status(500).json({
-          success: false,
-          error: error.message
-      });
-  }
-};
 
 const getOrganizerEvents = async (req, res) => {
   try {
@@ -349,7 +318,6 @@ module.exports = {
   getPendingEventsForAdmin,
   getApprovedEventsForAdmin,
   getTimelineEvents,
-  createEvent,
   getOrganizerEvents,
   updateEvent,
   deleteEvent,

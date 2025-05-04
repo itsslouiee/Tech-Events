@@ -1,9 +1,10 @@
 const EventOrganizer = require("../models/EventOrganizer");
-const Event = require("../models/Event"); // Import ajouté
-const mongoose = require("mongoose");
+const Event = require("../models/Event");
 const cloudinary = require("../config/cloudinary");
 const { uploadToCloudinary } = require("../utils/uploadHelper");
 
+
+// i think we should do get about and get intro separated?
 exports.getOrganizerProfile = async (req, res) => {
   try {
     const organizer = await EventOrganizer.findById(req.user.id) // Fix: Changé ici

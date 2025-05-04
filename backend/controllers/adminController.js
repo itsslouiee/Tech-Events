@@ -1,4 +1,3 @@
-const mongoose = require('mongoose');
 const Organizer = require('../models/EventOrganizer');
 const Admin = require('../models/Admin');
 const Event = require('../models/Event');
@@ -27,7 +26,9 @@ const getPendingRegistrations = async (req, res) => {
 //fetch "approved" organizers
 const getApprovedOrganizers = async (req, res) => {
     try {
-        const approvedOrganizers = await Organizer.find({ status: "approved" });
+        const approvedOrganizers = await Organizer.find(
+            {status: "approved"}, 'logo organizationName email location updatedAt _id');
+
         res.status(200).json({ 
             message: 'Organizers fetched successfully',
             count: approvedOrganizers.length, 
