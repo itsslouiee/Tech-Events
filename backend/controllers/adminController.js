@@ -6,6 +6,8 @@ const cloudinary = require("../config/cloudinary");
 const {extractPublicId} = require("../utils/uploadHelper");
 const {approvalEmailTemplate, rejectionEmailTemplate, deletionEmailTemplate, eventApprovalEmailTemplate, eventRejectionEmailTemplate} = require('../utils/emailTemplate');
 
+//14 FCTS HERE(delete event needed+ delete event Email)
+
 //fetch "pending" registrations 
 const getPendingRegistrations = async (req, res) => {
     try {
@@ -141,7 +143,7 @@ const approveRegistration = async (req, res) => {
 
 // Reject Registration
 const rejectRegistration = async (req, res) => {
-    const { organizerId } = req.params;
+    const {organizerId} = req.params;
 
     try {
         const organizer = await Organizer.findOne({
@@ -191,6 +193,84 @@ const getAdmins = async (req, res) => {
     }
 };
 
+const getApprovedEvents= async (req, res) => {
+  try {
+    const {category} = req.query;
+    
+    // Construction du filtre
+    const filter = { status: 'approved' };
+    if (category) filter.category = { $regex: new RegExp(category, 'i') };
+
+    // Requête MongoDB
+    const events = await Event.find(filter)
+      .populate('organizerId', 'organizationName email')
+      .sort({ createdAt: -1 });
+
+    res.json({
+      success: true,
+      count: events.length,
+      data: events.map(event => ({
+        id: event._id,
+        name: event.eventName,
+        category: event.category,
+        status: event.status,
+        organizer: event.organizerId,
+        createdAt: event.createdAt,
+        startDate: event.startDate,
+        endDate: event.endDate
+      }))
+    });
+
+  } catch (error) {
+    console.error("[ADMIN] Error fetching approved events:", error);
+    res.status(500).json({
+      success: false,
+      error: "Server error",
+      details: error.message
+    });
+  }
+};
+
+const getPendingEvents= async (req, res) => {
+  try {
+    const { category } = req.query;
+    
+    // Construction du filtre
+    const filter = { status: 'pending' };
+    if (category) filter.category = { $regex: new RegExp(category, 'i') };
+
+    // Requête MongoDB
+    const events = await Event.find(filter)
+      .populate('organizerId', 'organizationName email')
+      .sort({ createdAt: -1 });
+
+    res.json({
+      success: true,
+      count: events.length,
+      data: events.map(event => ({
+        id: event._id,
+        name: event.eventName,
+        category: event.category,
+        status: event.status,
+        organizer: event.organizerId,
+        createdAt: event.createdAt,
+        startDate: event.startDate,
+        endDate: event.endDate,
+        description: event.description,
+        location: event.location
+      }))
+    });
+
+  } catch (error) {
+    console.error("[ADMIN] Error fetching pending events:", error);
+    res.status(500).json({
+      success: false,
+      error: "Server error",
+      details:error.message
+    });
+  }
+};
+
 // Approuver un événement 
 const approveEvent = async (req, res) => {
     // Validation de base
@@ -209,12 +289,11 @@ const approveEvent = async (req, res) => {
     }
 
     try {
-        // 1. Trouver l'événement avec sécurité
         const event = await Event.findById(req.body.id)
             .populate({
                 path: 'organizerId',
                 select: 'email organizationName',
-                model: 'Organizer' // Spécification explicite du modèle
+                model: 'Organizer'
             })
             .lean();
 
@@ -225,7 +304,6 @@ const approveEvent = async (req, res) => {
             });
         }
 
-        // 2. Vérifier que l'organisateur existe
         if (!event.organizerId) {
             return res.status(400).json({ 
                 success: false,
@@ -233,14 +311,12 @@ const approveEvent = async (req, res) => {
             });
         }
 
-        // 3. Mettre à jour le statut (opération atomique)
         const updatedEvent = await Event.findByIdAndUpdate(
             req.body.id,
             { $set: { status: "approved" } },
             { new: true }
         );
 
-        // 4. Incrémenter le compteur de l'organisateur
         let updatedOrganizer;
         try {
             updatedOrganizer = await Organizer.findByIdAndUpdate(
@@ -250,10 +326,7 @@ const approveEvent = async (req, res) => {
             );
         } catch (organizerError) {
             console.error("Erreur mise à jour organisateur:", organizerError);
-            // On continue même si ça échoue
         }
-
-        // 5. Envoyer l'email (ne pas bloquer si échec)
         try {
             await sendEmail(
                 event.organizerId.email,
@@ -264,7 +337,6 @@ const approveEvent = async (req, res) => {
             console.error("Erreur envoi email:", emailError);
         }
 
-        // Réponse réussie
         return res.json({
             success: true,
             message: "Événement approuvé avec succès",
@@ -291,7 +363,7 @@ const approveEvent = async (req, res) => {
 
 // Rejeter un événement
 const rejectEvent = async (req, res) => {
-    // Validation
+
     if (!req.body?.id) {
         return res.status(400).json({ 
             success: false,
@@ -307,7 +379,6 @@ const rejectEvent = async (req, res) => {
     }
 
     try {
-        // 1. Récupérer l'événement avec son organisateur
         const event = await Event.findById(req.body.id)
             .populate({
                 path: 'organizerId',
@@ -322,8 +393,7 @@ const rejectEvent = async (req, res) => {
                 error: "Événement non trouvé" 
             });
         }
-
-        // 2. Envoyer l'email de rejet 
+ 
         if (event.organizerId?.email) {
             try {
                 await sendEmail(
@@ -333,10 +403,8 @@ const rejectEvent = async (req, res) => {
                 );
             } catch (emailError) {
                 console.error("Erreur envoi email de rejet:", emailError);
-            }
-        }
+            }}
 
-        // 3. Supprimer l’événement
         const result = await Event.deleteOne({ _id: req.body.id });
 
         if (result.deletedCount === 0) {
@@ -370,6 +438,8 @@ module.exports = { approveRegistration,
  getApprovedOrganizers, 
  deleteOrganizer,
  getAdmins,
+ getPendingEvents,
+ getApprovedEvents,
  approveEvent,
  rejectEvent};
 

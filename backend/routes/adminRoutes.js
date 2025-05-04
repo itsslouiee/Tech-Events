@@ -3,12 +3,10 @@ const router = express.Router();
 const {verifyToken, verifyAdmin} = require('../middlewares/auth');
 const {changePassword} = require("../controllers/passwordController");
 const {login, logout} = require('../controllers/adminAuthController');
-const {approveEvent, rejectEvent} = require("../controllers/adminController");
-const {getEventDetails} = require("../controllers/eventController");
-const {getPendingEventsForAdmin } = require("../controllers/eventController");
-const {getApprovedEventsForAdmin } = require("../controllers/eventController");
 const {approveRegistration, rejectRegistration, getPendingRegistrations, getApprovedOrganizers, deleteOrganizer, getAdmins} = require('../controllers/adminController');
+const {approveEvent, rejectEvent, getApprovedEvents, getPendingEvents} = require("../controllers/adminController");
 
+//DELETE EVENT BY ADMIN NEEDED
 //admin auth routes
 router.post('/login', login);
 router.post('/logout', verifyToken, verifyAdmin, logout);
@@ -32,9 +30,13 @@ router.get("/admins", verifyToken, verifyAdmin, getAdmins);
 //change password 
 router.put('/changepassword',verifyToken, verifyAdmin, changePassword);
 
-router.get("/Pending-events", verifyToken, verifyAdmin, getPendingEventsForAdmin);// Liste tous pour admin
-router.get("/Approved-events", verifyToken, verifyAdmin, getApprovedEventsForAdmin);// Liste tous pour admin
-router.get('/events/:id', getEventDetails); // Détail par ID pr tt l monde 
+//fetch "pending" event submissions
+router.get("/pending-events", verifyToken, verifyAdmin, getPendingEvents);
+
+//fetch "approved" events
+router.get("/approved-events", verifyToken, verifyAdmin, getApprovedEvents);
+
+//approve/reject event submission
 router.post('/approve-Event', verifyToken, verifyAdmin, approveEvent);
 router.post('/reject-Event', verifyToken, verifyAdmin, rejectEvent);
 
