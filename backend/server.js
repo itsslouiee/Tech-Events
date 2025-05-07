@@ -7,10 +7,10 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const authRoutes = require("./routes/authRoutes");
 const organizerRoutes = require('./routes/organizerRoutes');
-const organizerEventRoutes = require('./routes/organizerEventRoutes');
 const adminRoutes = require('./routes/adminRoutes');
-const eventRoutes = require("./routes/eventRoutes");
+const submitEventRoutes = require("./routes/submitEventRoutes");
 const mainRoutes = require("./routes/mainRoutes");
+const publicRoutes = require("./routes/publicRoutes");
 
 require("dotenv").config();
 
@@ -35,11 +35,11 @@ app.use(cors({
 app.use("/auth", authRoutes);
 app.use("/organizer", organizerRoutes);
 app.use("/admin", adminRoutes);
-app.use("/event", eventRoutes);
+app.use("/event", submitEventRoutes);
 app.use("/main", mainRoutes);
-app.use('/organizer/events', organizerEventRoutes);
+app.use("/public", publicRoutes)
 
-// Ajoutez ce middleware APRÈS vos routes
+
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({ 

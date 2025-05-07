@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const EventOrganizer = require("../models/EventOrganizer");
 const Event = require("../models/Event");
 const cloudinary = require("../config/cloudinary");
@@ -26,7 +27,7 @@ exports.getOrganizerProfile = async (req, res) => {
     });
   }
 };
-//
+
 
 exports.editIntro = async (req, res) => {
   try {
@@ -77,6 +78,52 @@ exports.editAbout = async (req, res) => {
   }
 };
 
+exports.editOrgLogo = async (req, res) => {
+  try {
+    
+    // Check if file exists in request
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        error: 'No logo file uploaded'
+      });
+    }
+    
+    // Validate image type
+    const isImage = req.file.mimetype.startsWith('image/'); 
+    if (!isImage) {
+      return res.status(400).json({
+        success: false,
+        error: 'Only image files are allowed'
+      });
+    }
+    
+    // Upload to cloud storage
+    const logoUrl = await uploadToCloudinary(req.file, "TechEvents/Orglogos", "image");
+    
+    // Update organizer in DB
+    const organizer = await EventOrganizer.findByIdAndUpdate(
+      req.user.id,
+      { logo: logoUrl },
+      { new: true }
+    );
+    
+    // Return success response
+    return res.status(200).json({
+      success: true,
+      data: { logo: logoUrl },
+      message: 'Logo updated successfully'
+    });
+    
+  } catch (err) {
+    return res.status(500).json({ 
+      success: false, 
+      error: 'Error changing logo', 
+      message: err.message 
+    });
+  }
+};
+
 exports.deleteOrganizerProfile = async (req, res) => {
   try {
     await EventOrganizer.findByIdAndDelete(req.user.id); // Fix: Changé ici
@@ -94,8 +141,8 @@ exports.deleteOrganizerProfile = async (req, res) => {
     });
   }
 };
-// les visiteur ad wayin le profil n l`organisateur 
 
+// les visiteur ad wayin le profil n l`organisateur 
 exports.getPublicOrganizerProfile = async (req, res) => {
   try {
     const { id } = req.params;
@@ -107,7 +154,6 @@ exports.getPublicOrganizerProfile = async (req, res) => {
         error: "ID d'organisateur invalide" 
       });
     }
-
     // 2. Récupération de l'organisateur approuvé
     const organizer = await EventOrganizer.findOne({
       _id: id,
@@ -164,50 +210,6 @@ exports.getPublicOrganizerProfile = async (req, res) => {
   }
 };
 
-exports.editOrgLogo = async (req, res) => {
-  try {
-    
-    // Check if file exists in request
-    if (!req.file) {
-      return res.status(400).json({
-        success: false,
-        error: 'No logo file uploaded'
-      });
-    }
-    
-    // Validate image type
-    const isImage = req.file.mimetype.startsWith('image/'); 
-    if (!isImage) {
-      return res.status(400).json({
-        success: false,
-        error: 'Only image files are allowed'
-      });
-    }
-    
-    // Upload to cloud storage
-    const logoUrl = await uploadToCloudinary(req.file, "TechEvents/Orglogos", "image");
-    
-    // Update organizer in DB
-    const organizer = await EventOrganizer.findByIdAndUpdate(
-      req.user.id,
-      { logo: logoUrl },
-      { new: true }
-    );
-    
-    // Return success response
-    return res.status(200).json({
-      success: true,
-      data: { logo: logoUrl },
-      message: 'Logo updated successfully'
-    });
-    
-  } catch (err) {
-    return res.status(500).json({ 
-      success: false, 
-      error: 'Error changing logo', 
-      message: err.message 
-    });
-  }
-};
+
 
    

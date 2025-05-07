@@ -20,7 +20,7 @@ const getEventDetails = async (req, res) => {
     }
 };
 
-// Fonction getEventsByCategory
+//t3 front handles it ig?
 const getEventsByCategory = async (req, res) => {
     const {category} = req.params;
     try {
@@ -55,8 +55,8 @@ const getOrganizerEvents = async (req, res) => {
 
 const deleteEvent = async (req, res) => {
   try {
-      const { id } = req.params;
-
+      const {id} = req.params;
+      
       // 1. Supprimer l'événement s'il appartient à l'organisateur connecté
       const event = await Event.findOneAndDelete({ 
           _id: id, 
@@ -69,7 +69,6 @@ const deleteEvent = async (req, res) => {
               error: "Événement non trouvé ou non autorisé" 
           });
       }
-
       // 2. Décrémenter le compteur de l'organisateur
       try {
           await EventOrganizer.findByIdAndUpdate(

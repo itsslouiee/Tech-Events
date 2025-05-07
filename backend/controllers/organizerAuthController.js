@@ -7,9 +7,6 @@ const Organizer = require('../models/EventOrganizer');
 //SignUp of Organizer
 const signup = async (req, res) => {
   try {
-    // console.log("Request Body:", req.body); 
-    // console.log("Uploaded File:", req.file);// just to see where the error was 
-
     const { organizationName, email, password, confirmPassword, location } = req.body;
     const verificationDoc = req.file;
     const isImage = verificationDoc.mimetype.startsWith('image/'); 
@@ -259,7 +256,5 @@ const logout = (req, res) => {
     res.status(500).json({ error: "An error occurred while logging out.", message: err.message });
   }
 };
-
-
 
 module.exports = {signup, login, logout, verifyEmail};
