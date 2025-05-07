@@ -3,21 +3,53 @@ const Event = require("../models/Event");
 const EventOrganizer = require('../models/EventOrganizer');
 
 const getEventDetails = async (req, res) => {
-    const { id } = req.params;
-    // Vérifie si l'ID est un ObjectId valide
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-        return res.status(400).json({ error: "Invalid event ID format" });
-    }
-    try {
-        const event = await Event.findById(id)
-            .populate('organizerId', 'organizationName email logo');
-        if (!event) {
-            return res.status(404).json({ error: "Event not found" });
-        }
-        res.json(event);
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ error: "Invalid event ID format" });
+  }
+
+  try {
+      const event = await Event.findById(id)
+          .populate('organizerId', 'organizationName logo');
+
+      if (!event) {
+          return res.status(404).json({ error: "Event not found" });
+      }
+
+      // Return raw data without formatting
+      const response = {
+          basicInfo: {
+              title: event.eventName,
+              organizer: event.organizerId.organizationName,
+              organizerLogo: event.organizerId.logo,
+              eventLogo: event.logo,
+              startDate: event.startDate,
+              endDate: event.endDate
+          },
+          details: {
+              description: event.description,
+              category: event.category,
+              techField: event.techField,
+              locationType: event.locationType,
+              city: event.city
+          },
+          registration: {
+              deadline: event.deadline,
+              cost: event.cost,
+              amount: event.amount,
+              link: event.eventLink
+          },
+          prizes: event.prizes, // Raw array of prize strings
+          sponsors: event.sponsoredBy, // Raw sponsor objects
+          additionalInfo: event.additionalInfo,
+          status: event.status
+      };
+
+      res.json(response);
+  } catch (error) {
+      res.status(500).json({ error: error.message });
+  }
 };
 
 //t3 front handles it ig?
