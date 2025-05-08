@@ -123,4 +123,54 @@ const latestEvents = async (req, res) => {
     });
   }
 };
-module.exports = { trendingOrganizers, trendingEvents, latestEvents, seeAllOrganizers};
+
+const getAllEvents = async (req, res) => {
+  try {
+    const { sortBy = 'views' } = req.query; // default 
+
+    const sortOptions = {
+      views: { views: -1},   
+      deadline: { deadline: -1},
+    };
+
+    // goes to views if invalid sortBy
+    const sortKey = sortOptions[sortBy] ? sortBy : 'views';
+    const sortCriteria = sortOptions[sortKey];
+
+    const events = await Event.find({ status: 'approved' })
+      .populate('organizerId', 'logo')
+      .sort(sortCriteria)
+      .select('eventName logo deadline locationType city prizes startDate endDate views category techField')
+      .lean();
+
+    // Format response (exclude views unless needed)
+    const formattedEvents = events.map(event => ({
+      name: event.eventName,
+      eventLogo: event.logo,
+      organizerLogo: event.organizerId?.logo || null,
+      deadline: event.deadline,
+      location: event.locationType === "Online" ? "Online" : event.city,
+      prize: event.prizes[0] || null,
+      startDate: event.startDate,
+      endDate: event.endDate,
+      category: event.category,
+      techField: event.techField
+    }));
+
+    res.status(200).json({
+      success: true,
+      count: formattedEvents.length,
+      events: formattedEvents,
+      sortBy: sortKey // returns the used sort method
+    });
+
+  } catch (error) {
+    console.error('Error fetching events:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch events'
+    });
+  }
+};
+
+module.exports = { trendingOrganizers, trendingEvents, latestEvents, seeAllOrganizers, getAllEvents};
