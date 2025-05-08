@@ -28,6 +28,144 @@ exports.getOrganizerProfile = async (req, res) => {
   }
 };
 
+// les visiteur ad wayin le profil n l`organisateur 
+// to get the intro part of the profile
+exports.getInfoBase = async (req, res) => {
+  try {
+      // Récupère l'organisateur 
+      const organizer = await EventOrganizer.findById(req.params.id)
+          .select('organizationName email location logo');
+
+      if (!organizer) {
+          return res.status(404).json({ error: "Organisateur non trouvé" });
+      }
+
+      
+      res.json({
+          organizationName: organizer.organizationName,
+          email: organizer.email,
+          location: organizer.location,
+          logo: organizer.logo
+      });
+  } catch (error) {
+      res.status(500).json({ error: error.message });
+  }
+};
+
+// tagi just ad arr les evnmts n l´organisateur
+// posted events 
+exports.getEventsOrganizer = async (req, res) => {
+  try {
+      const organizerId = req.params.id;
+
+      if (!mongoose.Types.ObjectId.isValid(organizerId)) {
+          return res.status(400).json({ error: "ID d'organisateur invalide" });
+      }
+
+      const events = await Event.find({ organizerId })
+          .populate('organizerId', 'logo') // Pour le logo de l'organisateur
+          .select('eventName logo startDate deadline location prizes')
+          .sort({ startDate: 1 });
+
+      
+      const formattedEvents = events.map(event => ({
+          eventName: event.eventName,
+          eventLogo: event.logo,
+          organizerLogo: event.organizerId.logo,
+          date: event.startDate,
+          deadline: event.deadline,
+          location: event.location,
+          prize: event.prizes[0] 
+      }));
+
+      res.json({
+          success: true,
+          data: formattedEvents
+      });
+
+  } catch (error) {
+      res.status(500).json({ 
+          success: false, 
+          error: "Erreur lors de la récupération des événements" 
+      });
+  }
+};
+
+//get submitted events of the organizer
+exports.getOrganizerSubEv = async (req, res) => {
+  try {
+      // Récupère l'ID de l'organisateur connecté
+      const organizerId = req.user.id;
+
+      // Vérifie que l'ID est valide
+      if (!mongoose.Types.ObjectId.isValid(organizerId)) {
+          return res.status(400).json({ 
+              success: false, 
+              error: "ID d'organisateur invalide" 
+          });
+      }
+
+      // Récupère l'organisateur et ses événements
+      const organizer = await EventOrganizer.findById(organizerId)
+          .select('organizationName email');
+      
+      const events = await Event.find({ organizerId })
+          .select('eventName category status');
+
+      if (!organizer) {
+          return res.status(404).json({ 
+              success: false, 
+              error: "Organisateur non trouvé" 
+          });
+      }
+      const response = {
+          organizer: {
+              name: organizer.organizationName,
+              email: organizer.email
+          },
+          events: events.map(event => ({
+              name: event.eventName,
+              category: event.category,
+              status: event.status
+          }))
+      };
+
+      res.json({
+          success: true,
+          data: response
+      });
+
+  } catch (error) {
+      res.status(500).json({ 
+          success: false, 
+          error: error.message 
+      });
+  }
+};
+
+//get about part of the profile
+exports.getAboutOrg = async (req, res) => {
+  try {
+      const organizer = await EventOrganizer.findById(req.params.id)
+          .select('description email contacts.phone website socialMedia');
+
+      if (!organizer) {
+          return res.status(404).json({ error: "Organizer not found" });
+      }
+
+      res.json({
+          description: organizer.description,
+          email: organizer.email,
+          phone: organizer.contacts?.phone,
+          website: organizer.website,
+          socialMedia: organizer.socialMedia
+      });
+
+  } catch (error) {
+      res.status(500).json({ error: error.message });
+  }
+};
+
 
 exports.editIntro = async (req, res) => {
   try {

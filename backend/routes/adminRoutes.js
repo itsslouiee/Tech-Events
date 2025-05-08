@@ -33,14 +33,14 @@ router.get("/admins", verifyToken, verifyAdmin, getAdmins);
 router.put('/changepassword',verifyToken, verifyAdmin, changePassword);
 
 //fetch "pending" event submissions
-router.get("/pending-events", verifyToken, verifyAdmin, getPendingEvents);
+router.get("/events/pending", verifyToken, verifyAdmin, getPendingEvents);
 
 //fetch "approved" events
-router.get("/approved-events", verifyToken, verifyAdmin, getApprovedEvents);
+router.get("/events/approved", verifyToken, verifyAdmin, getApprovedEvents);
 
 //approve/reject event submission
-router.post('/approve-event', verifyToken, verifyAdmin, approveEvent);
-router.post('/reject-event', verifyToken, verifyAdmin, rejectEvent);
+router.post('/approve-event/:eventId', verifyToken, verifyAdmin, approveEvent);
+router.post('/reject-event/:eventId', verifyToken, verifyAdmin, rejectEvent);
 
 // delete event by admin
 router.delete("/delete-event/:id", verifyToken, verifyAdmin, deleteEvent);

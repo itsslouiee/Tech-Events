@@ -193,83 +193,47 @@ const getAdmins = async (req, res) => {
     }
 };
 
-const getApprovedEvents= async (req, res) => {
-  try {
-    const {category} = req.query;
-    
-    // Construction du filtre
-    const filter = { status: 'approved' };
-    if (category) filter.category = { $regex: new RegExp(category, 'i') };
 
-    // Requête MongoDB
-    const events = await Event.find(filter)
-      .populate('organizerId', 'organizationName email')
-      .sort({ createdAt: -1 });
+const getPendingEvents = async (req, res) => {
+    try {
+        const pendingEvents = await Event.find({ status: 'pending' })
+            .populate('organizerId', 'organizationName email')
+            .select('eventName   category organizerId');
 
-    res.json({
-      success: true,
-      count: events.length,
-      data: events.map(event => ({
-        id: event._id,
-        name: event.eventName,
-        category: event.category,
-        status: event.status,
-        organizer: event.organizerId,
-        createdAt: event.createdAt,
-        startDate: event.startDate,
-        endDate: event.endDate
-      }))
-    });
-
-  } catch (error) {
-    console.error("[ADMIN] Error fetching approved events:", error);
-    res.status(500).json({
-      success: false,
-      error: "Server error",
-      details: error.message
-    });
-  }
+        res.json({
+            success: true,
+            count: pendingEvents.length,
+            data: pendingEvents
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
 };
 
-const getPendingEvents= async (req, res) => {
-  try {
-    const {category} = req.query;
-    
-    // Construction du filtre
-    const filter = { status: 'pending' };
-    if (category) filter.category = { $regex: new RegExp(category, 'i') };
+const getApprovedEvents = async (req, res) => {
+    try {
+        
+        const approvedEvents = await Event.find({ status: 'approved' })
+            .populate('organizerId', 'organizationName email logo')
+            .select('eventName   category  logo');
 
-    // Requête MongoDB
-    const events = await Event.find(filter)
-      .populate('organizerId', 'organizationName email')
-      .sort({ createdAt: -1 });
-
-    res.json({
-      success: true,
-      count: events.length,
-      data: events.map(event => ({
-        id: event._id,
-        name: event.eventName,
-        category: event.category,
-        status: event.status,
-        organizer: event.organizerId,
-        createdAt: event.createdAt,
-        startDate: event.startDate,
-        endDate: event.endDate,
-        description: event.description,
-        location: event.location
-      }))
-    });
-
-  } catch (error) {
-    console.error("[ADMIN] Error fetching pending events:", error);
-    res.status(500).json({
-      success: false,
-      error: "Server error",
-      details:error.message
-    });
-  }
+        res.json({
+            success: true,
+            count: approvedEvents.length,
+            data: approvedEvents
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            error: "Failed to fetch approved events"
+        });
+    }
 };
+
+
 
 // Approuver un événement 
 const approveEvent = async (req, res) => {

@@ -8,7 +8,6 @@ const getEventDetails = async (req, res) => {
   if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({ error: "Invalid event ID format" });
   }
-
   try {
       const event = await Event.findById(id)
           .populate('organizerId', 'organizationName logo');
@@ -52,7 +51,7 @@ const getEventDetails = async (req, res) => {
   }
 };
 
-//t3 front handles it ig?
+
 const getEventsByCategory = async (req, res) => {
     const {category} = req.params;
     try {
@@ -88,7 +87,7 @@ const getOrganizerEvents = async (req, res) => {
 const deleteEvent = async (req, res) => {
   try {
       const {id} = req.params;
-      
+
       // 1. Supprimer l'événement s'il appartient à l'organisateur connecté
       const event = await Event.findOneAndDelete({ 
           _id: id, 

@@ -64,7 +64,7 @@ const trendingEvents = async (req, res) => {
       .populate('organizerId', 'logo')
       .sort({ views: -1 })
       .limit(6)
-      .select('eventName logo deadline locationType city prizes')
+      .select('eventName logo deadline locationType city prizes startDate endDate')
       .lean();
 
     //processing
@@ -99,7 +99,7 @@ const latestEvents = async (req, res) => {
     })
     .populate('organizerId', 'logo') //organizer logo 
     .sort({ deadline: 1 }) // Soonest deadline first
-    .select('eventName logo deadline locationType city prizes')
+    .select('eventName logo deadline locationType city prizes startDate endDate')
     .lean();
 
     const upcomingEvents = events.map(event => ({

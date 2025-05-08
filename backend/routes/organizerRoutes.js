@@ -3,7 +3,7 @@ const router = express.Router();
 const {verifyToken, verifyOrganizer} = require('../middlewares/auth');
 const {signup, login, logout, verifyEmail} = require('../controllers/organizerAuthController');
 const {changePassword } = require("../controllers/passwordController");
-const {getOrganizerProfile, editIntro, editAbout, editOrgLogo, deleteOrganizerProfile} = require("../controllers/organizerController");
+const {getOrganizerProfile, getInfoBase, getEventsOrganizer, getOrganizerSubEv, getAboutOrg, editIntro, editAbout, editOrgLogo, deleteOrganizerProfile} = require("../controllers/organizerController");
 const upload = require('../middlewares/upload'); // Importing multer setup
 const {getEventDetails, getOrganizerEvents, getEventsByCategory, deleteEvent} = require("../controllers/eventController");
 
@@ -19,8 +19,16 @@ router.post('/logout', verifyToken, verifyOrganizer, logout);
 //Change password 
 router.put('/changepassword',verifyToken, verifyOrganizer, changePassword);
 
-// geting the profile info
+// getting the profile info (old fct)
 router.get("/profile", verifyToken, verifyOrganizer, getOrganizerProfile);
+
+// get profile fcts separated (new fct)
+router.get('/:id/info-base',getInfoBase); 
+router.get('/:id/events',getEventsOrganizer);
+router.get('/:id/about',getAboutOrg);
+router.get('/profile/submitted-events', verifyToken, verifyOrganizer, getOrganizerSubEv);
+
+
 
 // getting posted events
 router.get("/events", verifyToken, verifyOrganizer, getOrganizerEvents);
