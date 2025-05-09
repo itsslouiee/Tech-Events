@@ -41,10 +41,10 @@ const submitEvent = async (req, res) => {
     }
     
     // Date validations
-    if (new Date(startDate) >= new Date(endDate)) {
+    if (new Date(startDate) > new Date(endDate)) {
       return res.status(400).json({ error: "Start date must be before end date." });
     }
-    if (new Date(deadline) >= new Date(startDate)) {
+    if (new Date(deadline) > new Date(startDate)) {
       return res.status(400).json({ error: "Deadline must be before the event start date." });
     }
 
@@ -54,7 +54,7 @@ const submitEvent = async (req, res) => {
     }
 
     //validating cost and amount
-    if (cost === "paying" && (amount === null || amount <= 0)) {
+    if (cost === "paying" && amount < 0) {
      return res.status(400).json({ error: "Amount must be a positive number for paid events." });
     }
 

@@ -73,6 +73,8 @@ const trendingEvents = async (req, res) => {
       eventLogo: event.logo, // Event logo
       organizerLogo: event.organizerId?.logo || null, // Organizer logo
       deadline: event.deadline,
+      startDate: event.startDate,
+      endDate: event.endDate,
       location: event.locationType === "Online" ? "Online" : event.city, // "Online" or city
       prize: event.prizes[0] || null, // first prize only
     }));
@@ -99,6 +101,7 @@ const latestEvents = async (req, res) => {
     })
     .populate('organizerId', 'logo') //organizer logo 
     .sort({ deadline: 1 }) // Soonest deadline first
+    .limit(6)
     .select('eventName logo deadline locationType city prizes startDate endDate')
     .lean();
 
@@ -107,6 +110,8 @@ const latestEvents = async (req, res) => {
       eventLogo: event.logo,
       organizerLogo: event.organizerId?.logo || null,
       deadline: event.deadline, //frontend will handle the formats here
+      startDate: event.startDate,
+      endDate: event.endDate,
       location: event.locationType === "Online" ? "Online" : event.city,
       prize: event.prizes[0] || null // first prize only
     }));
