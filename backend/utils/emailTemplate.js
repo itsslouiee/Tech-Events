@@ -321,8 +321,33 @@ const deletionEmailTemplate = (organizerName) => {
     `;
 };
 
-// Template d'email pour l'approbation d'événement (version professionnelle)
+const eventDeletionEmailTemplate = (eventName, organizerName) => {
+  return `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0;">
+      <h2 style="color: #333;">Event Removed Notification</h2>
+      <p>Dear ${organizerName},</p>
+      
+      <p>We regret to inform you that your event <strong>"${eventName}"</strong> has been removed from our platform.</p>
+      
+      <p style="background-color: #f8f9fa; padding: 15px; border-radius: 4px;">
+        <strong>Important:</strong> All associated event data, including attendee information and media, has been permanently deleted.
+      </p>
+      
+      <p>If you believe this was done in error, please contact our support team immediately.</p>
+      
+      <p>Best regards,<br>
+      The Events Platform Team</p>
+      
+      <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 20px 0;">
+      
+      <p style="font-size: 12px; color: #777;">
+        This is an automated message. Please do not reply directly to this email.
+      </p>
+    </div>
+  `;
+};
 
+// Template d'email pour l'approbation d'événement (version professionnelle)
 const eventApprovalEmailTemplate = (event) => `
 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 5px;">
   <h2 style="color: #4CAF50;">✅ Event Approved</h2>
@@ -384,4 +409,4 @@ const eventRejectionEmailTemplate = (eventName) => `
 `;
 
 
-module.exports = { approvalEmailTemplate, rejectionEmailTemplate, deletionEmailTemplate, eventRejectionEmailTemplate, eventApprovalEmailTemplate};
+module.exports = { approvalEmailTemplate, rejectionEmailTemplate, deletionEmailTemplate, eventRejectionEmailTemplate, eventApprovalEmailTemplate, eventDeletionEmailTemplate};
