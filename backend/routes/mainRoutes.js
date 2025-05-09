@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const {trendingOrganizers, seeAllOrganizers, trendingEvents, latestEvents, getAllEvents} = require('../controllers/mainController');
+const {trendingOrganizers, seeAllOrganizers, trendingEvents, latestEvents, getAllEvents, getEventsByCategory} = require('../controllers/mainController');
 
 //fetch 6 upcoming events based on deadline (latest)
 router.get('/latest-events', latestEvents);
@@ -16,6 +16,9 @@ router.get('/trending-events', trendingEvents);
 
 //get all events f l MORE page based on views or deadline
 router.get('/events/all', getAllEvents);
+
+//get events by category
+router.get('/events/category/:category', getEventsByCategory);
 
 
 module.exports = router;

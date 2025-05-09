@@ -5,7 +5,7 @@ const {signup, login, logout, verifyEmail} = require('../controllers/organizerAu
 const {changePassword } = require("../controllers/passwordController");
 const {getOrganizerProfile, getInfoBase, getEventsOrganizer, getOrganizerSubEv, getAboutOrg, editIntro, editAbout, editOrgLogo, deleteOrganizerProfile} = require("../controllers/organizerController");
 const upload = require('../middlewares/upload'); // Importing multer setup
-const {getEventDetails, getOrganizerEvents, getEventsByCategory, deleteEvent} = require("../controllers/eventController");
+const {getEventDetails, getOrganizerEvents, deleteEvent} = require("../controllers/eventController");
 
 
 //we got 18 fcts related to the organizer profile (but in seperated routes)
@@ -37,20 +37,15 @@ router.get("/events", verifyToken, verifyOrganizer, getOrganizerEvents);
 router.get('/event/:id', getEventDetails);
 
 // edit routes
-router.put("/profile/intro", verifyToken, verifyOrganizer, editIntro);
-router.put("/profile/about", verifyToken, verifyOrganizer, editAbout);
-router.put("/profile/logo", verifyToken, verifyOrganizer, upload.single('logo'), editOrgLogo);
+router.put("/edit/intro", verifyToken, verifyOrganizer, editIntro);
+router.put("/edit/about", verifyToken, verifyOrganizer, editAbout);
+router.put("/edit/logo", verifyToken, verifyOrganizer, upload.single('logo'), editOrgLogo);
 
 // delete profile 
 router.delete("/delete/my-profile", verifyToken, verifyOrganizer, deleteOrganizerProfile);
 
 //Delete posted events (the only allowed function)
 router.delete("/event/:id", verifyToken, verifyOrganizer, deleteEvent);
-
-
-
-// we dont know if we should add it 
-router.get('/category/:category', getEventsByCategory);
 
 
 module.exports = router;

@@ -52,18 +52,7 @@ const getEventDetails = async (req, res) => {
 };
 
 
-const getEventsByCategory = async (req, res) => {
-    const {category} = req.params;
-    try {
-        const events = await Event.find({ 
-            category: category,
-            status: "approved" 
-        }).populate('organizerId', 'organizationName logo');
-        res.json({ success: true, data: events });
-    } catch (error) {
-        res.status(500).json({ success: false, error: "Erreur serveur" });
-    }
-};
+
 
 
 const getOrganizerEvents = async (req, res) => {
@@ -83,7 +72,7 @@ const getOrganizerEvents = async (req, res) => {
   }
 };
 
-
+// delete posted events 
 const deleteEvent = async (req, res) => {
   try {
       const {id} = req.params;
@@ -129,7 +118,6 @@ const deleteEvent = async (req, res) => {
 //export final avec toutes les fonctions
 module.exports = {
   getEventDetails,
-  getEventsByCategory,
   getOrganizerEvents,
   deleteEvent
 };

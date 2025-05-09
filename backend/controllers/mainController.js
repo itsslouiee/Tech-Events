@@ -124,6 +124,7 @@ const latestEvents = async (req, res) => {
   }
 };
 
+// get all events in the more page 
 const getAllEvents = async (req, res) => {
   try {
     const { sortBy = 'views' } = req.query; // default 
@@ -173,4 +174,18 @@ const getAllEvents = async (req, res) => {
   }
 };
 
-module.exports = { trendingOrganizers, trendingEvents, latestEvents, seeAllOrganizers, getAllEvents};
+// get events by category 
+const getEventsByCategory = async (req, res) => {
+    const {category} = req.params;
+    try {
+        const events = await Event.find({ 
+            category: category,
+            status: "approved" 
+        }).populate('organizerId', 'organizationName logo');
+        res.json({ success: true, data: events });
+    } catch (error) {
+        res.status(500).json({ success: false, error: "Erreur serveur" });
+    }
+};
+
+module.exports = { trendingOrganizers, trendingEvents, latestEvents, seeAllOrganizers, getAllEvents, getEventsByCategory};
