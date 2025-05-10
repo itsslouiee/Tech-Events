@@ -6,7 +6,7 @@ const cloudinary = require("../config/cloudinary");
 const {extractPublicId} = require("../utils/uploadHelper");
 const {approvalEmailTemplate, rejectionEmailTemplate, deletionEmailTemplate, eventApprovalEmailTemplate, eventRejectionEmailTemplate, eventDeletionEmailTemplate} = require('../utils/emailTemplate');
 
-//14 FCTS HERE ("delete event" is in the event controller)
+//14 FCTS HERE
 
 //fetch "pending" registrations 
 const getPendingRegistrations = async (req, res) => {
@@ -198,7 +198,7 @@ const getPendingEvents = async (req, res) => {
     try {
         const pendingEvents = await Event.find({ status: 'pending' })
             .populate('organizerId', 'organizationName ')
-            .select('eventName category logo organizerId updatedAt _id');
+            .select('eventName category logo organizerId updatedAt locationType _id');
 
         res.json({
             success: true,
@@ -218,7 +218,7 @@ const getApprovedEvents = async (req, res) => {
         
         const approvedEvents = await Event.find({ status: 'approved' })
             .populate('organizerId', 'organizationName')
-            .select('eventName category logo organizerId updatedAt _id');
+            .select('eventName category logo organizerId updatedAt locationType _id');
 
         res.json({
             success: true,
