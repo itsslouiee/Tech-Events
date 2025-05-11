@@ -1,6 +1,21 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, createBrowserRouter } from "react-router-dom";
 import Footer from "./Routes/Homepage/Footer";
 import Header from "./Routes/Homepage/Header";
+import HeroSection from "./Routes/Homepage/HeroSection";
+import RecentEventsSection from "./Routes/Homepage/RecentEventsSection";
+import CategoriesSection from "./Routes/Homepage/CategoriesSection";
+import PopularEventsSection from "./Routes/Homepage/PopularEventsSection";
+import TrendingOrganizersSection from "./Routes/Homepage/TrendingOrganizersSection";
+import EventsPage from "./Routes/Events/EventsPage";
+import Login from "./Routes/Login/login";
+import Signup from "./Routes/signUp/signup";
+import VerifyEmail from "./Routes/VerifyEmail/VerifyEmail";
+import OtpVerify from "./Routes/ForgetPassword/otpVerify";
+import ForgotPassword from "./Routes/ForgetPassword/forgetpassword";
+import NewPassword from "./Routes/ForgetPassword/NewPassword";
+import AdminLogin from "./Routes/LoginAdmin/adminlogin";
+import EventDetail from "./Routes/EventDetail/EventDetail";
+
 export default function Rootlayout() {
   return (
     <div>
@@ -10,6 +25,7 @@ export default function Rootlayout() {
     </div>
   );
 }
+
 function Homepage() {
   return (
     <>
@@ -21,27 +37,11 @@ function Homepage() {
     </>
   );
 }
-import Rootlayout from "./layout/root-layout";
-import HeroSection from "./Routes/Homepage/HeroSection";
-import RecentEventsSection from "./Routes/Homepage/RecentEventsSection";
-import CategoriesSection from "./Routes/Homepage/CategoriesSection";
-import PopularEventsSection from "./Routes/Homepage/PopularEventsSection";
-import TrendingOrganizersSection from "./Routes/Homepage/TrendingOrganizersSection";
-import EventsPage from "./Routes/Events/EventsPage";
-import { createBrowserRouter } from "react-router-dom";
-import Login from "./Routes/Login/login";
-import Signup from "./Routes/signUp/signup";
-import VerifyEmail from "./Routes/VerifyEmail/VerifyEmail";
-import OtpVerify from "./Routes/ForgetPassword/otpVerify";
-import ForgotPassword from "./Routes/ForgetPassword/forgetpassword";
-import NewPassword from "./Routes/ForgetPassword/NewPassword";
-import AdminLogin from "./Routes/LoginAdmin/adminlogin";
-import EventDetail from "./Routes/EventDetail/EventDetail";
+
 export const router = createBrowserRouter([
   {
     path: "/",
     element: <Rootlayout />,
-
     children: [
       {
         index: true,
@@ -82,7 +82,7 @@ export const router = createBrowserRouter([
     element: <NewPassword />,
   },
   {
-    path: "/event/${event._id}",
+    path: "/event/:eventId",
     element: <EventDetail />,
   },
 ]);
