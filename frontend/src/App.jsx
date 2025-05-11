@@ -1,15 +1,58 @@
+import { Outlet } from "react-router-dom";
+import Footer from "./Routes/Homepage/Footer";
+import Header from "./Routes/Homepage/Header";
+export default function Rootlayout() {
+  return (
+    <div>
+      <Header />
+      <Outlet />
+      <Footer />
+    </div>
+  );
+}
+function Homepage() {
+  return (
+    <>
+      <HeroSection />
+      <RecentEventsSection />
+      <CategoriesSection />
+      <PopularEventsSection />
+      <TrendingOrganizersSection />
+    </>
+  );
+}
+import Rootlayout from "./layout/root-layout";
+import HeroSection from "./Routes/Homepage/HeroSection";
+import RecentEventsSection from "./Routes/Homepage/RecentEventsSection";
+import CategoriesSection from "./Routes/Homepage/CategoriesSection";
+import PopularEventsSection from "./Routes/Homepage/PopularEventsSection";
+import TrendingOrganizersSection from "./Routes/Homepage/TrendingOrganizersSection";
+import EventsPage from "./Routes/Events/EventsPage";
 import { createBrowserRouter } from "react-router-dom";
-import React from "react";
 import Login from "./Routes/Login/login";
-import Example from "./Routes/example";
 import Signup from "./Routes/signUp/signup";
 import VerifyEmail from "./Routes/VerifyEmail/VerifyEmail";
 import OtpVerify from "./Routes/ForgetPassword/otpVerify";
-import ForgotPassword from "./Routes/ForgetPassword/forgetpassword"; 
+import ForgotPassword from "./Routes/ForgetPassword/forgetpassword";
 import NewPassword from "./Routes/ForgetPassword/NewPassword";
 import AdminLogin from "./Routes/LoginAdmin/adminlogin";
 import EventDetail from "./Routes/EventDetail/EventDetail";
 export const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Rootlayout />,
+
+    children: [
+      {
+        index: true,
+        element: <Homepage />,
+      },
+      {
+        path: "events",
+        element: <EventsPage />,
+      },
+    ],
+  },
   {
     path: "/login",
     element: <Login />,
@@ -21,10 +64,6 @@ export const router = createBrowserRouter([
   {
     path: "/verifyemail",
     element: <VerifyEmail />,
-  },
-  {
-    path: "/example",
-    element: <Example />,
   },
   {
     path: "/forgotpassword",
@@ -43,12 +82,7 @@ export const router = createBrowserRouter([
     element: <NewPassword />,
   },
   {
-    path: "/",
+    path: "/event/${event._id}",
     element: <EventDetail />,
   },
-  // {
-  //   path: "/events/:id",
-  //   element: <EventDetail />,
-  // },
 ]);
-
