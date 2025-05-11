@@ -11,7 +11,8 @@ const {approvalEmailTemplate, rejectionEmailTemplate, deletionEmailTemplate, eve
 //fetch "pending" registrations 
 const getPendingRegistrations = async (req, res) => {
     try {
-        const pendingOrganizers = await Organizer.find({status: "pending",  isVerified: true}, 'organizationName email createdAt verificationDoc _id');
+        const pendingOrganizers = await Organizer.find({status: "pending", isVerified: true}, 'organizationName email location createdAt verificationDoc _id')
+        .sort({createdAt: -1});
         res.status(200).json({ 
             message: 'Registrations fetched successfully',
             count: pendingOrganizers.length, 
