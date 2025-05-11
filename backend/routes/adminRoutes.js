@@ -4,8 +4,8 @@ const {verifyToken, verifyAdmin} = require('../middlewares/auth');
 const {changePassword} = require("../controllers/passwordController");
 const {login, logout} = require('../controllers/adminAuthController');
 const {approveRegistration, rejectRegistration, getPendingRegistrations, getApprovedOrganizers, deleteOrganizer, getAdmins} = require('../controllers/adminController');
-const {approveEvent, rejectEvent, getApprovedEvents, getPendingEvents} = require("../controllers/adminController");
-const {deleteEvent} = require("../controllers/eventController");
+const {approveEvent, rejectEvent, getApprovedEvents, getPendingEvents, deleteEventAdmin} = require("../controllers/adminController");
+
 
 // 14 functionalities related to admin
 
@@ -43,6 +43,6 @@ router.post('/approve-event/:eventId', verifyToken, verifyAdmin, approveEvent);
 router.post('/reject-event/:eventId', verifyToken, verifyAdmin, rejectEvent);
 
 // delete event by admin
-router.delete("/delete-event/:id", verifyToken, verifyAdmin, deleteEvent);
+router.delete("/delete-event/:eventId", verifyToken, verifyAdmin, deleteEventAdmin);
 
 module.exports = router;

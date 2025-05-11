@@ -4,14 +4,15 @@ const Event = require('../models/Event');
 const sendEmail = require("../utils/sendEmail");
 const cloudinary = require("../config/cloudinary");
 const {extractPublicId} = require("../utils/uploadHelper");
-const {approvalEmailTemplate, rejectionEmailTemplate, deletionEmailTemplate, eventApprovalEmailTemplate, eventRejectionEmailTemplate} = require('../utils/emailTemplate');
+const {approvalEmailTemplate, rejectionEmailTemplate, deletionEmailTemplate, eventApprovalEmailTemplate, eventRejectionEmailTemplate, eventDeletionEmailTemplate} = require('../utils/emailTemplate');
 
-//14 FCTS HERE ("delete event" is in the event controller)
+//14 FCTS HERE
 
 //fetch "pending" registrations 
 const getPendingRegistrations = async (req, res) => {
     try {
-        const pendingOrganizers = await Organizer.find({status: "pending",  verified: true}, 'organizationName email createdAt verificationDoc _id');
+        const pendingOrganizers = await Organizer.find({status: "pending", isVerified: true}, 'organizationName email location createdAt verificationDoc _id')
+        .sort({createdAt: -1});
         res.status(200).json({ 
             message: 'Registrations fetched successfully',
             count: pendingOrganizers.length, 
@@ -197,8 +198,8 @@ const getAdmins = async (req, res) => {
 const getPendingEvents = async (req, res) => {
     try {
         const pendingEvents = await Event.find({ status: 'pending' })
-            .populate('organizerId', 'organizationName email')
-            .select('eventName   category organizerId');
+            .populate('organizerId', 'organizationName ')
+            .select('eventName category logo organizerId updatedAt locationType _id');
 
         res.json({
             success: true,
@@ -217,8 +218,8 @@ const getApprovedEvents = async (req, res) => {
     try {
         
         const approvedEvents = await Event.find({ status: 'approved' })
-            .populate('organizerId', 'organizationName email logo')
-            .select('eventName   category  logo');
+            .populate('organizerId', 'organizationName')
+            .select('eventName category logo organizerId updatedAt locationType _id');
 
         res.json({
             success: true,
@@ -396,6 +397,51 @@ const rejectEvent = async (req, res) => {
     }
 };
 
+const deleteEventAdmin = async (req, res) => {
+    const { eventId } = req.params;
+    try {
+        const event = await Event.findById(eventId)
+            .populate('organizerId', 'email organizationName');
+        
+        if (!event) {
+            return res.status(404).json({ error: "Event not found" });
+        }
+
+        if (event.status === 'pending') {
+            return res.status(403).json({ 
+                error: "Pending events require approval/rejection first" 
+            });
+        }
+
+        if (event.logo) {
+            const publicId = extractPublicId(event.logo);
+            if (publicId) await cloudinary.uploader.destroy(publicId);
+        }
+
+        const emailTemplate = eventDeletionEmailTemplate(
+            event.eventName, 
+            event.organizerId.organizationName
+        );
+        const email = event.organizerId.email;
+        const eventname = event.eventName;
+
+        await Event.findByIdAndDelete(eventId);
+            
+        await sendEmail(
+            email,
+            `Event Removed: ${eventname}`,
+            emailTemplate
+        );
+
+        res.status(200).json({ message: "Event deleted successfully" });
+    } catch (error) {
+        res.status(500).json({ 
+            message: "Failed to delete event", 
+            error: error.message 
+        });
+    }
+};
+
 module.exports = { approveRegistration,
  rejectRegistration,
  getPendingRegistrations,
@@ -405,5 +451,6 @@ module.exports = { approveRegistration,
  getPendingEvents,
  getApprovedEvents,
  approveEvent,
- rejectEvent};
+ rejectEvent,
+ deleteEventAdmin};
 
