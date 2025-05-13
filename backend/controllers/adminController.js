@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Organizer = require('../models/EventOrganizer');
 const Admin = require('../models/Admin');
 const Event = require('../models/Event');
