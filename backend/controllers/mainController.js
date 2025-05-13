@@ -69,6 +69,7 @@ const trendingEvents = async (req, res) => {
 
     //processing
     const formattedEvents = trendingEvents.map(event => ({
+      _id: event._id,
       name: event.eventName,
       eventLogo: event.logo, // Event logo
       organizerLogo: event.organizerId?.logo || null, // Organizer logo
@@ -106,6 +107,7 @@ const latestEvents = async (req, res) => {
     .lean();
 
     const upcomingEvents = events.map(event => ({
+      _id: event._id,
       name: event.eventName,
       eventLogo: event.logo,
       organizerLogo: event.organizerId?.logo || null,
