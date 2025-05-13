@@ -6,13 +6,13 @@ import {
   Navigate,
 } from "react-router-dom";
 import Layout from "./components/layout/Layout";
-import Dashboard from "./pages/Dashboard";
-import Organizers from "./pages/Organizers";
-import Events from "./pages/Events";
-import OrganizersSubmission from "./pages/OrganizersSubmission";
-import EventsSubmission from "./pages/EventsSubmission";
-import Admins from "./pages/Admins";
-import Login from "./pages/Login";
+import Dashboard from "./AdminPanel/Dashboard";
+import Organizers from "./AdminPanel/Organizers";
+import Events from "./AdminPanel/Events";
+import OrganizersSubmission from "./AdminPanel/OrganizersSubmission";
+import EventsSubmission from "./AdminPanel/EventsSubmission";
+import Admins from "./AdminPanel/Admins";
+import Login from "./AdminPanel/Login";
 import { ToastProvider } from "./components/ui/Toast";
 
 // Protected Route component
