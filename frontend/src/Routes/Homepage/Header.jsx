@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 
-function Header({ isLoggedIn = false }) {
+function Header({ isLoggedIn = true }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   const toggleMobileMenu = () => {

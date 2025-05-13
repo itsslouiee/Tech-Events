@@ -228,7 +228,6 @@ a {
   transition: transform 0.3s, background-color 0.3s;
 }
 
-
 .stat-number {
   font-size: 1.5rem;
   font-weight: 700;
@@ -380,7 +379,7 @@ a {
 }
 
 /* Event Card Styles */
-.event-card {
+.homepage-event-card {
   flex-shrink: 0;
   width: 270px;
   border-radius: 0.75rem;
@@ -390,23 +389,23 @@ a {
   transition: transform 0.3s;
 }
 
-.event-card:hover {
+.homepage-event-card:hover {
   transform: scale(1.02);
 }
 
-.event-image-container {
+.homepage-event-image-container {
   position: relative;
   height: 12rem;
 }
 
-.event-image {
+.homepage-event-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
 }
 
-.event-image-overlay {
+.homepage-event-image-overlay {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -415,7 +414,7 @@ a {
   background: linear-gradient(to top, rgba(26, 20, 100, 0.9), transparent);
 }
 
-.event-logo-container {
+.homepage-event-logo-container {
   position: absolute;
   bottom: 0rem;
   left: 50%;
@@ -430,42 +429,42 @@ a {
   padding: 0rem;
 }
 
-.event-logo {
+.homepage-event-logo {
   width: 4rem;
   height: 4rem;
   border-radius: 50%;
 }
 
-.event-header {
+.homepage-event-header {
   background-color: var(--primary-color);
   color: var(--white);
   padding: 1rem;
   text-align: center;
 }
 
-.event-title {
+.homepage-event-title {
   font-size: 1rem;
   font-weight: 600;
 }
 
-.event-details {
+.homepage-event-details {
   background-color: var(--primary-color);
   color: var(--white);
   padding: 1rem;
 }
 
-.event-detail {
+.homepage-event-detail {
   display: flex;
   align-items: center;
   margin-bottom: 0.5rem;
   font-size: 0.813rem;
 }
 
-.event-detail:last-child {
+.homepage-event-detail:last-child {
   margin-bottom: 0;
 }
 
-.event-detail i {
+.homepage-event-detail i {
   margin-right: 0.5rem;
   width: 1rem;
   text-align: center;
@@ -505,7 +504,11 @@ a {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to bottom, rgba(26, 20, 100, 0.4), rgba(26, 20, 100, 0.6));
+  background: linear-gradient(
+    to bottom,
+    rgba(26, 20, 100, 0.4),
+    rgba(26, 20, 100, 0.6)
+  );
 }
 
 .category-content {
@@ -524,7 +527,7 @@ a {
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: 1rem;
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
 }
 
 .category-description {
@@ -570,7 +573,11 @@ a {
   border-radius: 0.75rem;
   overflow: hidden;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  background: linear-gradient(to bottom, rgba(26, 20, 100, 0.15), rgba(107, 99, 196, 0.2));
+  background: linear-gradient(
+    to bottom,
+    rgba(26, 20, 100, 0.15),
+    rgba(107, 99, 196, 0.2)
+  );
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
@@ -590,7 +597,6 @@ a {
   margin-bottom: 1rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   padding: 0rem;
-  
 }
 
 .organizer-logo {
@@ -1175,7 +1181,7 @@ body {
   gap: 1.5rem;
   background: linear-gradient(90deg, #655bc1 80%, #6f62c0 100%);
   border-radius: 1.5rem;
-  box-shadow: 0 4px 16px rgba(20,20,50,0.10);
+  box-shadow: 0 4px 16px rgba(20, 20, 50, 0.1);
   padding: 0.9rem 1.1rem;
   margin: 0.5rem 0;
   transition: box-shadow 0.2s, transform 0.2s;
@@ -1186,7 +1192,7 @@ body {
   max-width: 95%;
 }
 .orgcard-horizontal-modal:hover {
-  box-shadow: 0 8px 32px rgba(20,20,50,0.18);
+  box-shadow: 0 8px 32px rgba(20, 20, 50, 0.18);
   transform: translateY(-2px) scale(1.01);
 }
 .orgcard-horizontal-modal-logo-container {
@@ -1200,7 +1206,7 @@ body {
   margin-bottom: 1 rem;
   justify-content: center;
   padding: 0rem;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.10);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 .orgcard-horizontal-modal-logo {
   width: 48px;

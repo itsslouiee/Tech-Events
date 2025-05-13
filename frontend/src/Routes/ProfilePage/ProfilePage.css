@@ -556,7 +556,14 @@
 }
 
 .social-links a[aria-label="Instagram"]:hover {
-  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  background: linear-gradient(
+    45deg,
+    #f09433,
+    #e6683c,
+    #dc2743,
+    #cc2366,
+    #bc1888
+  );
   box-shadow: 0 10px 30px rgba(193, 53, 132, 0.4);
 }
 
@@ -738,8 +745,8 @@
 }
 
 .password-input input:-webkit-autofill,
-.password-input input:-webkit-autofill:hover, 
-.password-input input:-webkit-autofill:focus, 
+.password-input input:-webkit-autofill:hover,
+.password-input input:-webkit-autofill:focus,
 .password-input input:-webkit-autofill:active {
   -webkit-box-shadow: 0 0 0 30px white inset !important;
   -webkit-text-fill-color: #111827 !important;
@@ -978,11 +985,11 @@
 }
 
 /* Ensure all form controls have the same height */
-.form-group input[type='text'],
-.form-group input[type='email'],
-.form-group input[type='tel'],
-.form-group input[type='url'],
-.form-group input[type='password'],
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="url"],
+.form-group input[type="password"],
 .form-group select,
 .form-group textarea {
   min-height: 46px;
@@ -1205,7 +1212,7 @@
     flex-direction: column;
     height: auto;
   }
-  
+
   .event-image-container {
     width: 100%;
     height: 180px;
@@ -1507,15 +1514,15 @@
   .events-table {
     display: block;
   }
-  
+
   .events-table thead {
     display: none;
   }
-  
+
   .events-table tbody {
     display: block;
   }
-  
+
   .events-table tr {
     display: flex;
     flex-direction: column;
@@ -1524,7 +1531,7 @@
     border-radius: 6px;
     margin-bottom: 1rem;
   }
-  
+
   .events-table td {
     display: flex;
     justify-content: space-between;
@@ -1533,7 +1540,7 @@
     position: relative;
     padding-left: 120px;
   }
-  
+
   .events-table td::before {
     content: attr(data-label);
     position: absolute;
@@ -1541,7 +1548,7 @@
     font-weight: 500;
     color: var(--text-secondary);
   }
-  
+
   .btn-cancel {
     margin-left: auto;
   }
@@ -1564,7 +1571,8 @@
   animation: slideIn 0.3s ease-out forwards;
   max-width: 340px;
   pointer-events: none;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
 }
 
 .success-popup svg {
@@ -1978,8 +1986,12 @@
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .fullscreen-loading-text {

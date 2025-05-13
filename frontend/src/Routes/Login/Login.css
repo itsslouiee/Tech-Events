@@ -2,7 +2,7 @@
 * {
   margin: 0;
 }
-.login-container {
+.login-page-container {
   max-width: 1900px;
   margin: 0px, auto;
   padding: 0px, 1rem;
@@ -17,7 +17,7 @@
   justify-content: center;
   align-items: center;
 }
-.login-card {
+.login-page-card {
   background-color: white;
   padding: 1.8rem 5.5rem;
   margin-top: 97px;
@@ -25,7 +25,7 @@
   border-radius: 15px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
-.login-title {
+.login-page-title {
   font-size: 3rem;
   font-weight: bold;
   font-family: "Poppins", sans-serif;
@@ -33,7 +33,7 @@
   color: #170e4b;
   margin-bottom: 0px;
 }
-.login-des {
+.login-page-des {
   font-size: 1.1rem;
   font-weight: Regular;
   font-family: "Poppins", sans-serif;
@@ -42,40 +42,40 @@
   margin-bottom: 2rem;
   margin-top: -5px;
 }
-.form-group {
+.login-page-form-group {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
 }
-.form-group input {
+.login-page-form-group input {
   width: 90%;
   padding: 0.6rem 1rem;
   border: 1px solid #d1d5db;
   border-radius: 4px;
   font-size: 1rem;
 }
-.form-group input::placeholder {
+.login-page-form-group input::placeholder {
   color: #af97af;
   font-family: "Poppins", sans-serif;
   font-size: 0.8rem;
   font-weight: light;
   opacity: 1;
 }
-.form-group label {
+.login-page-form-group label {
   font-size: 0.875rem;
   font-weight: 500;
   color: #4b5563;
   font-family: "Poppins", sans-serif;
   color: #615e9f;
 }
-#group1 {
+#login-page-group1 {
   margin-top: 1rem;
 }
-.forgot-password {
+.login-page-forgot-password {
   display: flex;
   justify-content: flex-end;
 }
-.forgot-password a {
+.login-page-forgot-password a {
   font-size: 0.6rem;
   font-weight: 500;
   color: #937494;
@@ -85,7 +85,7 @@
   margin-left: 1px;
   text-decoration: none;
 }
-.login-button {
+.login-page-button {
   background-color: #343084;
   color: white;
   border: none;
@@ -101,11 +101,11 @@
   justify-content: center;
   margin-left: 1.9rem;
 }
-.login-button:hover:not(:disabled) {
+.login-page-button:hover:not(:disabled) {
   background-color: #8d8bba;
   color: #170e4b;
 }
-.signup-text {
+.login-page-signup-text {
   margin-top: 1.2rem;
   text-align: center;
   font-size: 0.777rem;
@@ -113,12 +113,12 @@
   font-family: "Poppins", sans-serif;
   margin-left: 2rem;
 }
-.signup-link {
+.login-page-signup-link {
   color: #343084;
   text-decoration: none;
   font-family: "Poppins", sans-serif;
 }
-.error-message {
+.login-page-error-message {
   color: red;
   font-family: "Poppins", sans-serif;
   font-size: 0.7rem;
@@ -126,7 +126,7 @@
   margin-top: 4px;
   position: absolute;
 }
-.errorpart {
+.login-page-errorpart {
   /* display: flex; */
 }
 input:focus {
@@ -135,10 +135,10 @@ input:focus {
   /* border-color: #170e4b; */
   /* border-bottom: 1.5px 0 solid rgb(18, 26, 99) */
 }
-.password-input-container {
+.login-page-password-input-container {
   display: flex;
 }
-.password-toggle {
+.login-page-password-toggle {
   position: absolute;
   margin-left: 21rem;
   margin-top: 0.7rem;

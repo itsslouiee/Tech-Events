@@ -48,12 +48,12 @@ export default function Login() {
   };
 
   return (
-    <div className="login-container">
-      <div className="login-card">
-        <h1 className="login-title">Welcome Back</h1>
-        <p className="login-des">Sign in to access your account</p>
-        <form onSubmit={handleSubmit} className="login-form" noValidate>
-          <div className="form-group">
+    <div className="login-page-container">
+      <div className="login-page-card">
+        <h1 className="login-page-title">Welcome Back</h1>
+        <p className="login-page-des">Sign in to access your account</p>
+        <form onSubmit={handleSubmit} className="login-page-form" noValidate>
+          <div className="login-page-form-group">
             <label htmlFor="email">email</label>
             <input
               id="email"
@@ -64,9 +64,9 @@ export default function Login() {
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
-          <div className="form-group" id="group1">
+          <div className="login-page-form-group" id="login-page-group1">
             <label htmlFor="password">Password</label>
-            <div className="password-input-container">
+            <div className="login-page-password-input-container">
               <input
                 id="password"
                 name="password"
@@ -76,28 +76,28 @@ export default function Login() {
                 onChange={(e) => setPassword(e.target.value)}
               />
               <span
-                className="password-toggle"
+                className="login-page-password-toggle"
                 onClick={togglePasswordVisibility}
               >
                 {showPassword ? <FaEyeSlash /> : <FaEye />}
               </span>
             </div>
-          </div>{" "}
-          <div className="errorpart">
-            {error && <p className="error-message">{error}</p>}
-            <div className="forgot-password">
-              <a href="/forgotpassword" className="forgot-link">
+          </div>
+          <div className="login-page-errorpart">
+            {error && <p className="login-page-error-message">{error}</p>}
+            <div className="login-page-forgot-password">
+              <a href="/forgotpassword" className="login-page-forgot-link">
                 forget your password ?
               </a>
             </div>
           </div>
-          <button type="submit" className="login-button">
+          <button type="submit" className="login-page-button">
             Log In
           </button>
         </form>
-        <p className="signup-text">
+        <p className="login-page-signup-text">
           Don't have an account? &nbsp;
-          <a href="/signup" className="signup-link">
+          <a href="/signup" className="login-page-signup-link">
             Sign up now
           </a>
         </p>

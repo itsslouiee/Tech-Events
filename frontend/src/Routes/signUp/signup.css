@@ -3,7 +3,7 @@
 * {
   margin: 0;
 }
-.signup-container {
+.signup-page-container {
   max-width: 1900px;
   margin: 0px, auto;
   padding: 0px, 1rem;
@@ -18,7 +18,7 @@
   justify-content: center;
   align-items: center;
 }
-.signup-card {
+.signup-page-card {
   background-color: white;
   padding: 2rem 3.8rem;
   margin-top: 97px;
@@ -26,7 +26,7 @@
   border-radius: 15px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
-.subtitle {
+.signup-page-subtitle {
   font-size: 1.1rem;
   font-weight: Regular;
   font-family: "Poppins", sans-serif;
@@ -35,7 +35,7 @@
   margin-bottom: 2rem;
   margin-top: -5px;
 }
-.signup-title {
+.signup-page-title {
   font-size: 3rem;
   font-weight: bold;
   font-family: "Poppins", sans-serif;
@@ -43,7 +43,7 @@
   color: #170e4b;
   margin-bottom: 0px;
 }
-.input1 {
+.signup-page-input1 {
   /* display: block; */
   width: 100%;
   padding: 0.6rem 1rem;
@@ -52,34 +52,34 @@
   font-size: 1rem;
   /* margin-top: 0.9rem; */
 }
-.form-input ::placeholder {
+.signup-page-form-input ::placeholder {
   color: #af97af;
   font-family: "Poppins", sans-serif;
   font-size: 0.8rem;
   font-weight: light;
   opacity: 1;
 }
-.label1 {
+.signup-page-label1 {
   font-size: 0.875rem;
   font-weight: 500;
   color: #4b5563;
   font-family: "Poppins", sans-serif;
   color: #615e9f;
 }
-.form-input {
+.signup-page-form-input {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
   margin-top: 10px;
 }
-.form-input label {
+.signup-page-form-input label {
   font-size: 0.875rem;
   font-weight: 500;
   color: #4b5563;
   font-family: "Poppins", sans-serif;
   color: #615e9f;
 }
-.form-input input {
+.signup-page-form-input input {
   width: 93%;
   padding: 0.6rem 1rem;
   border: 1px solid #d1d5db;
@@ -87,7 +87,7 @@
   font-size: 1rem;
 }
 
-.form-input select {
+.signup-page-form-input select {
   width: 100%;
   padding: 0.7rem 1.4rem;
   font-size: 0.8rem;
@@ -106,7 +106,7 @@
 
   opacity: 1;
 }
-.form-input select:focus {
+.signup-page-form-input select:focus {
   outline: none;
   border-color: #666;
   box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
@@ -119,7 +119,7 @@ select:focus {
   outline: none;
   border-bottom-color: #170e4b;
 }
-.form-file {
+.signup-page-form-file {
   /* margin-top: 1rem; */
   padding: 0.7rem 1.4rem;
   border: 1px solid #d1d5db;
@@ -130,39 +130,38 @@ select:focus {
   align-items: center;
   gap: 7px;
 }
-.form-file input {
+.signup-page-form-file input {
   border: none;
   text-decoration: none;
 }
-.form-file img {
+.signup-page-form-file img {
   width: 34px;
   height: auto;
 }
-.hidden-file-input {
+.signup-page-hidden-file-input {
   display: none;
 }
-.browse-button {
+.signup-page-browse-button {
   padding: 4px 22px;
-  border: 1px solid #35337C;
+  border: 1px solid #35337c;
   border-radius: 4px;
   cursor: pointer;
   text-align: center;
   font-size: 12px;
   transition: all 0.3s;
   background-color: #35337c;
-  color:white;
+  color: white;
 }
-.form-file p {
+.signup-page-form-file p {
   font-family: "Poppins", sans-serif;
   font-size: 0.85rem;
 }
-.browse-button label {
-    font-family: "Poppins", sans-serif;
-    color:white;
-
+.signup-page-browse-button label {
+  font-family: "Poppins", sans-serif;
+  color: white;
 }
-.submit-button1{
-    background-color: #343084;
+.signup-page-submit-button {
+  background-color: #343084;
   color: white;
   border: none;
   border-radius: 4px;
@@ -176,5 +175,27 @@ select:focus {
   font-family: "Poppins" sans-serif;
   justify-content: center;
   margin-left: 2.69rem;
-
+}
+.signup-page-text {
+  margin-top: 1.2rem;
+  text-align: center;
+  font-size: 0.777rem;
+  color: #8d8bba;
+  font-family: "Poppins", sans-serif;
+}
+.signup-page-link {
+  color: #343084;
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+}
+.signup-page-error-message {
+  color: red;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.7rem;
+  padding-left: 0.5rem;
+  margin-top: 4px;
+  position: absolute;
+}
+.signup-page-errorpart {
+  /* display: flex; */
 }

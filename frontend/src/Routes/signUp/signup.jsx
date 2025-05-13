@@ -135,14 +135,14 @@ export default function Signup() {
   };
 
   return (
-    <div className="signup-container">
-      <div className="signup-card">
-        <h1 className="signup-title">Welcome Organizer</h1>
-        <p className="subtitle">
+    <div className="signup-page-container">
+      <div className="signup-page-card">
+        <h1 className="signup-page-title">Welcome Organizer</h1>
+        <p className="signup-page-subtitle">
           Sign up & take your events to the next level!
         </p>
         <form onSubmit={handleSubmit} noValidate>
-          <div className="form-input">
+          <div className="signup-page-form-input">
             <label htmlFor="email">Email</label>
             <input
               id="email"
@@ -154,7 +154,7 @@ export default function Signup() {
             />
           </div>
 
-          <div className="form-input">
+          <div className="signup-page-form-input">
             <label htmlFor="password">Password</label>
             <input
               id="password"
@@ -166,7 +166,7 @@ export default function Signup() {
             />
           </div>
 
-          <div className="form-input">
+          <div className="signup-page-form-input">
             <label htmlFor="confirmPassword">Confirm Password</label>
             <input
               id="confirmPassword"
@@ -178,7 +178,7 @@ export default function Signup() {
             />
           </div>
 
-          <div className="form-input">
+          <div className="signup-page-form-input">
             <label htmlFor="organizationName">Organization's Name</label>
             <input
               id="organizationName"
@@ -190,7 +190,7 @@ export default function Signup() {
             />
           </div>
 
-          <div className="form-input">
+          <div className="signup-page-form-input">
             <label htmlFor="location">Location</label>
             <select
               id="location"
@@ -198,7 +198,7 @@ export default function Signup() {
               value={location}
               onChange={(e) => setLocation(e.target.value)}
             >
-              <option value="" className="location-text">
+              <option value="" className="signup-page-location-text">
                 Enter your location
               </option>
               {algerianWilayas.map((wilaya) => (
@@ -209,11 +209,11 @@ export default function Signup() {
             </select>
           </div>
 
-          <div className="form-group">
+          <div className="signup-page-form-group">
             <label htmlFor="verificationFile">Verification file</label>
-            <div className="form-file">
+            <div className="signup-page-form-file">
               <img src={DownloadLogo} alt="Download icon" />
-              <p className="file-info">
+              <p className="signup-page-file-info">
                 Upload your file in PDF, PNG, or SVG format. Max size: 5 MB
               </p>
               <input
@@ -221,27 +221,34 @@ export default function Signup() {
                 id="verificationFile"
                 name="verificationFile"
                 accept=".pdf,.png,.svg"
-                className="hidden-file-input"
+                className="signup-page-hidden-file-input"
                 onChange={handleFileChange}
               />
-              <label htmlFor="verificationFile" className="browse-button">
+              <label
+                htmlFor="verificationFile"
+                className="signup-page-browse-button"
+              >
                 Browse File
               </label>
-              {file && <p className="selected-file">Selected: {file.name}</p>}
+              {file && (
+                <p className="signup-page-selected-file">
+                  Selected: {file.name}
+                </p>
+              )}
             </div>
           </div>
 
-          <div className="errorpart">
-            {error && <p className="error-message">{error}</p>}
+          <div className="signup-page-errorpart">
+            {error && <p className="signup-page-error-message">{error}</p>}
           </div>
 
-          <button type="submit" className="submit-button1">
+          <button type="submit" className="signup-page-submit-button">
             Sign up
           </button>
         </form>
-        <p className="signup-text">
+        <p className="signup-page-text">
           If you have an account? &nbsp;
-          <a href="/login" className="signup-link">
+          <a href="/login" className="signup-page-link">
             Sign in now
           </a>
         </p>
