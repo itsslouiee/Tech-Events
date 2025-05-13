@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Organizer = require('../models/EventOrganizer');
 const Admin = require('../models/Admin');
 const Event = require('../models/Event');
@@ -225,7 +226,7 @@ const getPendingEvents = async (req, res) => {
     try {
         const pendingEvents = await Event.find({ status: 'pending' })
             .populate('organizerId', 'organizationName ')
-            .select('eventName category logo organizerId updatedAt locationType city _id');
+            .select('eventName category logo organizerId startDate locationType city _id');
 
         res.json({
             success: true,
@@ -245,7 +246,7 @@ const getApprovedEvents = async (req, res) => {
         
         const approvedEvents = await Event.find({ status: 'approved' })
             .populate('organizerId', 'organizationName')
-            .select('eventName category logo organizerId updatedAt locationType city _id');
+            .select('eventName category logo organizerId startDate locationType city _id');
 
         res.json({
             success: true,
