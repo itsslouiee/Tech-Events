@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { useToast } from "../ui/Toast";
 import { adminService } from "../../api/adminService";
+import { Loader2 } from "lucide-react";
+import Button from "../ui/Button";
 
 const EventsSubmissionTable = ({ submissions, onSubmissionUpdated }) => {
   const [processingId, setProcessingId] = useState(null);
@@ -8,7 +10,7 @@ const EventsSubmissionTable = ({ submissions, onSubmissionUpdated }) => {
 
   const handleApprove = async (id) => {
     try {
-      setProcessingId(id);
+      setProcessingId(`approve-${id}`);
       const response = await adminService.approveEvent(id);
 
       if (response.data.success) {
@@ -34,7 +36,7 @@ const EventsSubmissionTable = ({ submissions, onSubmissionUpdated }) => {
 
   const handleReject = async (id) => {
     try {
-      setProcessingId(id);
+      setProcessingId(`reject-${id}`);
       const response = await adminService.rejectEvent(id);
 
       if (response.data.success) {
@@ -144,31 +146,41 @@ const EventsSubmissionTable = ({ submissions, onSubmissionUpdated }) => {
                   </div>
                 )}
               </td>
-              <td className="px-6 py-4 whitespace-nowrap text-left text-sm font-medium space-x-2">
-                <button
+              <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
+                <Button
                   onClick={() => handleApprove(submission._id)}
-                  disabled={processingId === submission._id}
-                  className={`px-3 py-2 rounded-md text-white font-medium transition-colors ${
-                    processingId === submission._id
-                      ? "bg-green-400 cursor-not-allowed"
-                      : "bg-green-600 hover:bg-green-700"
-                  }`}
+                  disabled={
+                    processingId === `approve-${submission._id}` ||
+                    processingId === `reject-${submission._id}`
+                  }
+                  className="bg-green-600 hover:bg-green-700 text-white"
                 >
-                  {processingId === submission._id
-                    ? "Processing..."
-                    : "Approve"}
-                </button>
-                <button
+                  {processingId === `approve-${submission._id}` ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                      Processing...
+                    </>
+                  ) : (
+                    "Approve"
+                  )}
+                </Button>
+                <Button
                   onClick={() => handleReject(submission._id)}
-                  disabled={processingId === submission._id}
-                  className={`px-3 py-2 rounded-md text-white font-medium transition-colors ${
-                    processingId === submission._id
-                      ? "bg-red-400 cursor-not-allowed"
-                      : "bg-red-600 hover:bg-red-700"
-                  }`}
+                  disabled={
+                    processingId === `approve-${submission._id}` ||
+                    processingId === `reject-${submission._id}`
+                  }
+                  className="bg-red-600 hover:bg-red-700 text-white"
                 >
-                  {processingId === submission._id ? "Processing..." : "Reject"}
-                </button>
+                  {processingId === `reject-${submission._id}` ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                      Processing...
+                    </>
+                  ) : (
+                    "Reject"
+                  )}
+                </Button>
               </td>
             </tr>
           ))}

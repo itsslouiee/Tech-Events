@@ -11,15 +11,15 @@ const EventsTable = ({ events, onEventDeleted }) => {
       setProcessingId(id);
       const response = await adminService.deleteEvent(id);
 
-      if (response.success) {
+      if (response.data.success) {
         addToast({
           title: "Success",
-          description: "Event deleted successfully",
+          description: response.data.message || "Event deleted successfully",
           status: "success",
         });
         onEventDeleted(id);
       } else {
-        throw new Error(response.error || "Failed to delete event");
+        throw new Error(response.data.error || "Failed to delete event");
       }
     } catch (error) {
       addToast({
