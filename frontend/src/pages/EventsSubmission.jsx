@@ -22,6 +22,12 @@ function EventsSubmission() {
         response = await adminService.getPendingEvents();
       }
 
+      if (!response.success) {
+        throw new Error(
+          response.message || "Failed to fetch event submissions"
+        );
+      }
+
       const mappedSubmissions = response.data.map((submission) => ({
         _id: submission._id,
         eventName: submission.eventName,

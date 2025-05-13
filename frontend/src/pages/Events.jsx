@@ -22,6 +22,10 @@ function Events() {
         response = await adminService.getApprovedEvents();
       }
 
+      if (!response.success) {
+        throw new Error(response.message || "Failed to fetch events");
+      }
+
       const mappedEvents = response.data.map((event) => ({
         _id: event._id,
         eventName: event.eventName,

@@ -11,15 +11,15 @@ const EventsSubmissionTable = ({ submissions, onSubmissionUpdated }) => {
       setProcessingId(id);
       const response = await adminService.approveEvent(id);
 
-      if (response.success) {
+      if (response.data.success) {
         addToast({
           title: "Success",
-          description: "Event approved successfully",
+          description: response.data.message || "Event approved successfully",
           status: "success",
         });
         onSubmissionUpdated(id);
       } else {
-        throw new Error(response.error || "Failed to approve event");
+        throw new Error(response.data.error || "Failed to approve event");
       }
     } catch (error) {
       addToast({
@@ -37,15 +37,15 @@ const EventsSubmissionTable = ({ submissions, onSubmissionUpdated }) => {
       setProcessingId(id);
       const response = await adminService.rejectEvent(id);
 
-      if (response.success) {
+      if (response.data.success) {
         addToast({
           title: "Success",
-          description: "Event rejected successfully",
+          description: response.data.message || "Event rejected successfully",
           status: "success",
         });
         onSubmissionUpdated(id);
       } else {
-        throw new Error(response.error || "Failed to reject event");
+        throw new Error(response.data.error || "Failed to reject event");
       }
     } catch (error) {
       addToast({
