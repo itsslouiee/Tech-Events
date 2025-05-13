@@ -1,6 +1,7 @@
-const Organizer = require("../models/EventOrganizer");
-const Admin = require("../models/Admin");
-const Event = require("../models/Event");
+const mongoose = require('mongoose');
+const Organizer = require('../models/EventOrganizer');
+const Admin = require('../models/Admin');
+const Event = require('../models/Event');
 const sendEmail = require("../utils/sendEmail");
 const cloudinary = require("../config/cloudinary");
 const { extractPublicId } = require("../utils/uploadHelper");
@@ -253,12 +254,10 @@ const getAdmins = async (req, res) => {
 };
 
 const getPendingEvents = async (req, res) => {
-  try {
-    const pendingEvents = await Event.find({ status: "pending" })
-      .populate("organizerId", "organizationName ")
-      .select(
-        "eventName category logo organizerId startDate  locationType city _id"
-      );
+    try {
+        const pendingEvents = await Event.find({ status: 'pending' })
+            .populate('organizerId', 'organizationName ')
+            .select('eventName category logo organizerId startDate locationType city _id');
 
     res.json({
       success: true,
@@ -274,12 +273,11 @@ const getPendingEvents = async (req, res) => {
 };
 
 const getApprovedEvents = async (req, res) => {
-  try {
-    const approvedEvents = await Event.find({ status: "approved" })
-      .populate("organizerId", "organizationName")
-      .select(
-        "eventName category logo organizerId startDate locationType city _id"
-      );
+    try {
+        
+        const approvedEvents = await Event.find({ status: 'approved' })
+            .populate('organizerId', 'organizationName')
+            .select('eventName category logo organizerId startDate locationType city _id');
 
     res.json({
       success: true,
