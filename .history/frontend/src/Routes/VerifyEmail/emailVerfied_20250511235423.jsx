@@ -1,0 +1,11 @@
+import "./VerifyEmail.css";
+export default function EmailVerified() {
+  return (
+    <div className="waiting">
+      <div className="waiting-email">
+        <h1>Your email has been verified! </h1>
+        <p>Now wait for the admin.</p>
+      </div>
+    </div>
+  );
+}

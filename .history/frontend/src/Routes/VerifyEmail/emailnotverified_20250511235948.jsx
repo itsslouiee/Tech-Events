@@ -1,0 +1,11 @@
+import "./VerifyEmail.css";
+export default function VerifyEmail() {
+  return (
+    <div className="waiting">
+      <div className="waiting-email">
+        <h1>This verification link has expired or is invalid </h1>
+        <p>To continue, please register again at techevents.</p>
+      </div>
+    </div>
+  );
+}

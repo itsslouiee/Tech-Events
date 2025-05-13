@@ -11,11 +11,10 @@ import Login from "./Routes/Login/login";
 import Signup from "./Routes/signUp/signup";
 import VerifyEmail from "./Routes/VerifyEmail/VerifyEmail";
 import OtpVerify from "./Routes/ForgetPassword/otpVerify";
-import ForgotPassword from "./Routes/ForgetPassword/forgetpassword";
+import ForgotPassword from "./Routes/ForgetPassword/forgotPassword";
 import NewPassword from "./Routes/ForgetPassword/NewPassword";
-import AdminLogin from "./Routes/LoginAdmin/adminlogin";
+import AdminLogin from "./Routes/LoginAdmin/adminLogin";
 import EventDetail from "./Routes/EventDetail/EventDetail";
-
 export default function Rootlayout() {
   return (
     <div>

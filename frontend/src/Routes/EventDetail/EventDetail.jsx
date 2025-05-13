@@ -1,52 +1,89 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "./EventDetail.css";
 import { Bs1CircleFill, Bs2CircleFill, Bs3CircleFill } from "react-icons/bs";
 import { IoLinkSharp, IoLocationSharp } from "react-icons/io5";
 import { MdOutlineMoneyOffCsred } from "react-icons/md";
 import { GiSandsOfTime } from "react-icons/gi";
-import logoevent from "../../assets/daynasor.jpg";
-import logoorganizer from "../../assets/daynasor.jpg";
+import { useParams } from "react-router-dom";
 
-const EventComponent = ({ event }) => {
-  const currentEvent = event || {
-    eventName: "Nextrace",
-    organizerId: {
-      organizationName: "NEXUS",
-      logo: logoorganizer,
-    },
-    eventDate: "2024-11-12",
-    eventType: "CTF",
-    eventMode: "ON-Site",
-    isFree: false,
-    category: "AI",
-    description:
-      "ByteCraft is the biggest scientific club of école supérieure en sciences et technologies de l'informatique et du numérique (ESTIN), it focuses mainly on computer science fields. Its primary goal is providing a helpful & flexible social environment where students can learn, enjoy & improve.",
-    location: "Estim-Amizour Bejaia",
-    deadline: "2024-10-12",
-    prizes: ["PCs", "PCs", "PCs"],
-    cost: "12000DA",
-    logo: logoevent,
-    sponsors: [
-      {
-        name: "Djezzy",
-        logo: logoevent,
-       
-      },
-      {
-        name: "Ooredoo",
-        logo: logoevent,
-       
-      },
-      {
-        name: "Algerie Post",
-        logo: logoevent,
-        
-      },
-    ],
-    eventLink: "www.youtube.com",
-    notes:
-      "ByteCraft is the biggest scientific club of école supérieure en sciences et technologies de l'informatique et du numérique (ESTIN), it focuses mainly on computer science fields. Its primary goal is providing a helpful & flexible social environment where students can learn, enjoy & improve.",
-  };
+
+export default function EventDetail() {
+  const [event, setEvent] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const { id } = useParams();
+
+  useEffect(() => {
+    let isMounted = true;
+    const abortController = new AbortController();
+
+    const fetchEventDetails = async () => {
+      if (!id) {
+        setError("No event ID provided");
+        setLoading(false);
+        return;
+      }
+
+      try {
+        setLoading(true);
+        setError(null);
+
+        const response = await fetch(
+          `http://localhost:5000/public/event/${id}`,
+          {
+            signal: abortController.signal,
+          }
+        );
+
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(
+            errorData.error ||
+              `Error: ${response.status} - ${response.statusText}`
+          );
+        }
+
+        const data = await response.json();
+        if (isMounted) {
+          setEvent(data);
+        }
+      } catch (err) {
+        if (err.name === "AbortError") {
+          console.log("Request was aborted");
+        } else if (isMounted) {
+          console.error("Error fetching event:", err);
+          setError(
+            err.message ||
+              "Failed to fetch event details. Please try again later."
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchEventDetails();
+
+    return () => {
+      isMounted = false;
+      abortController.abort();
+    };
+  }, [id]);
+
+  if (loading) {
+    return <div className="loading">Loading event details...</div>;
+  }
+
+  if (error) {
+    return <div className="error">{error}</div>;
+  }
+
+  if (!event) {
+    return <div className="error">Event not found</div>;
+  }
+
   // Format date helper
   const formatDate = (dateString) => {
     const options = { day: "2-digit", month: "2-digit", year: "numeric" };
@@ -71,46 +108,41 @@ const EventComponent = ({ event }) => {
     <div className="event-detail-container">
       <div className="event-header">
         <div className="event-organizername">
-          {" "}
-          {currentEvent.logo && (
+          {event.basicInfo?.eventLogo && (
             <img
-              src={currentEvent.logo}
-              alt={currentEvent.eventName}
+              src={event.basicInfo.eventLogo}
+              alt={event.basicInfo.title}
               className="event-logo"
             />
-          )}{" "}
-          <h1 className="event-name">{currentEvent.eventName}</h1>
+          )}
+          <h1 className="event-name">{event.basicInfo?.title}</h1>
         </div>
         <div className="event-tags">
           <div className="event-tag event-organizer">
-            <div>
-              {" "}
-              Organized by{" "}
-              {currentEvent.organizerId?.organizationName || "Unknown"}
-            </div>
-            {currentEvent.organizerId?.logo && (
+            <div>Organized by {event.basicInfo?.organizer}</div>
+            {event.basicInfo?.organizerLogo && (
               <img
-                src={currentEvent.organizerId.logo}
-                alt={`${currentEvent.organizerId.organizationName} logo`}
+                src={event.basicInfo.organizerLogo}
+                alt={`${event.basicInfo.organizer} logo`}
                 className="organizer-logo"
               />
-            )}{" "}
+            )}
           </div>
           <div className="event-tag event-date">
-            AT {formatDate(currentEvent.eventDate)}
+            AT {formatDate(event.basicInfo?.startDate)}
           </div>
         </div>
         <div className="event-badges">
-          <div className="event-badge">{currentEvent.eventType}</div>
-          <div className="event-badge">{currentEvent.eventMode}</div>
+          <div className="event-badge">{event.details?.techField}</div>
+          <div className="event-badge">{event.details?.locationType}</div>
           <div className="event-badge">
-            {currentEvent.isFree ? "free" : "paying"}
+            {event.registration?.cost === 0 ? "free" : "paying"}
           </div>
-          {currentEvent.category && (
+          {event.details?.category && (
             <div
-              className={`event-badge category-badge ${currentEvent.category.toLowerCase()}-badge`}
+              className={`event-badge category-badge ${event.details.category.toLowerCase()}-badge`}
             >
-              {currentEvent.category}
+              {event.details.category}
             </div>
           )}
         </div>
@@ -118,15 +150,15 @@ const EventComponent = ({ event }) => {
       <section className="event-section">
         <h2>Description</h2>
         <div className="event-section-content">
-          <p className="event-info">{currentEvent.description}</p>
+          <p className="event-info">{event.details?.description}</p>
         </div>
       </section>
-      {currentEvent.eventMode === "ON-Site" && currentEvent.location && (
+      {event.details?.locationType === "ON-Site" && event.details?.city && (
         <section className="event-section">
           <h2>Location</h2>
           <div className="event-section-content event-with-icon">
             <IoLocationSharp className="event-section-icon" size={20} />
-            <p className="event-info">{currentEvent.location}</p>
+            <p className="event-info">{event.details.city}</p>
           </div>
         </section>
       )}
@@ -134,14 +166,16 @@ const EventComponent = ({ event }) => {
         <h2>Deadline</h2>
         <div className="event-section-content event-with-icon">
           <GiSandsOfTime className="event-section-icon" size={20} />
-          <p className="event-info">{formatDate(currentEvent.deadline)}</p>
+          <p className="event-info">
+            {formatDate(event.registration?.deadline)}
+          </p>
         </div>
       </section>
-      {currentEvent.prizes && currentEvent.prizes.length > 0 && (
+      {event.prizes && event.prizes.length > 0 && (
         <section className="event-section">
           <h2>Prizes</h2>
           <div className="event-section-content">
-            {currentEvent.prizes.map((prize, index) => (
+            {event.prizes.map((prize, index) => (
               <div key={index} className="event-prize-item event-with-icon">
                 {index === 0 && (
                   <Bs1CircleFill
@@ -164,27 +198,26 @@ const EventComponent = ({ event }) => {
                     color="#cd7f32"
                   />
                 )}
-                <p className="event-info">{currentEvent.cost}</p>
                 <p>{`${getPlaceText(index + 1)} place : ${prize}`}</p>
               </div>
             ))}
           </div>
         </section>
       )}
-      {!currentEvent.isFree && currentEvent.cost && (
+      {event.registration?.cost > 0 && (
         <section className="event-section">
           <h2>Cost</h2>
           <div className="event-section-content event-with-icon">
             <MdOutlineMoneyOffCsred className="event-section-icon" size={20} />
-            <p className="event-info">{currentEvent.cost}</p>
+            <p className="event-info">{event.registration.amount}</p>
           </div>
         </section>
       )}
-      {currentEvent.sponsors && currentEvent.sponsors.length > 0 && (
+      {event.sponsors && event.sponsors.length > 0 && (
         <section className="event-section">
           <h2>Sponsors</h2>
           <div className="sponsors-grid">
-            {currentEvent.sponsors.map((sponsor, index) => (
+            {event.sponsors.map((sponsor, index) => (
               <div key={index} className="sponsor-item">
                 {sponsor.logo && (
                   <img
@@ -199,33 +232,31 @@ const EventComponent = ({ event }) => {
             ))}
           </div>
         </section>
-      )}{" "}
-      {currentEvent.eventLink && (
+      )}
+      {event.registration?.link && (
         <section className="event-section">
-          <h2>Link</h2>
+          <h2>Registration Link</h2>
           <div className="event-section-content event-with-icon">
             <IoLinkSharp className="event-section-icon" size={20} />
             <a
-              href={currentEvent.eventLink}
+              href={event.registration.link}
               target="_blank"
               rel="noopener noreferrer"
               className="event-link"
             >
-              {currentEvent.eventLink}
+              {event.registration.link}
             </a>
           </div>
         </section>
       )}
-      {currentEvent.notes && (
+      {event.additionalInfo && event.additionalInfo.trim() !== "" && (
         <section className="event-section">
-          <h2>Adiition infos</h2>
+          <h2>Additional Info</h2>
           <div className="event-section-content">
-            <p className="event-info">{currentEvent.notes}</p>
+            <p className="event-info">{event.additionalInfo}</p>
           </div>
         </section>
       )}
     </div>
   );
-};
-
-export default EventComponent;
+}
