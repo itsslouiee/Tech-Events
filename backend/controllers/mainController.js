@@ -153,6 +153,7 @@ const getAllEvents = async (req, res) => {
 
     // Format response (exclude views unless needed)
     const formattedEvents = events.map(event => ({
+      _id: event._id,
       name: event.eventName,
       eventLogo: event.logo,
       organizerLogo: event.organizerId?.logo || null,
