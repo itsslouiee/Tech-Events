@@ -28,7 +28,7 @@ const organizerSchema = new mongoose.Schema({
     role: { type: String, default: 'organizer' },
     otp: {type: String, default: null},
     otpExpiry: {type: Date},
-    isVerified: { type: Boolean, default: false }
+    // isVerified: { type: Boolean, default: false }
 },{
     timestamps: true
 });

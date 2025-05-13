@@ -59,34 +59,35 @@ const signup = async (req, res) => {
             email,
             password: hashedPassword,
             location,
-            verificationDoc: result.secure_url, // The uploaded document's URL
-            isVerified: false
+            verificationDoc: result.secure_url // The uploaded document's URL
+            // isVerified: false
           });
 
           await newOrganizer.save(); // Save the new organizer to DB
-          const verificationToken = jwt.sign(
-            { id: newOrganizer.id },
-            process.env.JWT_SECRET_KEY,
-            { expiresIn: '24h' }
-          );
-          const verificationUrl = `${process.env.FRONTEND_URL}/organizer/verify-email?token=${verificationToken}`;
-          console.log('VERIFICATION URL:', verificationUrl);
+          
+          // const verificationToken = jwt.sign(
+          //   { id: newOrganizer.id },
+          //   process.env.JWT_SECRET_KEY,
+          //   { expiresIn: '24h' }
+          // );
+          // const verificationUrl = `${process.env.FRONTEND_URL}/organizer/verify-email?token=${verificationToken}`;
+          // console.log('VERIFICATION URL:', verificationUrl);
 
-          const emailResult = await sendEmail(
-            email,
-            "Verify Your Email",
-            `<h1>Welcome to TechEvents!</h1>
-            <p>Please verify your email by clicking this link:</p>
-            <p><a href="${verificationUrl}">Verify My Email</a></p>
-            <p>This link will expire in 24 hours.</p>`);
+          // const emailResult = await sendEmail(
+          //   email,
+          //   "Verify Your Email",
+          //   `<h1>Welcome to TechEvents!</h1>
+          //   <p>Please verify your email by clicking this link:</p>
+          //   <p><a href="${verificationUrl}">Verify My Email</a></p>
+          //   <p>This link will expire in 24 hours.</p>`);
 
-          if (!emailResult.success) {
-            console.error('Email failed but account created:', emailResult.error);
-          }
+          // if (!emailResult.success) {
+          //   console.error('Email failed but account created:', emailResult.error);
+          // }
 
           // Success response
           res.status(201).json({
-            message: 'Signup successful! Please check your email for verification.',
+            message: 'Signup successful!',
             organizer: {
               organizationName: newOrganizer.organizationName,
               email: newOrganizer.email,
@@ -179,12 +180,12 @@ const login = async (req, res) => {
       return res.status(400).json({ error: 'Organizer not found' });
     }
 
-    if (!organizer.isVerified) {
-      return res.status(401).json({ 
-        error: 'Email not verified', 
-        message: 'Please verify your email before logging in' 
-      });
-    }
+    // if (!organizer.isVerified) {
+    //   return res.status(401).json({ 
+    //     error: 'Email not verified', 
+    //     message: 'Please verify your email before logging in' 
+    //   });
+    // }
     
     // Check if organizer is approved
     if (organizer.status !== "approved") {

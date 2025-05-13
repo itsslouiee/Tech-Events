@@ -11,7 +11,7 @@ const {approvalEmailTemplate, rejectionEmailTemplate, deletionEmailTemplate, eve
 //fetch "pending" registrations 
 const getPendingRegistrations = async (req, res) => {
     try {
-        const pendingOrganizers = await Organizer.find({status: "pending", isVerified: true}, 'organizationName email location createdAt verificationDoc _id')
+        const pendingOrganizers = await Organizer.find({status: "pending"}, 'organizationName email location createdAt verificationDoc _id')
         .sort({createdAt: -1});
         res.status(200).json({ 
             message: 'Registrations fetched successfully',
@@ -58,6 +58,32 @@ const deleteOrganizer = async (req, res) => {
             error: "organizer isn't approved."
           });
         }
+
+        try {
+            const events = await Event.find({ organizerId: organizerId });
+            
+            // Delete each event's images from Cloudinary if they exist
+            for (const event of events) {
+                if (event.images && event.images.length > 0) {
+                    for (const imageUrl of event.images) {
+                        try {
+                            const publicId = extractPublicId(imageUrl);
+                            if (publicId) {
+                                await cloudinary.uploader.destroy(publicId);
+                            }
+                        } catch (error) {
+                            console.error(`Error deleting event image: ${imageUrl}`, error);
+                        }
+                    }
+                }
+                // Delete event from database
+                await Event.findByIdAndDelete(event._id);
+            }
+            
+        } catch (error) {
+            console.error("Error deleting organizer's events:", error);
+        }
+
         // deleting logo from cloudinary
         if (organizer.logo) {
             try {
