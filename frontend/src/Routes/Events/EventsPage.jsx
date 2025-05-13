@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useLocation } from "react-router-dom"
-import Sidebar from "./Sidebar"
+import Sidebar from "./SideBar"
 import EventList from "./EventList"
 import SearchBar from "./SearchBar"
 import { getAllEvents } from "../../api/eventApi"
