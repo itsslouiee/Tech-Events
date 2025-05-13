@@ -1,4 +1,6 @@
-import { Outlet, createBrowserRouter } from "react-router-dom";
+import React from "react";
+import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
+import { ToastProvider } from "./components/ui/Toast";
 import Footer from "./Routes/Homepage/Footer";
 import Header from "./Routes/Homepage/Header";
 import HeroSection from "./Routes/Homepage/HeroSection";
@@ -19,8 +21,25 @@ import ProfilePage from "./Routes/ProfilePage/ProfilePage.jsx";
 import ProfilePageVisitor from "./Routes/ProfilePageVisitor/ProfilePageVisitor.jsx";
 import EventFormWrapper from "./Routes/Form/event-form-wrapper.jsx";
 
+// Admin components
+import AdminLayout from "./components/layout/Layout";
+import Dashboard from "./AdminPanel/Dashboard";
+import Organizers from "./AdminPanel/Organizers";
+import Events from "./AdminPanel/Events";
+import OrganizersSubmission from "./AdminPanel/OrganizersSubmission";
+import EventsSubmission from "./AdminPanel/EventsSubmission";
+import Admins from "./AdminPanel/Admins";
 
-export default function Rootlayout() {
+// Protected Route component
+const ProtectedRoute = ({ children }) => {
+  const token = localStorage.getItem("token");
+  if (!token) {
+    return <Navigate to="/adminlogin" replace />;
+  }
+  return children;
+};
+
+function RootLayout() {
   return (
     <div>
       <Header />
@@ -42,10 +61,18 @@ function Homepage() {
   );
 }
 
-export const router = createBrowserRouter([
+function AdminWrapper() {
+  return (
+    <ProtectedRoute>
+      <AdminLayout />
+    </ProtectedRoute>
+  );
+}
+
+const router = createBrowserRouter([
   {
     path: "/",
-    element: <Rootlayout />,
+    element: <RootLayout />,
     children: [
       {
         index: true,
@@ -100,5 +127,40 @@ export const router = createBrowserRouter([
   {
     path: "/visitor/:organizerId",
     element: <ProfilePageVisitor />,
+  },
+  // Admin routes
+  {
+    path: "/admin",
+    element: <AdminWrapper />,
+    children: [
+      {
+        index: true,
+        element: <Navigate to="/admin/dashboard" replace />,
+      },
+      {
+        path: "dashboard",
+        element: <Dashboard />,
+      },
+      {
+        path: "organizers",
+        element: <Organizers />,
+      },
+      {
+        path: "events",
+        element: <Events />,
+      },
+      {
+        path: "organizers-submission",
+        element: <OrganizersSubmission />,
+      },
+      {
+        path: "events-submission",
+        element: <EventsSubmission />,
+      },
+      {
+        path: "admins",
+        element: <Admins />,
+      },
+    ],
   },
 ]);
