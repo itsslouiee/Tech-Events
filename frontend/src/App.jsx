@@ -15,6 +15,10 @@ import ForgotPassword from "./Routes/ForgetPassword/forgetpassword";
 import NewPassword from "./Routes/ForgetPassword/NewPassword";
 import AdminLogin from "./Routes/LoginAdmin/adminlogin";
 import EventDetail from "./Routes/EventDetail/EventDetail";
+import ProfilePage from "./Routes/ProfilePage/ProfilePage.jsx";
+import ProfilePageVisitor from "./Routes/ProfilePageVisitor/ProfilePageVisitor.jsx";
+import EventFormWrapper from "./Routes/Form/event-form-wrapper.jsx";
+
 
 export default function Rootlayout() {
   return (
@@ -84,5 +88,17 @@ export const router = createBrowserRouter([
   {
     path: "/event/:eventId",
     element: <EventDetail />,
+  },
+  {
+    path: "/profile",
+    element: <ProfilePage />,
+  },
+  {
+    path: "/form",
+    element: <EventFormWrapper />,
+  },
+  {
+    path: "/visitor/:organizerId",
+    element: <ProfilePageVisitor />,
   },
 ]);
