@@ -52,7 +52,6 @@ const getEventDetails = async (req, res) => {
 };
 
 
-
 const getOrganizerEvents = async (req, res) => {
     try {
       // Get organizerId from params (for public access) or from user (for authenticated access)
