@@ -52,25 +52,54 @@ const getEventDetails = async (req, res) => {
 };
 
 
-
-
-
 const getOrganizerEvents = async (req, res) => {
-  try {
-      const events = await Event.find({ organizerId: req.user.id })
-                              .sort({ createdAt: -1 });
-      res.status(200).json({
-          success: true,
-          count: events.length,
-          data: events
-      });
-  } catch (error) {
-      res.status(500).json({
+    try {
+      // Get organizerId from params (for public access) or from user (for authenticated access)
+      const organizerId = req.params.organizerId || req.user?.id;
+      
+      if (!organizerId) {
+        console.error('No organizerId found');
+        return res.status(400).json({
           success: false,
-          error: error.message
+          error: "Organizer ID is required"
+        });
+      }
+
+      console.log('Organizer ID:', organizerId);
+      console.log('User ID:', req.user?.id);
+      console.log('Is public access:', !req.user?.id);
+      
+      // For public access, only show approved events
+      const filter = { organizerId };
+      if (!req.user?.id) {
+        filter.status = 'approved';
+      }
+
+      console.log('Filter:', filter);
+
+      // First, let's log all events to see what's in the database
+      const allEvents = await Event.find({});
+      console.log('All events in database:', allEvents);
+
+      const events = await Event.find(filter)
+        .sort({ startDate: 1 }) // Sort by start date (ascending)
+        .select('-__v -createdAt -updatedAt');
+
+      console.log('Filtered events:', events);
+  
+      res.status(200).json({
+        success: true,
+        count: events.length,
+        data: events
       });
-  }
-};
+    } catch (error) {
+      console.error('Error in getOrganizerEvents:', error);
+      res.status(500).json({
+        success: false,
+        error: error.message || "Failed to fetch organizer events"
+      });
+    }
+  };
 
 // delete posted events 
 const deleteEvent = async (req, res) => {
