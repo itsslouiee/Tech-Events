@@ -1,0 +1,19 @@
+/* Reset styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base styles */
+body {
+  background-color: #f3f4f6;
+  color: #111827;
+  line-height: 1.5;
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* Remove any conflicting styles */

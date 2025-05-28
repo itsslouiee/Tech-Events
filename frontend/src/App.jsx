@@ -18,6 +18,10 @@ import EventDetail from "./Routes/EventDetail/EventDetail";
 import ProfilePage from "./Routes/ProfilePage/ProfilePage.jsx";
 import ProfilePageVisitor from "./Routes/ProfilePageVisitor/ProfilePageVisitor.jsx";
 import EventFormWrapper from "./Routes/Form/event-form-wrapper.jsx";
+import React from "react";
+import { RouterProvider } from "react-router-dom";
+import { ToastProvider } from "./components/ui/Toast";
+import { router } from "./router";
 
 
 export default function Rootlayout() {
@@ -102,3 +106,13 @@ export const router = createBrowserRouter([
     element: <ProfilePageVisitor />,
   },
 ]);
+
+export default function App() {
+  return (
+    <ToastProvider>
+      <RouterProvider router={router} />
+    </ToastProvider>
+  );
+}
+
+
