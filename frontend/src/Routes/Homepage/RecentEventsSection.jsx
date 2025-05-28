@@ -111,7 +111,7 @@ function RecentEventsSection() {
             <EventCard 
               key={event._id} 
               event={{
-                id: event._id,
+                _id: event._id,
                 title: event.name,
                 deadline: event.deadline,
                 startDate: event.startDate,

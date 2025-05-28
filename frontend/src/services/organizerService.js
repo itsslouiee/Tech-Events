@@ -52,21 +52,44 @@ const getPublicOrganizerProfile = async (organizerId) => {
   }
 };
 
-const getPublicOrganizerEvents = async (organizerId) => {
+const getPublicOrganizerAbout = async (organizerId) => {
   try {
-    console.log(`Fetching public events for organizer ID: ${organizerId}`);
-    // Note: Adjust this endpoint based on your actual public events endpoint
-    const response = await publicApi.get(`/public/organizer/${organizerId}/events`);
+    console.log(`Fetching public organizer about for ID: ${organizerId}`);
+    const response = await publicApi.get(`/public/organizer/${organizerId}/about`);
     return response.data;
   } catch (error) {
-    console.error('Error in getPublicOrganizerEvents:', {
+    console.error('Error in getPublicOrganizerAbout:', {
+      message: error.message,
+      response: error.response?.data,
+      status: error.response?.status,
+    });
+    throw error;
+  }
+};
+
+// Add a new function specifically for public events
+const getPublicEvents = async (organizerId) => {
+  try {
+    console.log(`Fetching public events for organizer ID: ${organizerId}`);
+    const response = await publicApi.get(`/public/organizer/${organizerId}/events`);
+    console.log('Complete events data:', response.data);
+    // The response should be in the format { success: true, data: { organizerInfo: {...}, events: [...] }}
+    return {
+      success: true,
+      data: response.data?.data?.events || []
+    };
+  } catch (error) {
+    console.error('Error in getPublicEvents:', {
       message: error.message,
       status: error.response?.status,
+      data: error.response?.data
     });
     // Return empty array instead of throwing to prevent UI breakage
     return { success: true, data: [] };
   }
 };
+
+// Remove the duplicate getPublicOrganizerAbout function since we already have it above
 
 // Existing authenticated service functions
 const getOrganizerProfile = async () => {
@@ -168,8 +191,14 @@ const logout = async () => {
   }
 };
 
-const getOrganizerEvents = async () => {
+const getOrganizerEvents = async (organizerId) => {
   try {
+    // If organizerId is provided, use public endpoint
+    if (organizerId) {
+      const response = await api.get(`/organizer/public/organizer/${organizerId}/events`);
+      return response.data;
+    }
+    // Otherwise, use authenticated endpoint
     const response = await api.get('/organizer/events');
     return response.data;
   } catch (error) {
@@ -178,11 +207,14 @@ const getOrganizerEvents = async () => {
   }
 };
 
+// Remove the duplicate getPublicEvents function since we already have it above
+
 // Single export block
 export {
   getOrganizerProfile,
   getPublicOrganizerProfile,
-  getPublicOrganizerEvents,
+  getPublicOrganizerAbout,
+  getPublicEvents,
   updateOrganizerProfile,
   updateOrganizerLogo,
   changePassword,

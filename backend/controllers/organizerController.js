@@ -319,7 +319,7 @@ exports.getPublicOrganizerProfile = async (req, res) => {
       status: "approved"
     })
     .sort({ createdAt: -1 }) // Du plus récent au plus ancien
-    .select('eventName description startDate endDate location thumbnail category logo');
+    .select('eventName description startDate endDate locationType city thumbnail category logo');
 
     // 4. Construction de la réponse
     const response = {
@@ -348,7 +348,7 @@ exports.getPublicOrganizerProfile = async (req, res) => {
           name: event.eventName,
           description: event.description,
           dates: `${event.startDate.toLocaleDateString()} - ${event.endDate.toLocaleDateString()}`,
-          location: event.location,
+          location: event.locationType === "Online" ? "Online Event" : event.city || "Location not specified",
           image: event.logo,
           category: event.category,
           logo: event.logo,

@@ -10,16 +10,32 @@ const EventCard = ({ event }) => {
   const [imageStatus, setImageStatus] = useState('loading');
 
   useEffect(() => {
-    if (event?.logo) {
+    console.log('Event image data:', {
+      hasImage: !!event?.image,
+      hasLogo: !!event?.logo,
+      image: event?.image,
+      logo: event?.logo
+    });
+    
+    const imageUrl = event?.image || event?.logo;
+    if (imageUrl) {
+      console.log('Using image URL:', imageUrl);
       const img = new Image();
-      img.onload = () => setImageStatus('loaded');
+      img.onload = () => {
+        console.log('Image loaded successfully');
+        setImageStatus('loaded');
+      };
       img.onerror = () => {
+        console.error('Image load error');
         setImageStatus('error');
         setImageError(true);
       };
-      img.src = event.logo;
+      img.src = imageUrl;
+    } else {
+      console.log('No image URL found');
+      setImageStatus('error');
     }
-  }, [event?.logo]);
+  }, [event?.image, event?.logo]);
 
   if (!event) return null
 
@@ -42,8 +58,14 @@ const EventCard = ({ event }) => {
       <div className="event-image-container">
         {imageStatus === 'loaded' ? (
           <img
-            src={event.logo}
-            alt={event.eventName || "Event"}
+            src={
+              event?.image?.startsWith('http') ? event.image :
+              event?.logo?.startsWith('http') ? event.logo :
+              event?.image ? `/uploads/${event.image}` :
+              event?.logo ? `/uploads/${event.logo}` :
+              'https://via.placeholder.com/400x200?text=No+Image+Available'
+            }
+            alt={event.name || "Event"}
             className="event-image"
             style={{
               width: '100%',
@@ -66,10 +88,7 @@ const EventCard = ({ event }) => {
       {/* Event Content */}
       <div className="event-card-content">
         <div className="event-card-header">
-          <h3 className="event-title">{event.eventName || "Untitled Event"}</h3>
-          <span className={`event-status ${event.status || "pending"}`}>
-            {event.status ? event.status.charAt(0).toUpperCase() + event.status.slice(1) : "Pending"}
-          </span>
+          <h3 className="event-title">{event.name || "Untitled Event"}</h3>
         </div>
 
         <div className="event-details">
@@ -88,7 +107,7 @@ const EventCard = ({ event }) => {
           <div className="event-detail">
             <MapPin size={18} className="detail-icon" />
             <span className="detail-text">
-              {event.locationType === "Online" ? "Online Event" : event.city || "Location not specified"}
+              {event.location || "Location not specified"}
             </span>
           </div>
 
