@@ -109,8 +109,11 @@ exports.getOrganizerSubEv = async (req, res) => {
       const organizer = await EventOrganizer.findById(organizerId)
           .select('organizationName email');
       
-      const events = await Event.find({ organizerId })
-          .select('eventName category status');
+      const events = await Event.find({ 
+          organizerId,
+          status: "pending"
+      }).select('eventName category status');
+
 
       if (!organizer) {
           return res.status(404).json({ 
