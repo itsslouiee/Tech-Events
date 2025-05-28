@@ -17,20 +17,18 @@ import {
   Linkedin,
   Eye,
   EyeOff,
-  ImageIcon,
   Upload,
 } from "lucide-react"
-import bytecraftLogo from "./Images/bytecraft-logo.png"
 import {
   getOrganizerProfile,
   updateOrganizerProfile,
   updateOrganizerLogo,
   changePassword,
   logout,
-  getOrganizerEvents
+  getOrganizerEvents,
 } from "../../services/organizerService"
-import EventsTable from './EventsTable';
-import EventCard from './EventCard';
+import EventsTable from "./EventsTable"
+import EventCard from "./EventCard"
 
 function ProfilePage() {
   const [activeTab, setActiveTab] = useState("about")
@@ -40,11 +38,11 @@ function ProfilePage() {
   const [showSettings, setShowSettings] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState(null)
-  const [isChangingPassword, setIsChangingPassword] = useState(false);
-  const [showPasswordSuccess, setShowPasswordSuccess] = useState(false);
-  const [showChangeProfileImage, setShowChangeProfileImage] = useState(false);
-  const [previewImage, setPreviewImage] = useState(null);
-  const [selectedFile, setSelectedFile] = useState(null);
+  const [isChangingPassword, setIsChangingPassword] = useState(false)
+  const [showPasswordSuccess, setShowPasswordSuccess] = useState(false)
+  const [showChangeProfileImage, setShowChangeProfileImage] = useState(false)
+  const [previewImage, setPreviewImage] = useState(null)
+  const [selectedFile, setSelectedFile] = useState(null)
   const [submittedEvents, setSubmittedEvents] = useState([])
   const [isLoadingEvents, setIsLoadingEvents] = useState(false)
   const [eventsError, setEventsError] = useState(null)
@@ -88,52 +86,52 @@ function ProfilePage() {
 
   // State for change password
   const [changePasswordData, setChangePasswordData] = useState({
-    currentPassword: '',
-    newPassword: '',
-    confirmPassword: ''
-  });
-  
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+  })
+
   // State for password visibility
   const [showPasswords, setShowPasswords] = useState({
     current: false,
     new: false,
-    confirm: false
-  });
-  
-  const [passwordError, setPasswordError] = useState('');
+    confirm: false,
+  })
+
+  const [passwordError, setPasswordError] = useState("")
 
   // State for loading
-  const [isUploading, setIsUploading] = useState(false);
+  const [isUploading, setIsUploading] = useState(false)
 
   // State for success popup
   const [successPopup, setSuccessPopup] = useState({
     show: false,
-    message: ''
-  });
+    message: "",
+  })
 
   // State for form submission loading
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   // Show success popup for 4 seconds
   const showSuccessMessage = useCallback((message) => {
     setSuccessPopup({
       show: true,
-      message: message
-    });
+      message: message,
+    })
     const timer = setTimeout(() => {
-      setSuccessPopup({ show: false, message: '' });
-    }, 4000);
-    return () => clearTimeout(timer);
-  }, []);
+      setSuccessPopup({ show: false, message: "" })
+    }, 4000)
+    return () => clearTimeout(timer)
+  }, [])
 
   // Show success message for password change
   const showPasswordSuccessMessage = useCallback(() => {
-    setShowPasswordSuccess(true);
+    setShowPasswordSuccess(true)
     const timer = setTimeout(() => {
-      setShowPasswordSuccess(false);
-    }, 4000);
-    return () => clearTimeout(timer);
-  }, []);
+      setShowPasswordSuccess(false)
+    }, 4000)
+    return () => clearTimeout(timer)
+  }, [])
 
   // Fetch organizer data on component mount
   useEffect(() => {
@@ -201,104 +199,105 @@ function ProfilePage() {
   // Add this effect to handle body scroll when loading
   useEffect(() => {
     if (isSubmitting) {
-      document.body.classList.add('loading-active');
+      document.body.classList.add("loading-active")
     } else {
-      document.body.classList.remove('loading-active');
+      document.body.classList.remove("loading-active")
     }
-    
+
     // Cleanup function to remove the class when component unmounts
     return () => {
-      document.body.classList.remove('loading-active');
-    };
-  }, [isSubmitting]);
+      document.body.classList.remove("loading-active")
+    }
+  }, [isSubmitting])
 
   // Handle profile image change
   const handleImageChange = (e) => {
-    const file = e.target.files[0];
+    const file = e.target.files[0]
     if (file) {
       // Check file size (max 5MB)
       if (file.size > 5 * 1024 * 1024) {
-        alert('File size should be less than 5MB');
-        return;
+        alert("File size should be less than 5MB")
+        return
       }
-      
+
       // Check file type
-      if (!file.type.match('image.*')) {
-        alert('Please select an image file');
-        return;
+      if (!file.type.match("image.*")) {
+        alert("Please select an image file")
+        return
       }
-      
-      setSelectedFile(file);
-      
+
+      setSelectedFile(file)
+
       // Create preview
-      const reader = new FileReader();
+      const reader = new FileReader()
       reader.onloadend = () => {
-        setPreviewImage(reader.result);
-      };
-      reader.readAsDataURL(file);
+        setPreviewImage(reader.result)
+      }
+      reader.readAsDataURL(file)
     }
-  };
+  }
 
   // Save profile image
   const saveProfileImage = async () => {
     if (!selectedFile) {
-      alert('Please select an image to upload');
-      return;
+      alert("Please select an image to upload")
+      return
     }
 
-    setIsUploading(true);
-    setIsSubmitting(true);
+    setIsUploading(true)
+    setIsSubmitting(true)
 
     try {
-      const formData = new FormData();
-      formData.append('logo', selectedFile);
-      
-      const response = await updateOrganizerLogo(formData);
-      
+      const formData = new FormData()
+      formData.append("logo", selectedFile)
+
+      const response = await updateOrganizerLogo(formData)
+
       if (response.success) {
         // Update the organizer data with the new logo URL
-        setOrganizer(prev => ({
+        setOrganizer((prev) => ({
           ...prev,
-          logo: response.logoUrl || response.logo
-        }));
-        
+          logo: response.logoUrl || response.logo,
+        }))
+
         // Close the modal and reset states
-        closeChangeProfileImage();
-        showSuccessMessage('Profile image updated successfully!');
+        closeChangeProfileImage()
+        showSuccessMessage("Profile image updated successfully!")
       } else {
-        throw new Error(response.message || 'Failed to update profile image');
+        throw new Error(response.message || "Failed to update profile image")
       }
     } catch (error) {
-      console.error('Error updating profile image:', error);
-      const errorMessage = error.response?.data?.message || error.message || 'Failed to update profile image. Please try again.';
-      alert(errorMessage);
+      console.error("Error updating profile image:", error)
+      const errorMessage =
+        error.response?.data?.message || error.message || "Failed to update profile image. Please try again."
+      alert(errorMessage)
     } finally {
-      setIsUploading(false);
-      setIsSubmitting(false);
+      setIsUploading(false)
+      setIsSubmitting(false)
     }
-  };
+  }
 
   // Open/Close Profile Image Modal
   const openChangeProfileImage = () => {
-    setShowChangeProfileImage(true);
-  };
+    setShowChangeProfileImage(true)
+  }
 
   const closeChangeProfileImage = () => {
-    setIsModalClosing(true);
-    setClosingModal("profileImage");
+    setIsModalClosing(true)
+    setClosingModal("profileImage")
     setTimeout(() => {
-      setShowChangeProfileImage(false);
-      setIsModalClosing(false);
-      setClosingModal("");
-      setPreviewImage(null);
-      setSelectedFile(null);
-    }, 400);
-  };
+      setShowChangeProfileImage(false)
+      setIsModalClosing(false)
+      setClosingModal("")
+      setPreviewImage(null)
+      setSelectedFile(null)
+    }, 400)
+  }
 
   // Handle saving intro (name, email, location)
   const handleIntroSave = async (e) => {
     e.preventDefault()
-    setIsSubmitting(true);
+    setIsSubmitting(true)
     try {
       const updatedData = {
         organizationName: editFormData.name,
@@ -314,20 +313,20 @@ function ProfilePage() {
           ...updatedData,
         }))
         closeEditIntro()
-        showSuccessMessage('Profile information updated successfully!');
+        showSuccessMessage("Profile information updated successfully!")
       }
     } catch (error) {
       console.error("Error updating profile intro:", error)
       alert("Failed to update profile. Please try again.")
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
   }
 
   // Handle saving profile description and contact info
   const handleDescriptionSave = async (e) => {
     e.preventDefault()
-    setIsSubmitting(true);
+    setIsSubmitting(true)
     try {
       const updatedData = {
         description: editFormData.description,
@@ -361,110 +360,107 @@ function ProfilePage() {
           },
         }))
         closeEditAbout()
-        showSuccessMessage('About information updated successfully!');
+        showSuccessMessage("About information updated successfully!")
       }
     } catch (error) {
       console.error("Error updating profile:", error)
       alert("Failed to update profile. Please try again.")
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
   }
 
   // Handle change password input change
   const handlePasswordChange = (e) => {
-    const { name, value } = e.target;
-    setChangePasswordData(prev => ({
+    const { name, value } = e.target
+    setChangePasswordData((prev) => ({
       ...prev,
-      [name]: value
-    }));
+      [name]: value,
+    }))
     // Clear errors when user types
-    if (passwordError) setPasswordError('');
-  };
+    if (passwordError) setPasswordError("")
+  }
 
   // Handle change password form submission
   const handleChangePassword = async (e) => {
-    e.preventDefault();
-    
+    e.preventDefault()
+
     // Check if save button was clicked
-    const isSaveClicked = e.nativeEvent.submitter?.classList.contains('save-button');
-    
+    const isSaveClicked = e.nativeEvent.submitter?.classList.contains("save-button")
+
     // Only proceed if save button was clicked
-    if (!isSaveClicked) return;
-    
+    if (!isSaveClicked) return
+
     // Validate passwords match
     if (changePasswordData.newPassword !== changePasswordData.confirmPassword) {
-      setPasswordError("New passwords don't match");
-      return;
+      setPasswordError("New passwords don't match")
+      return
     }
-    
+
     // Validate password length
     if (changePasswordData.newPassword.length < 8) {
-      setPasswordError("Password must be at least 8 characters long");
-      return;
+      setPasswordError("Password must be at least 8 characters long")
+      return
     }
-    
+
     // Validate current password is not empty
     if (!changePasswordData.currentPassword) {
-      setPasswordError("Please enter your current password");
-      return;
+      setPasswordError("Please enter your current password")
+      return
     }
-    
-    setIsChangingPassword(true);
-    setPasswordError('');
-    
+
+    setIsChangingPassword(true)
+    setPasswordError("")
+
     try {
-      const response = await changePassword(
-        changePasswordData.currentPassword,
-        changePasswordData.newPassword
-      );
-      
+      const response = await changePassword(changePasswordData.currentPassword, changePasswordData.newPassword)
+
       if (response.success) {
         // Clear the form
         setChangePasswordData({
-          currentPassword: '',
-          newPassword: '',
-          confirmPassword: ''
-        });
-        
+          currentPassword: "",
+          newPassword: "",
+          confirmPassword: "",
+        })
+
         // Close the change password modal
-        closeChangePassword();
-        
+        closeChangePassword()
+
         // Show success message
-        showPasswordSuccessMessage();
+        showPasswordSuccessMessage()
       }
     } catch (error) {
-      console.error('Error changing password:', error);
-      const errorMessage = error.response?.data?.message || 'Failed to change password. Please try again.';
-      setPasswordError(errorMessage);
+      console.error("Error changing password:", error)
+      const errorMessage = error.response?.data?.message || "Failed to change password. Please try again."
+      setPasswordError(errorMessage)
     } finally {
-      setIsChangingPassword(false);
+      setIsChangingPassword(false)
     }
-  };
+  }
 
   // Add logout handler
   const handleLogout = async () => {
     try {
       // Store the current path to redirect back after login if needed
-      localStorage.setItem('redirectAfterLogin', window.location.pathname);
-      
+      localStorage.setItem("redirectAfterLogin", window.location.pathname)
+
       // Clear any sensitive data from localStorage
-      localStorage.removeItem('organizerData');
-      
+      localStorage.removeItem("organizerData")
+
       // Try to call the logout API, but don't wait for it
       // This is a fire-and-forget approach to avoid the error message
-      logout().catch(console.error);
-      
+      logout().catch(console.error)
+
       // Clear the token and redirect immediately
-      localStorage.removeItem('authToken');
-      window.location.href = '/login';
+      localStorage.removeItem("authToken")
+      window.location.href = "/login"
     } catch (error) {
-      console.error('Error during logout:', error);
+      console.error("Error during logout:", error)
       // Ensure we still redirect even if there's an error
-      localStorage.removeItem('authToken');
-      window.location.href = '/login';
+      localStorage.removeItem("authToken")
+      window.location.href = "/login"
     }
-  };
+  }
 
   // Modal close handlers with smooth animations
   const closeSettings = () => {
@@ -507,17 +503,17 @@ function ProfilePage() {
 
   // Toggle password visibility
   const togglePasswordVisibility = (field) => {
-    setShowPasswords(prev => ({
+    setShowPasswords((prev) => ({
       ...prev,
-      [field]: !prev[field]
-    }));
-  };
+      [field]: !prev[field],
+    }))
+  }
 
   const handleEditEvent = (eventId) => {
     // Navigate to edit page or open edit modal
     // For now, we'll just log it
-    console.log('Edit event:', eventId);
-  };
+    console.log("Edit event:", eventId)
+  }
 
   if (isLoading) {
     return <div className="loading">Loading...</div>
@@ -528,7 +524,7 @@ function ProfilePage() {
   }
 
   // Filter approved events
-  const approvedEvents = submittedEvents.filter(event => event.status === 'approved');
+  const approvedEvents = submittedEvents.filter((event) => event.status === "approved")
 
   return (
     <div className="profile-page-container">
@@ -539,78 +535,79 @@ function ProfilePage() {
           <div className="fullscreen-loading-text">Submitting...</div>
         </div>
       )}
-      
-      {/* Profile Header */}
-      <div className="profile-header">
-        <div className="profile-logo" onClick={openChangeProfileImage}>
-          {organizer.logo ? (
-            <img src={organizer.logo || "/placeholder.svg"} alt="Profile" />
-          ) : (
-            <div className="logo-text">
-              <span>{organizer.organizationName?.charAt(0) || "O"}</span>
-            </div>
-          )}
-        </div>
 
-        <div className="profile-info">
-          <div className="profile-name">
-            <h1>{organizer.organizationName || "Organization Name"}</h1>
-            <button className="edit-button" onClick={() => setShowEditIntro(true)} title="Edit Profile" type="button">
-              <Pencil size={16} />
-            </button>
+      {/* Profile Header Section with Blue Background */}
+      <div className="profile-header-section">
+        {/* Profile Header */}
+        <div className="profile-header">
+          <div className="profile-logo" onClick={openChangeProfileImage}>
+            {organizer.logo ? (
+              <img src={organizer.logo || "/placeholder.svg"} alt="Profile" />
+            ) : (
+              <div className="logo-text">
+                <span>{organizer.organizationName?.charAt(0) || "O"}</span>
+              </div>
+            )}
           </div>
 
-          <div className="profile-details">
-            <div className="profile-detail">
-              <Mail size={16} />
-              <span>{organizer.email || "No email provided"}</span>
+          <div className="profile-info">
+            <div className="profile-name">
+              <h1>{organizer.organizationName || "Organization Name"}</h1>
+              <button className="edit-button" onClick={() => setShowEditIntro(true)} title="Edit Profile" type="button">
+                <Pencil size={16} />
+              </button>
             </div>
-            {organizer.location && (
+
+            <div className="profile-details">
               <div className="profile-detail">
-                <MapPin size={16} />
-                <span>{organizer.location}</span>
+                <Mail size={16} />
+                <span>{organizer.email || "No email provided"}</span>
               </div>
-            )}
-          </div>
-
-          <div className="settings-button">
-            <button className="settings-toggle" onClick={() => setShowSettings(!showSettings)}>
-              <Settings size={18} />
-              <span>Settings</span>
-            </button>
-
-            {showSettings && (
-              <div className={`settings-popup ${isSettingsClosing ? "closing" : ""}`}>
-                <div className="settings-popup-header">
-                  <h2>Settings</h2>
-                  <button onClick={closeSettings} className="close-button">
-                    <X size={16} />
-                  </button>
+              {organizer.location && (
+                <div className="profile-detail">
+                  <MapPin size={16} />
+                  <span>{organizer.location}</span>
                 </div>
-                <div className="settings-options">
-                  <button
-                    className="settings-option change-password"
-                    onClick={() => {
-                      setShowChangePassword(true)
-                      closeSettings()
-                    }}
-                  >
-                    <Lock size={16} />
-                    <span>Change Password</span>
-                  </button>
-                  <button className="settings-option logout" onClick={handleLogout}>
-                    <LogOut size={16} />
-                    <span>Logout</span>
-                  </button>
+              )}
+            </div>
+
+            <div className="settings-button">
+              <button className="settings-toggle" onClick={() => setShowSettings(!showSettings)}>
+                <Settings size={18} />
+                <span>Settings</span>
+              </button>
+
+              {showSettings && (
+                <div className={`settings-popup ${isSettingsClosing ? "closing" : ""}`}>
+                  <div className="settings-popup-header">
+                    <h2>Settings</h2>
+                    <button onClick={closeSettings} className="close-button">
+                      <X size={16} />
+                    </button>
+                  </div>
+                  <div className="settings-options">
+                    <button
+                      className="settings-option change-password"
+                      onClick={() => {
+                        setShowChangePassword(true)
+                        closeSettings()
+                      }}
+                    >
+                      <Lock size={16} />
+                      <span>Change Password</span>
+                    </button>
+                    <button className="settings-option logout" onClick={handleLogout}>
+                      <LogOut size={16} />
+                      <span>Logout</span>
+                    </button>
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
-      </div> {/* Close profile-header div */}
 
-      {/* Profile Content */}
-      <div className="profile-content">
+        {/* Profile Tabs */}
         <div className="profile-tabs">
           <button
             className={`tab ${activeTab === "submitted" ? "active" : ""}`}
@@ -625,7 +622,10 @@ function ProfilePage() {
             About
           </button>
         </div>
+      </div>
 
+      {/* Profile Content */}
+      <div className="profile-content">
         <div className="tab-content">
           {activeTab === "about" && (
             <div className="about-tab">
@@ -724,13 +724,13 @@ function ProfilePage() {
 
           {activeTab === "posts" && (
             <div className="posts-tab">
-              {submittedEvents.filter(event => event.status === 'approved').length > 0 ? (
+              {submittedEvents.filter((event) => event.status === "approved").length > 0 ? (
                 <div className="events-grid">
                   {submittedEvents
-                    .filter(event => event.status === 'approved')
+                    .filter((event) => event.status === "approved")
                     .map((event) => (
                       <EventCard key={event._id} event={event} />
-                  ))}
+                    ))}
                 </div>
               ) : (
                 <div className="no-events">
@@ -743,11 +743,7 @@ function ProfilePage() {
           {activeTab === "submitted" && (
             <div className="submitted-events-tab">
               <div className="events-list">
-                <EventsTable 
-                  events={submittedEvents} 
-                  isLoading={isLoadingEvents} 
-                  error={eventsError}
-                />
+                <EventsTable events={submittedEvents} isLoading={isLoadingEvents} error={eventsError} />
               </div>
             </div>
           )}
@@ -771,7 +767,7 @@ function ProfilePage() {
                   <input
                     type="text"
                     value={editFormData.name}
-                    onChange={(e) => setEditFormData(prev => ({ ...prev, name: e.target.value }))}
+                    onChange={(e) => setEditFormData((prev) => ({ ...prev, name: e.target.value }))}
                     placeholder="Organization name"
                     required
                   />
@@ -781,7 +777,7 @@ function ProfilePage() {
                   <input
                     type="email"
                     value={editFormData.email}
-                    onChange={(e) => setEditFormData(prev => ({ ...prev, email: e.target.value }))}
+                    onChange={(e) => setEditFormData((prev) => ({ ...prev, email: e.target.value }))}
                     placeholder="Email address"
                     required
                   />
@@ -791,7 +787,7 @@ function ProfilePage() {
                   <input
                     type="text"
                     value={editFormData.location}
-                    onChange={(e) => setEditFormData(prev => ({ ...prev, location: e.target.value }))}
+                    onChange={(e) => setEditFormData((prev) => ({ ...prev, location: e.target.value }))}
                     placeholder="Location"
                   />
                 </div>
@@ -828,7 +824,7 @@ function ProfilePage() {
                   <label>Description</label>
                   <textarea
                     value={editFormData.description}
-                    onChange={(e) => setEditFormData(prev => ({ ...prev, description: e.target.value }))}
+                    onChange={(e) => setEditFormData((prev) => ({ ...prev, description: e.target.value }))}
                     placeholder="Tell us about your organization..."
                     rows={5}
                   />
@@ -840,7 +836,7 @@ function ProfilePage() {
                     <input
                       type="tel"
                       value={editFormData.phone}
-                      onChange={(e) => setEditFormData(prev => ({ ...prev, phone: e.target.value }))}
+                      onChange={(e) => setEditFormData((prev) => ({ ...prev, phone: e.target.value }))}
                       placeholder="Phone number"
                     />
                   </div>
@@ -849,7 +845,7 @@ function ProfilePage() {
                     <input
                       type="url"
                       value={editFormData.website}
-                      onChange={(e) => setEditFormData(prev => ({ ...prev, website: e.target.value }))}
+                      onChange={(e) => setEditFormData((prev) => ({ ...prev, website: e.target.value }))}
                       placeholder="Website URL"
                     />
                   </div>
@@ -861,7 +857,7 @@ function ProfilePage() {
                     <input
                       type="url"
                       value={editFormData.facebook}
-                      onChange={(e) => setEditFormData(prev => ({ ...prev, facebook: e.target.value }))}
+                      onChange={(e) => setEditFormData((prev) => ({ ...prev, facebook: e.target.value }))}
                       placeholder="Facebook URL"
                     />
                   </div>
@@ -870,7 +866,7 @@ function ProfilePage() {
                     <input
                       type="url"
                       value={editFormData.instagram}
-                      onChange={(e) => setEditFormData(prev => ({ ...prev, instagram: e.target.value }))}
+                      onChange={(e) => setEditFormData((prev) => ({ ...prev, instagram: e.target.value }))}
                       placeholder="Instagram URL"
                     />
                   </div>
@@ -879,7 +875,7 @@ function ProfilePage() {
                     <input
                       type="url"
                       value={editFormData.linkedin}
-                      onChange={(e) => setEditFormData(prev => ({ ...prev, linkedin: e.target.value }))}
+                      onChange={(e) => setEditFormData((prev) => ({ ...prev, linkedin: e.target.value }))}
                       placeholder="LinkedIn URL"
                     />
                   </div>
@@ -928,7 +924,11 @@ function ProfilePage() {
                       className="password-input"
                       required
                     />
-                    <button type="button" className="password-toggle" onClick={() => togglePasswordVisibility("current")}>
+                    <button
+                      type="button"
+                      className="password-toggle"
+                      onClick={() => togglePasswordVisibility("current")}
+                    >
                       {showPasswords.current ? <EyeOff size={16} /> : <Eye size={16} />}
                     </button>
                   </div>
@@ -964,7 +964,11 @@ function ProfilePage() {
                       className="password-input"
                       required
                     />
-                    <button type="button" className="password-toggle" onClick={() => togglePasswordVisibility("confirm")}>
+                    <button
+                      type="button"
+                      className="password-toggle"
+                      onClick={() => togglePasswordVisibility("confirm")}
+                    >
                       {showPasswords.confirm ? <EyeOff size={16} /> : <Eye size={16} />}
                     </button>
                   </div>
@@ -990,7 +994,7 @@ function ProfilePage() {
 
       {/* Change Profile Image Modal */}
       {showChangeProfileImage && (
-        <div 
+        <div
           className={`modal-overlay ${isModalClosing && closingModal === "profileImage" ? "closing" : ""}`}
           onClick={(e) => e.target.className.includes("modal-overlay") && !isModalClosing && closeChangeProfileImage()}
         >
@@ -1005,18 +1009,18 @@ function ProfilePage() {
               <div className="image-upload-container">
                 {previewImage ? (
                   <div className="image-preview">
-                    <img src={previewImage} alt="Preview" />
+                    <img src={previewImage || "/placeholder.svg"} alt="Preview" />
                   </div>
                 ) : (
-                  <label 
-                    htmlFor="profile-image" 
+                  <label
+                    htmlFor="profile-image"
                     className="upload-placeholder"
                     onDragOver={(e) => e.preventDefault()}
                     onDrop={(e) => {
-                      e.preventDefault();
-                      const file = e.dataTransfer.files[0];
+                      e.preventDefault()
+                      const file = e.dataTransfer.files[0]
                       if (file) {
-                        handleImageChange({ target: { files: [file] } });
+                        handleImageChange({ target: { files: [file] } })
                       }
                     }}
                   >
@@ -1029,14 +1033,14 @@ function ProfilePage() {
                   id="profile-image"
                   accept="image/*"
                   onChange={handleImageChange}
-                  style={{ display: 'none' }}
+                  style={{ display: "none" }}
                 />
                 {previewImage && (
-                  <div style={{ marginTop: '1rem' }}>
-                    <button 
-                      type="button" 
+                  <div style={{ marginTop: "1rem" }}>
+                    <button
+                      type="button"
                       className="file-input-label"
-                      onClick={() => document.getElementById('profile-image').click()}
+                      onClick={() => document.getElementById("profile-image").click()}
                     >
                       Change Image
                     </button>
@@ -1045,21 +1049,16 @@ function ProfilePage() {
               </div>
             </div>
             <div className="modal-footer">
-              <button 
-                type="button"
-                className="cancel-button"
-                onClick={closeChangeProfileImage}
-                disabled={isUploading}
-              >
+              <button type="button" className="cancel-button" onClick={closeChangeProfileImage} disabled={isUploading}>
                 Cancel
               </button>
-              <button 
+              <button
                 type="button"
                 className="save-button"
                 onClick={saveProfileImage}
                 disabled={!selectedFile || isUploading}
               >
-                {isUploading ? 'Uploading...' : 'Save Changes'}
+                {isUploading ? "Uploading..." : "Save Changes"}
               </button>
             </div>
           </div>
@@ -1069,7 +1068,17 @@ function ProfilePage() {
       {/* Success Popup */}
       {successPopup.show && (
         <div className="success-popup">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
             <polyline points="22 4 12 14.01 9 11.01"></polyline>
           </svg>
@@ -1080,7 +1089,17 @@ function ProfilePage() {
       {/* Password Change Success Popup */}
       {showPasswordSuccess && (
         <div className="success-popup">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
             <polyline points="22 4 12 14.01 9 11.01"></polyline>
           </svg>
@@ -1088,7 +1107,7 @@ function ProfilePage() {
         </div>
       )}
     </div>
-  );
+  )
 }
 
-export default ProfilePage;
+export default ProfilePage

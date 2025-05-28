@@ -14,8 +14,14 @@
 /* Profile container */
 .profile-page-container {
   min-height: 100vh;
-  background: linear-gradient(to bottom right, #170e4b, #2a34ba);
+  background: #D9D9D9;
   color: white;
+}
+
+/* Profile header section with blue background */
+.profile-header-section {
+  background: linear-gradient(to bottom right, #170e4b, #2a34ba);
+  padding-bottom: 0;
 }
 
 /* Profile header */
@@ -411,28 +417,86 @@
 
 /* Description Section */
 .about-tab .section {
-  margin: 15px 0;
-  padding: 0 15px;
+  margin: 0;
+  padding: 15px; /* Changed from 10px 15px to 15px for consistent padding all around */
+  background: #D9D9D9;
+  border-radius: 0;
 }
 
-.about-tab .section h3 {
-  color: #ffffff;
+.about-tab .section:first-child {
+  border-radius: 8px 8px 0 0;
+  padding-top: 0; /* Changed from 5px to 15px for consistent padding */
+}
+
+.about-tab .section:last-child {
+  border-radius: 0 0 8px 8px;
+  padding-bottom: 15px;
+}
+
+/* About tab container */
+.about-tab {
+  background: #D9D9D9;
+  padding: 0 15px;
+  border-radius: 8px;
+}
+
+.about-tab .section h2 {
+  color: #1a1a1a;
   margin-top: 0;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   font-size: 1.1rem;
 }
 
 .about-tab .section p {
-  color: rgba(0, 0, 0, 0.8);
+  color: #1a1a1a;
   margin: 0;
   line-height: 1.6;
 }
 
-.about-tab .section hr {
-  border: none;
-  height: 1px;
-  background-color: rgba(0, 0, 0, 0.45);
-  margin: 10px 0;
+/* Contact Info Section */
+.contact-info {
+  background: #D9D9D9;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: #1a1a1a;
+}
+
+.contact-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Social Media Section */
+.social-links {
+  background: #D9D9D9;
+  padding: 15px;
+  border-radius: 8px;
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: rgba(42, 52, 186, 0.4);
+  color: white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(23, 14, 75, 0.25);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 /* Tabs */
@@ -445,7 +509,7 @@
   z-index: 1;
   align-items: flex-end;
   height: 48px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  margin-top: 0;
 }
 
 .profile-tabs-container {
@@ -482,13 +546,14 @@
   color: white;
   font-weight: 500;
   background: none;
-  border-bottom: 2px solid white;
 }
 
 /* Tab Content */
 .tab-content {
-  padding-top: 24px;
+  padding-top: 0;
   min-height: 300px;
+  background: #D9D9D9;
+  color: #333333;
 }
 
 /* About Tab Content */
@@ -502,6 +567,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 16px;
+  margin-top: 0;
 }
 
 .section-header h2 {
@@ -738,8 +804,8 @@
 }
 
 .password-input input:-webkit-autofill,
-.password-input input:-webkit-autofill:hover, 
-.password-input input:-webkit-autofill:focus, 
+.password-input input:-webkit-autofill:hover,
+.password-input input:-webkit-autofill:focus,
 .password-input input:-webkit-autofill:active {
   -webkit-box-shadow: 0 0 0 30px white inset !important;
   -webkit-text-fill-color: #111827 !important;
@@ -978,11 +1044,11 @@
 }
 
 /* Ensure all form controls have the same height */
-.form-group input[type='text'],
-.form-group input[type='email'],
-.form-group input[type='tel'],
-.form-group input[type='url'],
-.form-group input[type='password'],
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="url"],
+.form-group input[type="password"],
 .form-group select,
 .form-group textarea {
   min-height: 46px;
@@ -1205,7 +1271,7 @@
     flex-direction: column;
     height: auto;
   }
-  
+
   .event-image-container {
     width: 100%;
     height: 180px;
@@ -1507,15 +1573,15 @@
   .events-table {
     display: block;
   }
-  
+
   .events-table thead {
     display: none;
   }
-  
+
   .events-table tbody {
     display: block;
   }
-  
+
   .events-table tr {
     display: flex;
     flex-direction: column;
@@ -1524,7 +1590,7 @@
     border-radius: 6px;
     margin-bottom: 1rem;
   }
-  
+
   .events-table td {
     display: flex;
     justify-content: space-between;
@@ -1533,7 +1599,7 @@
     position: relative;
     padding-left: 120px;
   }
-  
+
   .events-table td::before {
     content: attr(data-label);
     position: absolute;
@@ -1541,7 +1607,7 @@
     font-weight: 500;
     color: var(--text-secondary);
   }
-  
+
   .btn-cancel {
     margin-left: auto;
   }
@@ -1682,6 +1748,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 .upload-placeholder {
@@ -1978,8 +2045,12 @@
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .fullscreen-loading-text {
@@ -1993,4 +2064,42 @@
 body.loading-active {
   overflow: auto;
   height: auto;
+}
+
+/* Footer Styles */
+.footer,
+footer,
+.page-footer,
+.site-footer {
+  background: #D9D9D9 !important;
+  background-color: #D9D9D9 !important;
+  color: #1a1a1a;
+}
+
+/* Override any white backgrounds on footer elements */
+.footer *,
+footer *,
+.page-footer *,
+.site-footer * {
+  background-color: transparent;
+}
+
+/* Ensure footer blends with page background */
+.footer.bg-white,
+footer.bg-white,
+.page-footer.bg-white,
+.site-footer.bg-white {
+  background: #D9D9D9 !important;
+  background-color: #D9D9D9 !important;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #e5e7eb;
+  background-color: #D9D9D9;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
 }

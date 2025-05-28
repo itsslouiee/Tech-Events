@@ -55,13 +55,14 @@ const getPublicOrganizerProfile = async (organizerId) => {
 const getPublicOrganizerEvents = async (organizerId) => {
   try {
     console.log(`Fetching public events for organizer ID: ${organizerId}`);
-    // Note: Adjust this endpoint based on your actual public events endpoint
     const response = await publicApi.get(`/public/organizer/${organizerId}/events`);
+    console.log('Complete events data:', response.data.data);
     return response.data;
   } catch (error) {
     console.error('Error in getPublicOrganizerEvents:', {
       message: error.message,
       status: error.response?.status,
+      data: error.response?.data
     });
     // Return empty array instead of throwing to prevent UI breakage
     return { success: true, data: [] };
