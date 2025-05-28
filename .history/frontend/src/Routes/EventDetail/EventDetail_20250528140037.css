@@ -1,0 +1,240 @@
+/* Common styles */
+.event-section {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.event-section h2 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.event-section-content {
+  color: #666;
+  line-height: 1.6;
+}
+
+.event-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.event-section-icon {
+  color: #666;
+  flex-shrink: 0;
+}
+
+/* Event Detail Container */
+.event-detail-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Event Header */
+.event-header {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.event-organizername {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.event-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.event-name {
+  font-size: 1.8rem;
+  color: #333;
+  margin: 0;
+}
+
+/* Event Tags */
+.event-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.event-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f5f5f5;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.organizer-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Event Badges */
+.event-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.event-badge {
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+/* Category Badges */
+.category-badge {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.hackathon-badge {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.workshop-badge {
+  background: #e8eaf6;
+  color: #3f51b5;
+}
+
+.conference-badge {
+  background: #fce4ec;
+  color: #c2185b;
+}
+
+/* Event Info */
+.event-info {
+  margin: 0;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Event Prize Items */
+.event-prize-item {
+  margin-bottom: 10px;
+}
+
+/* Sponsors Grid */
+.sponsors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 20px;
+}
+
+.sponsor-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.sponsor-logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.sponsor-name {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Event Link */
+.event-link {
+  color: #1976d2;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.event-link:hover {
+  text-decoration: underline;
+}
+
+/* Loading and Error States */
+.loading,
+.error {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+.error {
+  color: #d32f2f;
+}
+
+/* Responsive Styles */
+/* @media (max-width: 768px) {
+  .event-card {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .event-name {
+    font-size: 1.8rem;
+  }
+
+  .event-tags,
+  .event-badges {
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .event-tag,
+  .event-badge {
+    width: 100%;
+    text-align: center;
+  }
+} */
+
+.timeline-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.timeline-period {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.timeline-label {
+  font-weight: 600;
+  color: #170e4b;
+  min-width: 50px;
+}
+
+.timeline-date {
+  color: #333;
+}

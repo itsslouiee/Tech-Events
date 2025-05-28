@@ -11,14 +11,23 @@ function EventCard({ event }) {
     return `${day}/${month}/${year}`;
   };
 
+  const handleImageError = (e) => {
+    e.target.src = "/images/placeholder.png";
+  };
+
+  const handleLogoError = (e) => {
+    e.target.src = "/images/avatar.png";
+  };
+
   return (
-    <Link to={`/event/${event.id || event._id}`} className="event-card">
+    <Link to={`/event/${event._id}`} className="event-card">
       {" "}
       <div className="event-image-container">
         <img
           src={event.image || "/images/placeholder.png"}
           alt={event.title}
           className="event-image"
+          onError={handleImageError}
         />
         <div className="event-image-overlay"></div>
         <div className="event-logo-container">
@@ -26,6 +35,7 @@ function EventCard({ event }) {
             src={event.logo || "/images/avatar.png"}
             alt="Organizer Logo"
             className="event-logo"
+            onError={handleLogoError}
           />
         </div>
       </div>
