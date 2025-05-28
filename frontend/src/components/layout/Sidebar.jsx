@@ -38,34 +38,29 @@ function Sidebar() {
   };
 
   return (
-    <div className="flex flex-col w-64 bg-white border-r">
-      <div className="p-6">
-        <Link to="/dashboard" className="flex items-center">
-          <img src={ogo} alt="TechEvents Logo" className="h-10" />
+    <div className="admin-panel-sidebar">
+      <div className="admin-panel-logo">
+        <Link to="/dashboard">
+          <img src={ogo} alt="TechEvents Logo" />
         </Link>
       </div>
-      <nav className="flex-1 px-4 pb-4 space-y-1">
+      <nav className="admin-panel-nav">
         {navigation.map((item) => (
           <Link
             key={item.name}
             to={item.href}
-            className={`flex items-center px-4 py-3 text-sm font-medium rounded-md ${
-              location.pathname === item.href
-                ? "bg-indigo-50 text-indigo-700"
-                : "text-gray-600 hover:bg-gray-50"
+            className={`admin-panel-nav-item ${
+              location.pathname === item.href ? "active" : ""
             }`}
           >
-            <item.icon className="mr-3 h-5 w-5" />
+            <item.icon className="admin-panel-nav-icon" />
             {item.name}
           </Link>
         ))}
       </nav>
-      <div className="p-4 border-t">
-        <button
-          onClick={handleLogout}
-          className="flex items-center px-4 py-3 text-sm font-medium text-gray-600 rounded-md hover:bg-gray-50 w-full"
-        >
-          <LogOut className="mr-3 h-5 w-5" />
+      <div className="admin-panel-footer">
+        <button onClick={handleLogout} className="admin-panel-logout">
+          <LogOut className="admin-panel-nav-icon" />
           Log Out
         </button>
       </div>

@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { adminService } from "../api/adminService";
+import Alert from "../components/ui/Alert";
+import Input from "../components/ui/Input";
+import Button from "../components/ui/Button";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -35,60 +38,54 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f4fa] flex items-center justify-center">
-      <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
-        <h1 className="text-2xl font-bold text-indigo-900 mb-6">Admin Login</h1>
+    <div className="admin-panel-login-container">
+      <div className="admin-panel-login-card">
+        <h1 className="admin-panel-login-title">Admin Login</h1>
 
         {error && (
-          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+          <Alert variant="error" className="admin-panel-login-alert">
             {error}
-          </div>
+          </Alert>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-gray-700"
-            >
+        <form onSubmit={handleSubmit} className="admin-panel-login-form">
+          <div className="admin-panel-form-group">
+            <label htmlFor="email" className="admin-panel-form-label">
               Email
             </label>
-            <input
+            <Input
               type="email"
               id="email"
               name="email"
               value={credentials.email}
               onChange={handleChange}
               required
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500"
+              className="admin-panel-form-input"
             />
           </div>
 
-          <div>
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-gray-700"
-            >
+          <div className="admin-panel-form-group">
+            <label htmlFor="password" className="admin-panel-form-label">
               Password
             </label>
-            <input
+            <Input
               type="password"
               id="password"
               name="password"
               value={credentials.password}
               onChange={handleChange}
               required
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500"
+              className="admin-panel-form-input"
             />
           </div>
 
-          <button
+          <Button
             type="submit"
             disabled={loading}
-            className="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:bg-indigo-400"
+            className="admin-panel-login-button"
           >
             {loading ? "Logging in..." : "Login"}
-          </button>
+          </Button>
         </form>
       </div>
     </div>

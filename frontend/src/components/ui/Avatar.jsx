@@ -1,14 +1,9 @@
-import React from 'react';
+import React from "react";
 
-function Avatar({ children, className = '', ...props }) {
+const Avatar = ({ src, alt, className = "" }) => {
   return (
-    <div 
-      className={`inline-flex items-center justify-center h-10 w-10 rounded-full bg-gray-200 text-gray-600 ${className}`} 
-      {...props}
-    >
-      {children}
-    </div>
+    <img src={src} alt={alt} className={`admin-panel-avatar ${className}`} />
   );
-}
+};
 
 export default Avatar;

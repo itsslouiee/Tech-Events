@@ -6,6 +6,7 @@ import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 import { adminService } from "../api/adminService";
 import { useToast } from "../components/ui/Toast";
+import Card from "../components/ui/Card";
 
 function Organizers() {
   const [search, setSearch] = useState("");
@@ -49,36 +50,38 @@ function Organizers() {
   );
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-indigo-900">Organizers</h1>
-        <div className="flex items-center gap-2">
-          <div className="relative">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-500" />
+    <div className="admin-panel-page">
+      <div className="admin-panel-page-header">
+        <h1 className="admin-panel-page-title">Organizers</h1>
+        <div className="admin-panel-page-actions">
+          <div className="admin-panel-search">
+            <div className="admin-panel-search-icon">
+              <Search className="admin-panel-icon" />
+            </div>
             <Input
               type="search"
               placeholder="Search"
-              className="w-64 pl-8 rounded-md border border-gray-300"
+              className="admin-panel-search-input"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
           <Link to="/organizers-submission">
-            <Button variant="link" className="text-indigo-600 font-medium">
+            <Button variant="link" className="admin-panel-link">
               See Submissions
             </Button>
           </Link>
         </div>
       </div>
-      <div className="bg-white rounded-lg shadow p-6">
+      <Card className="admin-panel-page-content">
         {loading ? (
-          <div className="flex justify-center items-center h-64">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+          <div className="admin-panel-loading">
+            <div className="admin-panel-spinner"></div>
           </div>
         ) : (
           <OrganizersTable data={filteredOrganizers} />
         )}
-      </div>
+      </Card>
     </div>
   );
 }

@@ -15,6 +15,8 @@ import { Users, Calendar, ClipboardCheck } from "lucide-react";
 import { adminService } from "../api/adminService";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "../components/ui/Toast";
+import Card from "../components/ui/Card";
+import Alert from "../components/ui/Alert";
 
 // Register ChartJS components
 ChartJS.register(
@@ -208,121 +210,78 @@ const Dashboard = () => {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center h-screen">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+      <div className="admin-panel-loading">
+        <div className="admin-panel-spinner"></div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="p-6">
-        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
-          {error}
-        </div>
+      <div className="admin-panel-error-container">
+        <Alert variant="error">{error}</Alert>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold text-indigo-900">Dashboard</h1>
+    <div className="admin-panel-dashboard">
+      <h1 className="admin-panel-dashboard-title">Dashboard</h1>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white p-6 rounded-lg shadow">
-          <div className="flex items-center">
-            <div className="p-3 rounded-full bg-indigo-100 text-indigo-600">
-              <Users className="h-6 w-6" />
+      <div className="admin-panel-stats-grid">
+        <Card className="admin-panel-stats-card">
+          <div className="admin-panel-stats-content">
+            <div className="admin-panel-stats-icon">
+              <Users className="admin-panel-icon" />
             </div>
-            <div className="ml-4">
-              <h2 className="text-sm font-medium text-gray-600">
-                Total Organizers
-              </h2>
-              <p className="text-2xl font-semibold text-gray-900">
-                {stats.totalOrganizers}
-              </p>
+            <div className="admin-panel-stats-info">
+              <h2 className="admin-panel-stats-label">Total Organizers</h2>
+              <p className="admin-panel-stats-value">{stats.totalOrganizers}</p>
             </div>
           </div>
-        </div>
+        </Card>
 
-        <div className="bg-white p-6 rounded-lg shadow">
-          <div className="flex items-center">
-            <div className="p-3 rounded-full bg-green-100 text-green-600">
-              <Calendar className="h-6 w-6" />
+        <Card className="admin-panel-stats-card">
+          <div className="admin-panel-stats-content">
+            <div className="admin-panel-stats-icon">
+              <Calendar className="admin-panel-icon" />
             </div>
-            <div className="ml-4">
-              <h2 className="text-sm font-medium text-gray-600">
-                Total Events
-              </h2>
-              <p className="text-2xl font-semibold text-gray-900">
-                {stats.totalEvents}
-              </p>
+            <div className="admin-panel-stats-info">
+              <h2 className="admin-panel-stats-label">Total Events</h2>
+              <p className="admin-panel-stats-value">{stats.totalEvents}</p>
             </div>
           </div>
-        </div>
+        </Card>
 
-        <div className="bg-white p-6 rounded-lg shadow">
-          <div className="flex items-center">
-            <div className="p-3 rounded-full bg-yellow-100 text-yellow-600">
-              <ClipboardCheck className="h-6 w-6" />
+        <Card className="admin-panel-stats-card">
+          <div className="admin-panel-stats-content">
+            <div className="admin-panel-stats-icon">
+              <ClipboardCheck className="admin-panel-icon" />
             </div>
-            <div className="ml-4">
-              <h2 className="text-sm font-medium text-gray-600">
-                Pending Approvals
-              </h2>
-              <p className="text-2xl font-semibold text-gray-900">
+            <div className="admin-panel-stats-info">
+              <h2 className="admin-panel-stats-label">Pending Approvals</h2>
+              <p className="admin-panel-stats-value">
                 {stats.pendingApprovals}
               </p>
             </div>
           </div>
-        </div>
+        </Card>
       </div>
 
       {/* Charts */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Line Chart */}
-        <div className="bg-white p-6 rounded-lg shadow">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">
-            Weekly Overview
-          </h2>
-          <div className="h-[300px]">
+      <div className="admin-panel-charts-grid">
+        <Card className="admin-panel-chart-card">
+          <div className="admin-panel-chart-container">
             <Line data={lineChartData} options={lineChartOptions} />
           </div>
-        </div>
+        </Card>
 
-        {/* Doughnut Chart */}
-        <div className="bg-white p-6 rounded-lg shadow">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">
-            Distribution
-          </h2>
-          <div className="h-[300px]">
+        <Card className="admin-panel-chart-card">
+          <div className="admin-panel-chart-container">
             <Doughnut data={doughnutChartData} options={doughnutChartOptions} />
           </div>
-        </div>
-      </div>
-
-      {/* Quick Actions */}
-      <div className="bg-white p-6 rounded-lg shadow">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">
-          Quick Actions
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <button
-            onClick={() => navigate("/organizers-submission")}
-            className="flex items-center justify-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50"
-          >
-            <ClipboardCheck className="h-5 w-5 text-indigo-600 mr-2" />
-            <span>Review Organizer Submissions</span>
-          </button>
-          <button
-            onClick={() => navigate("/events-submission")}
-            className="flex items-center justify-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50"
-          >
-            <Calendar className="h-5 w-5 text-indigo-600 mr-2" />
-            <span>Review Event Submissions</span>
-          </button>
-        </div>
+        </Card>
       </div>
     </div>
   );

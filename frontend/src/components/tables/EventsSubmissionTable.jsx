@@ -75,112 +75,102 @@ const EventsSubmissionTable = ({ submissions, onSubmissionUpdated }) => {
   };
 
   return (
-    <div className="overflow-x-auto">
-      <table className="min-w-full bg-white">
+    <div className="admin-panel-table-container">
+      <table className="admin-panel-table">
         <thead>
-          <tr className="bg-gray-100">
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Event Name
-            </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Organization
-            </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Category
-            </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Location
-            </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Date & Time
-            </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Actions
-            </th>
+          <tr className="admin-panel-table-header">
+            <th className="admin-panel-table-header-cell">Event Name</th>
+            <th className="admin-panel-table-header-cell">Organization</th>
+            <th className="admin-panel-table-header-cell">Category</th>
+            <th className="admin-panel-table-header-cell">Location</th>
+            <th className="admin-panel-table-header-cell">Date & Time</th>
+            <th className="admin-panel-table-header-cell">Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-200">
+        <tbody className="admin-panel-table-body">
           {submissions.map((submission) => (
-            <tr key={submission._id}>
-              <td className="px-6 py-4 whitespace-nowrap">
-                <div className="flex items-center">
+            <tr key={submission._id} className="admin-panel-table-row">
+              <td className="admin-panel-table-cell">
+                <div className="admin-panel-table-cell-content">
                   {submission.logo && (
                     <img
                       src={submission.logo}
                       alt={submission.eventName}
-                      className="h-10 w-10 rounded-full mr-3"
+                      className="admin-panel-table-cell-image"
                     />
                   )}
-                  <div className="text-sm font-medium text-gray-900">
+                  <div className="admin-panel-table-cell-text">
                     {submission.eventName}
                   </div>
                 </div>
               </td>
-              <td className="px-6 py-4 whitespace-nowrap">
-                <div className="text-sm text-gray-900">
+              <td className="admin-panel-table-cell">
+                <div className="admin-panel-table-cell-text">
                   {submission.organizerId?.organizationName || "Not specified"}
                 </div>
               </td>
-              <td className="px-6 py-4 whitespace-nowrap">
-                <div className="text-sm text-gray-900">
+              <td className="admin-panel-table-cell">
+                <div className="admin-panel-table-cell-text">
                   {submission.category}
                 </div>
               </td>
-              <td className="px-6 py-4 whitespace-nowrap">
-                <div className="text-sm text-gray-900">
+              <td className="admin-panel-table-cell">
+                <div className="admin-panel-table-cell-text">
                   {getLocation(submission)}
                 </div>
                 {submission.organizerName && (
-                  <div className="text-xs text-gray-500">
+                  <div className="admin-panel-table-cell-text-secondary">
                     Organizer: {submission.organizerName}
                   </div>
                 )}
               </td>
-              <td className="px-6 py-4 whitespace-nowrap">
-                <div className="text-sm text-gray-900">
+              <td className="admin-panel-table-cell">
+                <div className="admin-panel-table-cell-text">
                   {submission.startDate}
                 </div>
                 {submission.endDate && (
-                  <div className="text-xs text-gray-500">
+                  <div className="admin-panel-table-cell-text-secondary">
                     to {submission.endDate}
                   </div>
                 )}
               </td>
-              <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
-                <Button
-                  onClick={() => handleApprove(submission._id)}
-                  disabled={
-                    processingId === `approve-${submission._id}` ||
-                    processingId === `reject-${submission._id}`
-                  }
-                  className="bg-green-600 hover:bg-green-700 text-white"
-                >
-                  {processingId === `approve-${submission._id}` ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                      Processing...
-                    </>
-                  ) : (
-                    "Approve"
-                  )}
-                </Button>
-                <Button
-                  onClick={() => handleReject(submission._id)}
-                  disabled={
-                    processingId === `approve-${submission._id}` ||
-                    processingId === `reject-${submission._id}`
-                  }
-                  className="bg-red-600 hover:bg-red-700 text-white"
-                >
-                  {processingId === `reject-${submission._id}` ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                      Processing...
-                    </>
-                  ) : (
-                    "Reject"
-                  )}
-                </Button>
+              <td className="admin-panel-table-cell">
+                <div className="admin-panel-table-actions">
+                  <Button
+                    onClick={() => handleApprove(submission._id)}
+                    disabled={
+                      processingId === `approve-${submission._id}` ||
+                      processingId === `reject-${submission._id}`
+                    }
+                    variant="success"
+                  >
+                    {processingId === `approve-${submission._id}` ? (
+                      <>
+                        <Loader2 className="admin-panel-icon-spin" />
+                        Processing...
+                      </>
+                    ) : (
+                      "Approve"
+                    )}
+                  </Button>
+                  <Button
+                    onClick={() => handleReject(submission._id)}
+                    disabled={
+                      processingId === `approve-${submission._id}` ||
+                      processingId === `reject-${submission._id}`
+                    }
+                    variant="destructive"
+                  >
+                    {processingId === `reject-${submission._id}` ? (
+                      <>
+                        <Loader2 className="admin-panel-icon-spin" />
+                        Processing...
+                      </>
+                    ) : (
+                      "Reject"
+                    )}
+                  </Button>
+                </div>
               </td>
             </tr>
           ))}

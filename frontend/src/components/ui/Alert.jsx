@@ -1,37 +1,34 @@
-import React from 'react';
+import React from "react";
 
-function Alert({ children, variant = 'default', className = '', ...props }) {
-  const variantClasses = {
-    default: 'bg-blue-50 text-blue-800 border-blue-200',
-    destructive: 'bg-red-50 text-red-800 border-red-200',
-    success: 'bg-green-50 text-green-800 border-green-200',
-  };
-  
+const Alert = ({ variant = "success", children, className = "" }) => {
+  const variantClass =
+    variant === "success"
+      ? "admin-panel-alert-success"
+      : "admin-panel-alert-error";
+
   return (
-    <div 
-      className={`p-4 border rounded-md ${variantClasses[variant]} ${className}`} 
-      role="alert" 
-      {...props}
-    >
+    <div className={`admin-panel-alert ${variantClass} ${className}`}>
       {children}
     </div>
   );
-}
+};
 
-function AlertTitle({ children, className = '', ...props }) {
+export default Alert;
+
+function AlertTitle({ children, className = "", ...props }) {
   return (
-    <h5 className={`font-medium mb-1 ${className}`} {...props}>
+    <h5 className={`admin-panel-alert-title ${className}`} {...props}>
       {children}
     </h5>
   );
 }
 
-function AlertDescription({ children, className = '', ...props }) {
+function AlertDescription({ children, className = "", ...props }) {
   return (
-    <div className={`text-sm ${className}`} {...props}>
+    <div className={`admin-panel-alert-description ${className}`} {...props}>
       {children}
     </div>
   );
 }
 
-export { Alert, AlertTitle, AlertDescription };
+export { AlertTitle, AlertDescription };

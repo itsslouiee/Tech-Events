@@ -53,71 +53,82 @@ function OrganizersSubmissionTable({ data, onApprove, onReject }) {
   };
 
   return (
-    <div className="bg-white rounded-lg overflow-hidden shadow">
-      <div className="grid grid-cols-6 gap-4 p-4 bg-gray-50 border-b">
-        <div className="font-medium text-gray-500">Name</div>
-        <div className="font-medium text-gray-500">Email</div>
-        <div className="font-medium text-gray-500">Location</div>
-        <div className="font-medium text-gray-500">Date</div>
-        <div className="font-medium text-gray-500">Document</div>
-        <div className="font-medium text-gray-500">Actions</div>
+    <div className="admin-panel-card">
+      <div className="admin-panel-table-header">
+        <div className="admin-panel-table-header-cell">Name</div>
+        <div className="admin-panel-table-header-cell">Email</div>
+        <div className="admin-panel-table-header-cell">Location</div>
+        <div className="admin-panel-table-header-cell">Date</div>
+        <div className="admin-panel-table-header-cell">Document</div>
+        <div className="admin-panel-table-header-cell">Actions</div>
       </div>
       {data.length === 0 ? (
-        <div className="p-8 text-center text-gray-500">
-          No submissions found
-        </div>
+        <div className="admin-panel-table-empty">No submissions found</div>
       ) : (
-        <div className="divide-y">
+        <div className="admin-panel-table-body">
           {data.map((submission) => (
-            <div
-              key={submission.id}
-              className="grid grid-cols-6 gap-4 p-4 items-center"
-            >
-              <div className="font-medium truncate">{submission.name}</div>
-              <div className="text-gray-600 truncate">{submission.email}</div>
-              <div className="text-gray-600 truncate">
-                {submission.location}
+            <div key={submission.id} className="admin-panel-table-row">
+              <div className="admin-panel-table-cell">
+                <div className="admin-panel-table-cell-text">
+                  {submission.name}
+                </div>
               </div>
-              <div className="text-gray-600">{submission.date}</div>
-              <div>
+              <div className="admin-panel-table-cell">
+                <div className="admin-panel-table-cell-text">
+                  {submission.email}
+                </div>
+              </div>
+              <div className="admin-panel-table-cell">
+                <div className="admin-panel-table-cell-text">
+                  {submission.location}
+                </div>
+              </div>
+              <div className="admin-panel-table-cell">
+                <div className="admin-panel-table-cell-text">
+                  {submission.date}
+                </div>
+              </div>
+              <div className="admin-panel-table-cell">
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="text-indigo-600 hover:text-indigo-700"
+                  className="admin-panel-btn-icon"
                   onClick={() => handleDocumentPreview(submission.documentUrl)}
                 >
-                  <Eye className="h-5 w-5" />
+                  <Eye className="admin-panel-icon" />
                 </Button>
               </div>
-              <div className="flex gap-2">
-                <Button
-                  onClick={() => handleApprove(submission.id)}
-                  disabled={
-                    processingId === `approve-${submission.id}` ||
-                    processingId === `reject-${submission.id}`
-                  }
-                  className="bg-green-600 hover:bg-green-700 text-white"
-                >
-                  {processingId === `approve-${submission.id}` ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    "Approve"
-                  )}
-                </Button>
-                <Button
-                  onClick={() => handleReject(submission.id)}
-                  disabled={
-                    processingId === `approve-${submission.id}` ||
-                    processingId === `reject-${submission.id}`
-                  }
-                  className="bg-red-600 hover:bg-red-700 text-white"
-                >
-                  {processingId === `reject-${submission.id}` ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    "Reject"
-                  )}
-                </Button>
+              <div className="admin-panel-table-cell">
+                <div className="admin-panel-table-actions">
+                  <Button
+                    onClick={() => handleApprove(submission.id)}
+                    disabled={
+                      processingId === `approve-${submission.id}` ||
+                      processingId === `reject-${submission.id}`
+                    }
+                    variant="success"
+                  >
+                    {processingId === `approve-${submission.id}` ? (
+                      <Loader2 className="admin-panel-icon-spin" />
+                    ) : (
+                      "Approve"
+                    )}
+                  </Button>
+                  <Button
+                    onClick={() => handleReject(submission.id)}
+                    disabled={
+                      processingId === `approve-${submission.id}` ||
+                      processingId === `reject-${submission.id}`
+                    }
+                    variant="destructive"
+                  >
+                    {processingId === `reject-${submission.id}` ? (
+                      <Loader2 className="admin-panel-icon-spin" />
+                    ) : (
+                      "Reject"
+                    )}
+                  </Button>
+                </div>
               </div>
             </div>
           ))}

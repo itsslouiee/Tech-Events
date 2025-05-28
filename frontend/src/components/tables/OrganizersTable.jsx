@@ -41,59 +41,74 @@ function OrganizersTable({ data }) {
   };
 
   return (
-    <div className="bg-white rounded-lg overflow-hidden shadow">
-      <div className="grid grid-cols-5 gap-4 p-4 bg-gray-50 border-b">
-        <div className="font-medium text-gray-500">Organization</div>
-        <div className="font-medium text-gray-500">Email</div>
-        <div className="font-medium text-gray-500">Location</div>
-        <div className="font-medium text-gray-500">Date</div>
-        <div className="font-medium text-gray-500">Actions</div>
+    <div className="admin-panel-card">
+      <div className="admin-panel-table-header">
+        <div className="admin-panel-table-header-cell">Organization</div>
+        <div className="admin-panel-table-header-cell">Email</div>
+        <div className="admin-panel-table-header-cell">Location</div>
+        <div className="admin-panel-table-header-cell">Date</div>
+        <div className="admin-panel-table-header-cell">Actions</div>
       </div>
       {organizers.length === 0 ? (
-        <div className="p-8 text-center text-gray-500">No organizers found</div>
+        <div className="admin-panel-table-empty">No organizers found</div>
       ) : (
-        <div className="divide-y">
+        <div className="admin-panel-table-body">
           {organizers.map((organizer) => (
-            <div
-              key={organizer.id}
-              className="grid grid-cols-5 gap-4 p-4 items-center"
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="h-8 w-8 flex-shrink-0 rounded-full overflow-hidden bg-blue-500 flex items-center justify-center">
-                  {organizer.logo ? (
-                    <img
-                      src={organizer.logo}
-                      alt={organizer.name}
-                      className="h-full w-full object-cover"
-                      onError={(e) => {
-                        e.target.onerror = null;
-                        e.target.src = "";
-                        e.target.parentElement.classList.add("bg-blue-500");
-                        e.target.parentElement.innerHTML = `<span class="text-xs text-white">${organizer.name.charAt(
-                          0
-                        )}</span>`;
-                      }}
-                    />
-                  ) : (
-                    <span className="text-xs text-white">
-                      {organizer.name.charAt(0)}
-                    </span>
-                  )}
+            <div key={organizer.id} className="admin-panel-table-row">
+              <div className="admin-panel-table-cell">
+                <div className="admin-panel-table-cell-content">
+                  <div className="admin-panel-table-cell-image">
+                    {organizer.logo ? (
+                      <img
+                        src={organizer.logo}
+                        alt={organizer.name}
+                        className="admin-panel-table-cell-image"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = "";
+                          e.target.parentElement.classList.add(
+                            "admin-panel-table-cell-image-fallback"
+                          );
+                          e.target.parentElement.innerHTML = `<span class="admin-panel-table-cell-image-text">${organizer.name.charAt(
+                            0
+                          )}</span>`;
+                        }}
+                      />
+                    ) : (
+                      <span className="admin-panel-table-cell-image-text">
+                        {organizer.name.charAt(0)}
+                      </span>
+                    )}
+                  </div>
+                  <span className="admin-panel-table-cell-text">
+                    {organizer.name}
+                  </span>
                 </div>
-                <span className="font-medium truncate">{organizer.name}</span>
               </div>
-              <div className="text-gray-600 truncate">{organizer.email}</div>
-              <div className="text-gray-600 truncate">{organizer.location}</div>
-              <div className="text-gray-600">{organizer.date}</div>
-              <div>
+              <div className="admin-panel-table-cell">
+                <div className="admin-panel-table-cell-text">
+                  {organizer.email}
+                </div>
+              </div>
+              <div className="admin-panel-table-cell">
+                <div className="admin-panel-table-cell-text">
+                  {organizer.location}
+                </div>
+              </div>
+              <div className="admin-panel-table-cell">
+                <div className="admin-panel-table-cell-text">
+                  {organizer.date}
+                </div>
+              </div>
+              <div className="admin-panel-table-cell">
                 <Button
                   onClick={() => handleDelete(organizer.id)}
-                  className="bg-red-600 hover:bg-red-700 text-white"
+                  variant="destructive"
                   disabled={deletingId === organizer.id}
                 >
                   {deletingId === organizer.id ? (
                     <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      <Loader2 className="admin-panel-icon-spin" />
                       Deleting...
                     </>
                   ) : (

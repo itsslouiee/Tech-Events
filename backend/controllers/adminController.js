@@ -13,8 +13,6 @@ const {
   eventRejectionEmailTemplate,
   eventDeletionEmailTemplate,
 } = require("../utils/emailTemplate");
-const mongoose = require("mongoose");
-
 //14 FCTS HERE
 
 //fetch "pending" registrations

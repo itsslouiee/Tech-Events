@@ -47,68 +47,60 @@ const EventsTable = ({ events, onEventDeleted }) => {
   };
 
   return (
-    <div className="overflow-x-auto">
-      <table className="min-w-full bg-white">
+    <div className="admin-panel-table-container">
+      <table className="admin-panel-table">
         <thead>
-          <tr className="bg-gray-100">
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Event Name
-            </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Category
-            </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Location
-            </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Date & Time
-            </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Actions
-            </th>
+          <tr className="admin-panel-table-header">
+            <th className="admin-panel-table-header-cell">Event Name</th>
+            <th className="admin-panel-table-header-cell">Category</th>
+            <th className="admin-panel-table-header-cell">Location</th>
+            <th className="admin-panel-table-header-cell">Date & Time</th>
+            <th className="admin-panel-table-header-cell">Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-200">
+        <tbody className="admin-panel-table-body">
           {events.map((event) => (
-            <tr key={event._id}>
-              <td className="px-6 py-4 whitespace-nowrap">
-                <div className="flex items-center">
+            <tr key={event._id} className="admin-panel-table-row">
+              <td className="admin-panel-table-cell">
+                <div className="admin-panel-table-cell-content">
                   {event.logo && (
                     <img
                       src={event.logo}
                       alt={event.eventName}
-                      className="h-10 w-10 rounded-full mr-3"
+                      className="admin-panel-table-cell-image"
                     />
                   )}
-                  <div className="text-sm font-medium text-gray-900">
+                  <div className="admin-panel-table-cell-text">
                     {event.eventName}
                   </div>
                 </div>
               </td>
-              <td className="px-6 py-4 whitespace-nowrap">
-                <div className="text-sm text-gray-900">{event.category}</div>
+              <td className="admin-panel-table-cell">
+                <div className="admin-panel-table-cell-text">
+                  {event.category}
+                </div>
               </td>
-              <td className="px-6 py-4 whitespace-nowrap">
-                <div className="text-sm text-gray-900">
+              <td className="admin-panel-table-cell">
+                <div className="admin-panel-table-cell-text">
                   {getLocation(event)}
                 </div>
               </td>
-              <td className="px-6 py-4 whitespace-nowrap">
-                <div className="text-sm text-gray-900">{event.startDate}</div>
+              <td className="admin-panel-table-cell">
+                <div className="admin-panel-table-cell-text">
+                  {event.startDate}
+                </div>
                 {event.endDate && (
-                  <div className="text-xs text-gray-500">
+                  <div className="admin-panel-table-cell-text-secondary">
                     to {event.endDate}
                   </div>
                 )}
               </td>
-              <td className="px-6 py-4 whitespace-nowrap text-left text-sm font-medium">
+              <td className="admin-panel-table-cell">
                 <button
                   onClick={() => handleDelete(event._id)}
                   disabled={processingId === event._id}
-                  className={`px-3 py-2 rounded-md text-white font-medium transition-colors ${
-                    processingId === event._id
-                      ? "bg-red-400 cursor-not-allowed"
-                      : "bg-red-600 hover:bg-red-700"
+                  className={`admin-panel-btn admin-panel-btn-destructive ${
+                    processingId === event._id ? "admin-panel-btn-disabled" : ""
                   }`}
                 >
                   {processingId === event._id ? "Deleting..." : "Delete"}

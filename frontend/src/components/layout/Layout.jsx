@@ -2,14 +2,15 @@ import React from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import ogo from "../../assets/ogo.png"; // adjust the path as needed
+import "../../adminPanel.css";
 
 function Layout() {
   return (
-    <div className="flex h-screen bg-gray-100">
+    <div className="admin-panel-container">
       <Sidebar />
-      <div className="flex-1 flex flex-col">
+      <div className="admin-panel-main">
         <Header />
-        <main className="flex-1 overflow-auto p-6 bg-gray-100">
+        <main className="admin-panel-content">
           <Outlet />
         </main>
       </div>
@@ -19,8 +20,8 @@ function Layout() {
 
 function Header() {
   return (
-    <header className="flex items-center gap-2 p-4 bg-white shadow">
-      <span className="text-2xl font-bold text-indigo-900"></span>
+    <header className="admin-panel-header">
+      <span className="admin-panel-header-title"></span>
     </header>
   );
 }
