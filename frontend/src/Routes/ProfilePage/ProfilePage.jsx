@@ -167,12 +167,21 @@ function ProfilePage() {
 
   // Fetch submitted events on component mount
   useEffect(() => {
-    const fetchSubmittedEvents = async () => {
+    const fetchSubmittedEvents = async (organizerId) => {
       try {
         setIsLoadingEvents(true)
-        const response = await getOrganizerEvents()
-        if (response.success) {
-          setSubmittedEvents(response.data)
+        // If organizerId is provided, fetch public events
+        if (organizerId) {
+          const response = await getOrganizerEvents(organizerId)
+          if (response.success) {
+            setSubmittedEvents(response.data)
+          }
+        } else {
+          // Otherwise fetch authenticated user's events
+          const response = await getOrganizerEvents()
+          if (response.success) {
+            setSubmittedEvents(response.data)
+          }
         }
       } catch (error) {
         console.error("Error fetching submitted events:", error)
@@ -213,28 +222,29 @@ function ProfilePage() {
   // Handle profile image change
   const handleImageChange = (e) => {
     const file = e.target.files[0]
-    if (file) {
-      // Check file size (max 5MB)
-      if (file.size > 5 * 1024 * 1024) {
-        alert("File size should be less than 5MB")
-        return
-      }
+    if (!file) return
 
-      // Check file type
-      if (!file.type.match("image.*")) {
-        alert("Please select an image file")
-        return
-      }
-
-      setSelectedFile(file)
-
-      // Create preview
-      const reader = new FileReader()
-      reader.onloadend = () => {
-        setPreviewImage(reader.result)
-      }
-      reader.readAsDataURL(file)
+    // Validate file type
+    const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg']
+    if (!allowedTypes.includes(file.type)) {
+      alert("Please select a PNG, JPG, or JPEG image file")
+      return
     }
+
+    // Validate file size (max 5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      alert("File size should be less than 5MB")
+      return
+    }
+
+    setSelectedFile(file)
+
+    // Create preview
+    const reader = new FileReader()
+    reader.onloadend = () => {
+      setPreviewImage(reader.result)
+    }
+    reader.readAsDataURL(file)
   }
 
   // Save profile image
@@ -249,7 +259,7 @@ function ProfilePage() {
 
     try {
       const formData = new FormData()
-      formData.append("logo", selectedFile)
+      formData.append("logo", selectedFile, selectedFile.name)  // Include filename in FormData
 
       const response = await updateOrganizerLogo(formData)
 
@@ -268,8 +278,21 @@ function ProfilePage() {
       }
     } catch (error) {
       console.error("Error updating profile image:", error)
-      const errorMessage =
-        error.response?.data?.message || error.message || "Failed to update profile image. Please try again."
+      let errorMessage = "Failed to update profile image. Please try again.";
+      
+      if (error.response) {
+        // The request was made and the server responded with a status code
+        errorMessage = error.response.data?.message || 
+                       error.response.status + " " + error.response.statusText;
+      } else if (error.request) {
+        // The request was made but no response was received
+        errorMessage = "No response received from server. Please check if the server is running.";
+      } else {
+        // Something happened in setting up the request
+        errorMessage = error.message;
+      }
+      
+      console.error("Detailed error:", error);
       alert(errorMessage)
     } finally {
       setIsUploading(false)

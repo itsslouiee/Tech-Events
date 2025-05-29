@@ -18,7 +18,7 @@ import {
   LocateIcon as LocationIcon,
   ArrowRight,
 } from "lucide-react"
-import { getPublicOrganizerProfile, getPublicOrganizerEvents } from "../../services/organizerService"
+import { getPublicOrganizerProfile, getPublicEvents } from "../../services/organizerService"
 import EventCard from "../ProfilePage/EventCard"
 
 function ProfilePageVisitor() {
@@ -43,47 +43,62 @@ function ProfilePageVisitor() {
       try {
         setIsLoading(true)
         setError(null)
-        // Fetch organizer profile, about info, and events in parallel
+        // Fetch organizer profile and events separately
+        const [profileRes, eventsRes] = await Promise.all([
+          getPublicOrganizerProfile(organizerId),
+          getPublicEvents(organizerId)
+        ])
+
+        if (profileRes?.success) {
+          setOrganizer(profileRes.data.organizerInfo)
+          setEvents(profileRes.data.events)
+          console.log('Profile data fetched:', { 
+            organizer: profileRes.data.organizerInfo,
+            events: profileRes.data.events
+          })
+        } else {
+          setError(profileRes?.error || "Failed to fetch organizer data")
+          console.error('Error fetching profile:', profileRes?.error)
+        }
+
         // Helper to fetch about info safely
         const safeFetchAbout = async (organizerId) => {
           try {
-            const res = await fetch(`http://localhost:5000/public/organizer/${organizerId}/about`)
-            if (!res.ok) return {}
-            return await res.json()
-          } catch (e) {
-            return {}
+            const response = await getPublicOrganizerAbout(organizerId);
+            return response;
+          } catch (error) {
+            console.error('Error fetching about info:', error);
+            return { success: true, data: {} };
           }
-        }
+        };
 
-        const [profileResponse, aboutResponse, eventsResponse] = await Promise.all([
-          getPublicOrganizerProfile(organizerId),
-          safeFetchAbout(organizerId),
-          getPublicOrganizerEvents(organizerId),
-        ])
+        const aboutResponse = await safeFetchAbout(organizerId);
 
-        if (profileResponse?.success) {
-          // Merge about info fields if available
-          let organizerInfo = { ...profileResponse.data.organizerInfo }
+        if (aboutResponse?.success && aboutResponse?.data) {
+          const aboutData = aboutResponse.data;
           if (
-            aboutResponse &&
-            (aboutResponse.email || aboutResponse.phone || aboutResponse.website || aboutResponse.socialMedia)
+            aboutData.email || aboutData.phone || aboutData.website || aboutData.socialMedia
           ) {
-            organizerInfo = {
-              ...organizerInfo,
-              email: aboutResponse.email,
-              phone: aboutResponse.phone,
-              website: aboutResponse.website,
-              socialMedia: aboutResponse.socialMedia,
-            }
+            const currentOrganizer = { ...organizer };
+            const updatedOrganizer = {
+              ...currentOrganizer,
+              email: aboutData.email || currentOrganizer.email,
+              phone: aboutData.phone || currentOrganizer.phone,
+              website: aboutData.website || currentOrganizer.website,
+              socialMedia: aboutData.socialMedia || currentOrganizer.socialMedia
+            };
+            setOrganizer(updatedOrganizer);
           }
-          setOrganizer(organizerInfo)
         } else {
-          throw new Error(profileResponse?.error || "Failed to load organizer profile")
+          console.error('About info fetch failed:', aboutResponse?.error);
+        }
+        
+        // Handle profile error if not already handled
+        if (!profileRes?.success) {
+          throw new Error(profileRes?.error || "Failed to load organizer profile")
         }
 
-        if (eventsResponse?.success) {
-          setEvents(eventsResponse.data || [])
-        }
+        // We're already setting events from profileRes.data.events above, no need to check eventsResponse
       } catch (err) {
         console.error("Error fetching data:", err)
         setError(err.message || "Error loading profile data. The profile may be private or not found.")
@@ -220,10 +235,10 @@ function ProfilePageVisitor() {
                       <span>{organizer.email}</span>
                     </div>
                   )}
-                  {organizer.phone && (
+                  {organizer.contacts?.phone && (
                     <div className="contact-item">
                       <Phone size={20} className="contact-icon" />
-                      <span>{organizer.phone}</span>
+                      <span>{organizer.contacts.phone}</span>
                     </div>
                   )}
                   {organizer.website && (
@@ -294,7 +309,6 @@ function ProfilePageVisitor() {
               {events.length > 0 ? (
                 <div className="events-list">
                   {events
-                    .filter(event => event.status === "approved")
                     .map((event, index) => {
                       console.log('Event data:', {
                         id: event._id,

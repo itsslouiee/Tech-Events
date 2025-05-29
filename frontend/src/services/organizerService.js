@@ -52,14 +52,34 @@ const getPublicOrganizerProfile = async (organizerId) => {
   }
 };
 
-const getPublicOrganizerEvents = async (organizerId) => {
+const getPublicOrganizerAbout = async (organizerId) => {
+  try {
+    console.log(`Fetching public organizer about for ID: ${organizerId}`);
+    const response = await publicApi.get(`/public/organizer/${organizerId}/about`);
+    return response.data;
+  } catch (error) {
+    console.error('Error in getPublicOrganizerAbout:', {
+      message: error.message,
+      response: error.response?.data,
+      status: error.response?.status,
+    });
+    throw error;
+  }
+};
+
+// Add a new function specifically for public events
+const getPublicEvents = async (organizerId) => {
   try {
     console.log(`Fetching public events for organizer ID: ${organizerId}`);
     const response = await publicApi.get(`/public/organizer/${organizerId}/events`);
-    console.log('Complete events data:', response.data.data);
-    return response.data;
+    console.log('Complete events data:', response.data);
+    // The response should be in the format { success: true, data: { organizerInfo: {...}, events: [...] }}
+    return {
+      success: true,
+      data: response.data?.data?.events || []
+    };
   } catch (error) {
-    console.error('Error in getPublicOrganizerEvents:', {
+    console.error('Error in getPublicEvents:', {
       message: error.message,
       status: error.response?.status,
       data: error.response?.data
@@ -68,6 +88,8 @@ const getPublicOrganizerEvents = async (organizerId) => {
     return { success: true, data: [] };
   }
 };
+
+// Remove the duplicate getPublicOrganizerAbout function since we already have it above
 
 // Existing authenticated service functions
 const getOrganizerProfile = async () => {
@@ -87,17 +109,12 @@ const getOrganizerProfile = async () => {
 
 const updateOrganizerProfile = async (profileData) => {
   try {
-    // Determine which endpoint to use based on the data being updated
-    let endpoint = '/organizer/profile/intro';
+    // Get the endpoint based on the data being updated
+    let endpoint = '/organizer/edit/intro';
     
-    // If the data contains 'about' field, use the about endpoint
-    if (profileData.about !== undefined) {
-      endpoint = '/organizer/profile/about';
-    }
-    
-    // If the data contains a file (logo), use the logo endpoint
-    if (profileData.logo instanceof File) {
-      endpoint = '/organizer/profile/logo';
+    // Check if we're updating about section
+    if (profileData.description || profileData.website || profileData.contacts || profileData.socialMedia) {
+      endpoint = '/organizer/edit/about';
       const formData = new FormData();
       formData.append('logo', profileData.logo);
       const response = await api.put(endpoint, formData, {
@@ -123,15 +140,23 @@ const updateOrganizerProfile = async (profileData) => {
 
 const updateOrganizerLogo = async (formData) => {
   try {
-    const response = await api.put(
-      '/organizer/profile/logo',
-      formData,
-      {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
+    // Clear the default headers for this request
+    const config = {
+      headers: {
+        'Content-Type': 'multipart/form-data',
       }
-    );
+    };
+
+    // Get the token from localStorage
+    const token = localStorage.getItem('authToken') || 
+                  localStorage.getItem('token') || 
+                  localStorage.getItem('jwt');
+    
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    const response = await api.put('/organizer/edit/logo', formData, config);
     return response.data;
   } catch (error) {
     console.error('Error updating organizer logo:', error);
@@ -169,8 +194,14 @@ const logout = async () => {
   }
 };
 
-const getOrganizerEvents = async () => {
+const getOrganizerEvents = async (organizerId) => {
   try {
+    // If organizerId is provided, use public endpoint
+    if (organizerId) {
+      const response = await api.get(`/organizer/public/organizer/${organizerId}/events`);
+      return response.data;
+    }
+    // Otherwise, use authenticated endpoint
     const response = await api.get('/organizer/events');
     return response.data;
   } catch (error) {
@@ -179,11 +210,14 @@ const getOrganizerEvents = async () => {
   }
 };
 
+// Remove the duplicate getPublicEvents function since we already have it above
+
 // Single export block
 export {
   getOrganizerProfile,
   getPublicOrganizerProfile,
-  getPublicOrganizerEvents,
+  getPublicOrganizerAbout,
+  getPublicEvents,
   updateOrganizerProfile,
   updateOrganizerLogo,
   changePassword,

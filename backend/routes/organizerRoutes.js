@@ -3,9 +3,9 @@ const router = express.Router();
 const {verifyToken, verifyOrganizer} = require('../middlewares/auth');
 const {signup, login, logout, verifyEmail} = require('../controllers/organizerAuthController');
 const {changePassword } = require("../controllers/passwordController");
-const {getOrganizerProfile, getInfoBase, getEventsOrganizer, getOrganizerSubEv, getAboutOrg, editIntro, editAbout, editOrgLogo, deleteOrganizerProfile} = require("../controllers/organizerController");
+const {getOrganizerProfile, getInfoBase, getOrganizerSubEv, getAboutOrg, editIntro, editAbout, editOrgLogo, deleteOrganizerProfile} = require("../controllers/organizerController");
 const upload = require('../middlewares/upload'); // Importing multer setup
-const {getEventDetails, getOrganizerEvents, deleteEvent} = require("../controllers/eventController");
+const {getEventDetails, getOrganizerEvents, deleteEvent, getEvents} = require("../controllers/eventController");
 
 
 //we got 18 fcts related to the organizer profile (but in seperated routes)
@@ -24,11 +24,18 @@ router.get("/profile", verifyToken, verifyOrganizer, getOrganizerProfile);
 
 // get profile fcts separated (new fct)
 router.get('/:id/info-base',getInfoBase); 
-router.get('/:id/events',getEventsOrganizer);
-router.get('/:id/about',getAboutOrg);
+router.get('/:id/events',getOrganizerEvents);
+// Public routes
+router.get('/public/organizer/:id/events', getOrganizerEvents);
+router.get('/public/organizer/:id/about', getAboutOrg);
+router.get('/public/organizer/:id', getOrganizerProfile);
+
+// Private routes
+router.get('/:id/events', getOrganizerEvents);
+router.get('/:id/about', getAboutOrg);
 router.get('/profile/submitted-events', verifyToken, verifyOrganizer, getOrganizerSubEv);
-
-
+router.get('/public/:id', getOrganizerProfile);
+router.get('/public/:id/events', getOrganizerEvents);
 
 // getting posted events
 router.get("/events", verifyToken, verifyOrganizer, getOrganizerEvents);
