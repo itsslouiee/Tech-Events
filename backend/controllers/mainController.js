@@ -196,4 +196,47 @@ const getEventsByCategory = async (req, res) => {
     }
 };
 
-module.exports = { trendingOrganizers, trendingEvents, latestEvents, seeAllOrganizers, getAllEvents, getEventsByCategory};
+
+const checkAuth = async (req, res) => {
+  try {
+
+    console.log('req.user.id:', req.user.id);
+    console.log('req.user._id:', req.user._id);
+    
+    const organizer = await Organizer.findById(req.user.id)
+      .select('organizationName logo status');
+    
+    if (!organizer) {
+      return res.status(404).json({  
+        isAuthenticated: false,
+        error: "Organizer not found"
+      });
+    }
+
+    // Check if organizer is approved
+    if (organizer.status !== 'approved') {
+      return res.status(403).json({
+        isAuthenticated: false,
+        error: "Account not approved yet"
+      });
+    }
+
+    res.json({ 
+      isAuthenticated: true,
+      user: {
+        id: req.user.id,
+        organizationName: organizer.organizationName,
+        logo: organizer.logo,
+        status: organizer.status
+      }
+    });
+  } catch (error) {
+    console.error('Auth check error:', error);
+    res.status(500).json({  
+      isAuthenticated: false,
+      error: "Server error during authentication check"
+    });
+  }
+};
+
+module.exports = { trendingOrganizers, trendingEvents, latestEvents, seeAllOrganizers, getAllEvents, getEventsByCategory, checkAuth};
