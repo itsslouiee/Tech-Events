@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
-const {trendingOrganizers, seeAllOrganizers, trendingEvents, latestEvents, getAllEvents, getEventsByCategory} = require('../controllers/mainController');
+const {verifyToken, verifyOrganizer} = require('../middlewares/auth');
+const {trendingOrganizers, seeAllOrganizers, trendingEvents, latestEvents, getAllEvents, getEventsByCategory, checkAuth} = require('../controllers/mainController');
 
 //fetch 6 upcoming events based on deadline (latest)
 router.get('/latest-events', latestEvents);
@@ -19,6 +20,9 @@ router.get('/events/all', getAllEvents);
 
 //get events by category
 router.get('/events/category/:category', getEventsByCategory);
+
+//checking if the user is logged in or not!
+router.get('/check-auth', verifyToken, verifyOrganizer, checkAuth);
 
 
 module.exports = router;
