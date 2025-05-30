@@ -16,7 +16,7 @@
   margin-top: 1.7rem;
   font-size: 3.9rem;
   color: #170e4b;
-  margin-bottom:1.5rem;
+  margin-bottom: 1.5rem;
 }
 .event-organizername img {
   width: 140px;
@@ -38,7 +38,6 @@
   object-fit: cover;
   margin-bottom: 15px;
 }
-
 
 .event-tags {
   display: flex;
@@ -73,7 +72,7 @@
 }
 
 .event-tag.event-date {
-  background-color: #FFFFFF;
+  background-color: #ffffff;
   padding-top: 7px;
 }
 
@@ -145,7 +144,6 @@
   flex-direction: column;
   gap: 10px;
   margin-top: 16px;
-  
 }
 
 .sponsor-item {
@@ -171,7 +169,8 @@
   font-size: 15px;
   font-weight: 500;
   color: #170e4b;
-}.event-loading,
+}
+.event-loading,
 .event-error {
   text-align: center;
   padding: 40px;
@@ -180,9 +179,8 @@
 }
 .event-link {
   text-decoration: none;
-  color: inherit; 
-    color: #170e4b;
-
+  color: inherit;
+  color: #170e4b;
 }
 .event-error {
   color: #c62828;
@@ -213,9 +211,8 @@
     text-align: center;
   }
 } */
-.event-info{
-    color: #170e4b;
-
+.event-info {
+  color: #170e4b;
 }
 .timeline-container {
   display: flex;

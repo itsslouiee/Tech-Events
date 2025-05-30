@@ -1,39 +1,66 @@
-"use client"
+"use client";
 
-import { useState } from "react"
+import { useState, useEffect } from "react";
+import { getOrganizerProfile } from "../../services/organizerService";
 
-function Header({ isLoggedIn = true }) {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+function Header() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userProfile, setUserProfile] = useState(null);
+
+  useEffect(() => {
+    const fetchOrganizerProfile = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        if (token) {
+          const response = await getOrganizerProfile();
+          if (response.success) {
+            setIsLoggedIn(true);
+            setUserProfile({
+              organizerLogo: response.data.logo,
+              name: response.data.organizationName,
+              email: response.data.email,
+            });
+          }
+        }
+      } catch (error) {
+        console.error("Error fetching organizer profile:", error);
+      }
+    };
+
+    fetchOrganizerProfile();
+  }, []);
 
   const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen)
-  }
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
 
   const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId)
+    const element = document.getElementById(sectionId);
     if (element) {
       let headerOffset = 80; // Height of your fixed header
-      if (sectionId === 'categories') headerOffset -= 70; // Scroll a bit further for categories
+      if (sectionId === "categories") headerOffset -= 70; // Scroll a bit further for categories
       const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      const offsetPosition =
+        elementPosition + window.pageYOffset - headerOffset;
 
       window.scrollTo({
         top: offsetPosition,
-        behavior: "smooth"
+        behavior: "smooth",
       });
 
       if (isMobileMenuOpen) {
-        setIsMobileMenuOpen(false)
+        setIsMobileMenuOpen(false);
       }
     }
-  }
+  };
 
   const handlePostEvent = (e) => {
     if (!isLoggedIn) {
       e.preventDefault();
-      window.location.href = '/login';
+      window.location.href = "/login";
     }
-  }
+  };
 
   return (
     <>
@@ -52,27 +79,49 @@ function Header({ isLoggedIn = true }) {
           <a href="/events" className="nav-link">
             Events
           </a>
-          <a href="#categories" onClick={(e) => { e.preventDefault(); scrollToSection('categories'); }} className="nav-link">
+          <a
+            href="#categories"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("categories");
+            }}
+            className="nav-link"
+          >
             Categories
           </a>
-          <a href="#footer" onClick={(e) => { e.preventDefault(); scrollToSection('footer'); }} className="nav-link">
+          <a
+            href="#footer"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("footer");
+            }}
+            className="nav-link"
+          >
             About
           </a>
         </nav>
 
         <div className="header-right">
           <div className="cta-button">
-            <a href={isLoggedIn ? "/VerifyEmail" : "/login"} className="button primary-button" onClick={handlePostEvent}>
+            <a
+              href={isLoggedIn ? "/form" : "/login"}
+              className="button primary-button"
+              onClick={handlePostEvent}
+            >
               Post An Event
             </a>
           </div>
-          
-          {isLoggedIn && (
+
+          {isLoggedIn && userProfile && (
             <a href="/profile" className="user-profile">
               <img
-                src="/images/avatar.png"
-                alt="User Profile"
+                src={userProfile.organizerLogo || "/images/avatar.png"}
+                alt={userProfile.name || "User Profile"}
                 className="profile-image"
+                onError={(e) => {
+                  console.log("Image failed to load, using default avatar");
+                  e.target.src = "/images/avatar.png";
+                }}
               />
             </a>
           )}
@@ -88,18 +137,36 @@ function Header({ isLoggedIn = true }) {
         <a href="/events" className="mobile-nav-link">
           Events
         </a>
-        <a href="#categories" onClick={(e) => { e.preventDefault(); scrollToSection('categories'); }} className="mobile-nav-link">
+        <a
+          href="#categories"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection("categories");
+          }}
+          className="mobile-nav-link"
+        >
           Categories
         </a>
-        <a href="#footer" onClick={(e) => { e.preventDefault(); scrollToSection('footer'); }} className="mobile-nav-link">
+        <a
+          href="#footer"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection("footer");
+          }}
+          className="mobile-nav-link"
+        >
           About
         </a>
-        <a href={isLoggedIn ? "/post-event" : "/login"} className="mobile-nav-link cta" onClick={handlePostEvent}>
+        <a
+          href={isLoggedIn ? "/form" : "/login"}
+          className="mobile-nav-link cta"
+          onClick={handlePostEvent}
+        >
           Post An Event
         </a>
       </div>
     </>
-  )
+  );
 }
 
-export default Header
+export default Header;

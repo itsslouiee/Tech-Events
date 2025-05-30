@@ -20,7 +20,7 @@ export const apiService = {
         headers: getAuthHeaders(),
         credentials: "include",
       });
-     
+
       return handleResponse(response);
     } catch (error) {
       console.error("GET request failed:", error);

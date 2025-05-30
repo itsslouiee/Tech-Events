@@ -5,7 +5,7 @@ import Alert from "../components/ui/Alert";
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 
-const Login = () => {
+const AdminLogin = () => {
   const navigate = useNavigate();
   const [credentials, setCredentials] = useState({
     email: "",
@@ -28,8 +28,8 @@ const Login = () => {
 
     try {
       const response = await adminService.login(credentials);
-      localStorage.setItem("token", response.token);
-      navigate("/dashboard");
+      localStorage.setItem("adminToken", response.token);
+      navigate("/admin/dashboard");
     } catch (err) {
       setError(err.message || "Failed to login");
     } finally {
@@ -92,4 +92,4 @@ const Login = () => {
   );
 };
 
-export default Login;
+export default AdminLogin;

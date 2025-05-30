@@ -37,6 +37,7 @@ function EventsSubmission() {
         logo: submission.logo,
         locationType: submission.locationType,
         city: submission.city,
+        verificationDoc: submission.verificationDoc,
         startDate: submission.startDate
           ? new Date(submission.startDate).toLocaleDateString("en-US", {
               year: "numeric",

@@ -42,10 +42,10 @@ const Dashboard = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Check if user is logged in
-    const token = localStorage.getItem("token");
+    // Check if user is logged in as admin
+    const token = localStorage.getItem("adminToken");
     if (!token) {
-      navigate("/login");
+      navigate("/admin/login");
       return;
     }
     fetchDashboardData();
@@ -74,9 +74,9 @@ const Dashboard = () => {
       });
     } catch (err) {
       if (err.message.includes("401") || err.message.includes("403")) {
-        // If unauthorized, redirect to login
-        localStorage.removeItem("token");
-        navigate("/login");
+        // If unauthorized, redirect to admin login
+        localStorage.removeItem("adminToken");
+        navigate("/admin/login");
       } else {
         setError(err.message);
         addToast({

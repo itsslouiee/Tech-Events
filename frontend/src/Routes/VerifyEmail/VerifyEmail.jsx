@@ -3,8 +3,11 @@ export default function VerifyEmail() {
   return (
     <div className="waiting">
       <div className="waiting-email">
-        <h1>Verify Your Email</h1>
-        <p>Please check your inbox to continue.</p>
+        <h1>Your registration is completed ✈️</h1>
+        <p>
+          You will receive an email notification once the admin review is
+          complete.
+        </p>
       </div>
     </div>
   );

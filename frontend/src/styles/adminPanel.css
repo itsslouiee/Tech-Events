@@ -1,4 +1,95 @@
 /* Admin Panel Layout */
+.admin-panel-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-panel-sidebar {
+  width: 250px;
+  background-color: #1e1b4b;
+  color: white;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+}
+
+.admin-panel-logo {
+  margin-bottom: 2rem;
+  padding: 0.5rem;
+}
+
+.admin-panel-logo img {
+  max-width: 100%;
+  height: auto;
+}
+
+.admin-panel-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.admin-panel-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: #e2e8f0;
+  text-decoration: none;
+  border-radius: 0.375rem;
+  transition: all 0.2s;
+}
+
+.admin-panel-nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.admin-panel-nav-item.active {
+  background-color: #4f46e5;
+  color: white;
+}
+
+.admin-panel-nav-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.admin-panel-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-panel-logout {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: none;
+  border: none;
+  color: #e2e8f0;
+  cursor: pointer;
+  border-radius: 0.375rem;
+  transition: all 0.2s;
+}
+
+.admin-panel-logout:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.admin-panel-main {
+  flex: 1;
+  margin-left: 250px;
+  padding: 1.5rem;
+  background-color: #f5f4fa;
+}
+
 .admin-panel-page {
   padding: 2rem;
   min-height: 100vh;

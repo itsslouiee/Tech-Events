@@ -7,6 +7,7 @@ export default function AdminLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
 
@@ -17,13 +18,16 @@ export default function AdminLogin() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setIsLoading(true);
 
     if (!email || !password) {
       setError("Email and password are required");
+      setIsLoading(false);
       return;
     }
+
     try {
-      const response = await fetch("http://localhost:5000/auth/login", {
+      const response = await fetch("http://localhost:5000/admin/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -47,14 +51,19 @@ export default function AdminLogin() {
         throw new Error(data.error || "Login failed");
       }
 
-      console.log("Login successful:", data);
-      if (data.token) {
-        localStorage.setItem("authToken", data.token);
-      }
+      console.log("Admin login successful:", data);
 
-      navigate("/example");
+      if (data.token) {
+        localStorage.setItem("adminToken", data.token);
+        localStorage.removeItem("authToken"); // Clear any existing user token
+        navigate("/admin/dashboard");
+      } else {
+        throw new Error("No authentication token received");
+      }
     } catch (error) {
+      console.error("Admin login error:", error);
       setError(error.message || "An error occurred during login");
+      setIsLoading(false);
     }
   };
 
@@ -75,6 +84,7 @@ export default function AdminLogin() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
+              disabled={isLoading}
             />
           </div>
           <div className="form-group" id="group1">
@@ -87,6 +97,7 @@ export default function AdminLogin() {
                 placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                disabled={isLoading}
               />
               <span
                 className="password-toggle1"
@@ -95,7 +106,7 @@ export default function AdminLogin() {
                 {showPassword ? <FaEyeSlash /> : <FaEye />}
               </span>
             </div>
-          </div>{" "}
+          </div>
           <div className="errorpart">
             {error && (
               <div className="error-message1">
@@ -108,8 +119,8 @@ export default function AdminLogin() {
               </a>
             </div>
           </div>
-          <button type="submit" className="login-button3">
-            Log In
+          <button type="submit" className="login-button3" disabled={isLoading}>
+            {isLoading ? "Logging in..." : "Log In"}
           </button>
         </form>
       </div>

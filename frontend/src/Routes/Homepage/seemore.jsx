@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react"
-import OrgCard from "./orgcard"
-import { getAllOrganizers } from "../../api/organizerApi"
+import { useState, useEffect } from "react";
+import OrgCard from "./orgcard";
+import { getAllOrganizers } from "../../api/organizerApi";
 
 const modalStyles = {
   position: "fixed",
@@ -12,8 +12,8 @@ const modalStyles = {
   zIndex: 1000,
   display: "flex",
   alignItems: "center",
-  justifyContent: "center"
-}
+  justifyContent: "center",
+};
 
 const contentStyles = {
   background: "#18105a",
@@ -27,8 +27,8 @@ const contentStyles = {
   boxShadow: "0 8px 32px rgba(0,0,0,0.25)",
   position: "relative",
   display: "flex",
-  flexDirection: "column"
-}
+  flexDirection: "column",
+};
 
 const closeBtnStyles = {
   position: "absolute",
@@ -38,8 +38,8 @@ const closeBtnStyles = {
   border: "none",
   color: "#fff",
   fontSize: 28,
-  cursor: "pointer"
-}
+  cursor: "pointer",
+};
 
 const scrollListStyles = {
   flex: 1,
@@ -48,48 +48,50 @@ const scrollListStyles = {
   marginBottom: 8,
   display: "flex",
   flexDirection: "column",
-  gap: 15
-}
+  gap: 15,
+};
 
 const sortContainerStyles = {
   display: "flex",
   alignItems: "center",
   gap: 8,
-  marginBottom: 8
-}
+  marginBottom: 8,
+};
 
 function SeemoreModal({ open, onClose }) {
-  const [organizers, setOrganizers] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-  const [sortBy, setSortBy] = useState("name")
+  const [organizers, setOrganizers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [sortBy, setSortBy] = useState("name");
 
   useEffect(() => {
-    if (!open) return
-    setLoading(true)
-    setError(null)
+    if (!open) return;
+    setLoading(true);
+    setError(null);
     getAllOrganizers(sortBy)
-      .then(data => {
-        setOrganizers(data)
+      .then((data) => {
+        setOrganizers(data);
       })
-      .catch(err => {
-        console.error('Error fetching organizers:', err)
-        setError("Failed to load organizers")
+      .catch((err) => {
+        console.error("Error fetching organizers:", err);
+        setError("Failed to load organizers");
       })
-      .finally(() => setLoading(false))
-  }, [open, sortBy])
+      .finally(() => setLoading(false));
+  }, [open, sortBy]);
 
-  if (!open) return null
+  if (!open) return null;
 
   return (
     <div style={modalStyles}>
       <div style={contentStyles}>
-        <button style={closeBtnStyles} onClick={onClose} title="Close">×</button>
+        <button style={closeBtnStyles} onClick={onClose} title="Close">
+          ×
+        </button>
         <div style={sortContainerStyles}>
           <span style={{ color: "#fff", fontSize: 18 }}>Sort by:</span>
           <select
             value={sortBy}
-            onChange={e => setSortBy(e.target.value)}
+            onChange={(e) => setSortBy(e.target.value)}
             style={{ borderRadius: 8, padding: "4px 12px", fontSize: 16 }}
           >
             <option value="name">Name (A-Z)</option>
@@ -98,28 +100,36 @@ function SeemoreModal({ open, onClose }) {
           </select>
         </div>
         <div style={scrollListStyles}>
-          {loading && <div style={{ color: "#fff", textAlign: "center" }}>Loading...</div>}
-          {error && <div style={{ color: "#fff", textAlign: "center" }}>{error}</div>}
-          {!loading && !error && organizers.length === 0 && (
-            <div style={{ color: "#fff", textAlign: "center" }}>No organizers found</div>
+          {loading && (
+            <div style={{ color: "#fff", textAlign: "center" }}>Loading...</div>
           )}
-          {!loading && !error && organizers.map(org => (
-            <div key={org._id} style={{ marginBottom: 8 }}>
-              <OrgCard
-                organizer={{
-                  id: org._id,
-                  name: org.organizationName,
-                  logoUrl: org.logo,
-                  eventCount: org.eventCount,
-                  link: `/organizers/${org._id}`
-                }}
-              />
+          {error && (
+            <div style={{ color: "#fff", textAlign: "center" }}>{error}</div>
+          )}
+          {!loading && !error && organizers.length === 0 && (
+            <div style={{ color: "#fff", textAlign: "center" }}>
+              No organizers found
             </div>
-          ))}
+          )}
+          {!loading &&
+            !error &&
+            organizers.map((org) => (
+              <div key={org._id} style={{ marginBottom: 8 }}>
+                <OrgCard
+                  organizer={{
+                    id: org._id,
+                    name: org.organizationName,
+                    logoUrl: org.logo,
+                    eventCount: org.eventCount,
+                    link: `/organizers/${org._id}`,
+                  }}
+                />
+              </div>
+            ))}
         </div>
       </div>
     </div>
-  )
+  );
 }
 
-export default SeemoreModal
+export default SeemoreModal;
