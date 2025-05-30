@@ -153,16 +153,17 @@ exports.getOrganizerSubEv = async (req, res) => {
 exports.getAboutOrg = async (req, res) => {
   try {
       const organizer = await EventOrganizer.findById(req.params.id)
-          .select('description email contacts.phone website socialMedia');
+          .select('description email contacts website socialMedia'); // Remove phone from select since it's in contacts
 
       if (!organizer) {
           return res.status(404).json({ error: "Organizer not found" });
       }
 
+      // Format the response to ensure phone number is properly accessible
       res.json({
           description: organizer.description,
           email: organizer.email,
-          phone: organizer.contacts?.phone,
+          phone: organizer.contacts?.phone, // Get phone from contacts object
           website: organizer.website,
           socialMedia: organizer.socialMedia
       });
@@ -260,6 +261,35 @@ exports.editOrgLogo = async (req, res) => {
     });
     
   } catch (err) {
+    console.error('Error in editOrgLogo:', err);
+    
+    // Check if error is related to authentication
+    if (!req.user) {
+      return res.status(401).json({
+        success: false,
+        error: 'Not authenticated',
+        message: 'Please log in to update your logo'
+      });
+    }
+    
+    // Check if error is from Cloudinary
+    if (err.message && err.message.includes('Failed to upload file')) {
+      return res.status(500).json({
+        success: false,
+        error: 'Cloudinary upload failed',
+        message: 'Failed to upload logo to Cloudinary. Please try again.'
+      });
+    }
+    
+    // Check if error is from MongoDB
+    if (err.name === 'MongoError') {
+      return res.status(500).json({
+        success: false,
+        error: 'Database error',
+        message: 'Failed to update logo in database. Please try again.'
+      });
+    }
+    
     return res.status(500).json({ 
       success: false, 
       error: 'Error changing logo', 

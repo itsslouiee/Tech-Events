@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
-import { MapPin, Calendar, Clock, ExternalLink, ArrowRight } from "lucide-react"
+import { MapPin, Calendar, Clock, ExternalLink, ArrowRight, Trash2 } from "lucide-react"
+import { deleteEvent } from "../../services/eventService"
 
-const EventCard = ({ event }) => {
+const EventCard = ({ event, isOwner = false }) => {
   const navigate = useNavigate()
   const [imageError, setImageError] = useState(false);
   const [imageStatus, setImageStatus] = useState('loading');
@@ -38,6 +39,7 @@ const EventCard = ({ event }) => {
 
   return (
     <div className="event-card" onClick={handleViewEvent}>
+
       {/* Event Image */}
       <div className="event-image-container">
         {imageStatus === 'loaded' ? (
@@ -112,6 +114,62 @@ const EventCard = ({ event }) => {
             View Event
             <ArrowRight size={16} className="button-icon-right" />
           </button>
+          {isOwner && (
+            <button 
+              className="delete-event-btn"
+              onClick={async (e) => {
+                e.stopPropagation();
+                if (!localStorage.getItem('authToken')) {
+                  alert('You need to be logged in to delete events. Please log in first.');
+                  window.location.href = '/login';
+                  return;
+                }
+                
+                if (window.confirm('Are you sure you want to delete this event?')) {
+                  try {
+                    const response = await deleteEvent(event._id);
+                    if (response.status === 200) {
+                      window.location.reload();
+                    } else if (response.data?.error) {
+                      throw new Error(response.data.error);
+                    } else {
+                      throw new Error('Failed to delete event');
+                    }
+                  } catch (error) {
+                    console.error('Error deleting event:', error);
+                    
+                    // Check if the event was actually deleted
+                    try {
+                      const checkResponse = await fetch(`http://localhost:5000/organizer/event/${event._id}`);
+                      if (checkResponse.status === 404) {
+                        // Event was deleted successfully
+                        alert('Event deleted successfully!');
+                        window.location.reload();
+                        return;
+                      }
+                    } catch (checkError) {
+                      console.error('Error checking event:', checkError);
+                    }
+
+                    if (error.response?.data?.error) {
+                      alert(error.response.data.error);
+                    } else if (error.response?.status === 404) {
+                      alert('This event cannot be found or you are not authorized to delete it');
+                    } else if (error.response?.status === 401) {
+                      alert('Access denied. Please log in again.');
+                      // Redirect to login if token is invalid
+                      window.location.href = '/login';
+                    } else {
+                      alert('Failed to delete event. Please try again.');
+                    }
+                  }
+                }
+              }}
+            >
+              <Trash2 size={16} className="mr-1" />
+              Delete
+            </button>
+          )}
         </div>
       </div>
     </div>

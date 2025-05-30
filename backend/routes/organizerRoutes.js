@@ -5,7 +5,7 @@ const {signup, login, logout, verifyEmail} = require('../controllers/organizerAu
 const {changePassword } = require("../controllers/passwordController");
 const {getOrganizerProfile, getInfoBase, getOrganizerSubEv, getAboutOrg, editIntro, editAbout, editOrgLogo, deleteOrganizerProfile} = require("../controllers/organizerController");
 const upload = require('../middlewares/upload'); // Importing multer setup
-const {getEventDetails, getOrganizerEvents, deleteEvent} = require("../controllers/eventController");
+const {getEventDetails, getOrganizerEvents, deleteEvent, getEvents} = require("../controllers/eventController");
 
 
 //we got 18 fcts related to the organizer profile (but in seperated routes)

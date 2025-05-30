@@ -109,17 +109,12 @@ const getOrganizerProfile = async () => {
 
 const updateOrganizerProfile = async (profileData) => {
   try {
-    // Determine which endpoint to use based on the data being updated
-    let endpoint = '/organizer/profile/intro';
+    // Get the endpoint based on the data being updated
+    let endpoint = '/organizer/edit/intro';
     
-    // If the data contains 'about' field, use the about endpoint
-    if (profileData.about !== undefined) {
-      endpoint = '/organizer/profile/about';
-    }
-    
-    // If the data contains a file (logo), use the logo endpoint
-    if (profileData.logo instanceof File) {
-      endpoint = '/organizer/profile/logo';
+    // Check if we're updating about section
+    if (profileData.description || profileData.website || profileData.contacts || profileData.socialMedia) {
+      endpoint = '/organizer/edit/about';
       const formData = new FormData();
       formData.append('logo', profileData.logo);
       const response = await api.put(endpoint, formData, {
@@ -145,15 +140,23 @@ const updateOrganizerProfile = async (profileData) => {
 
 const updateOrganizerLogo = async (formData) => {
   try {
-    const response = await api.put(
-      '/organizer/profile/logo',
-      formData,
-      {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
+    // Clear the default headers for this request
+    const config = {
+      headers: {
+        'Content-Type': 'multipart/form-data',
       }
-    );
+    };
+
+    // Get the token from localStorage
+    const token = localStorage.getItem('authToken') || 
+                  localStorage.getItem('token') || 
+                  localStorage.getItem('jwt');
+    
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    const response = await api.put('/organizer/edit/logo', formData, config);
     return response.data;
   } catch (error) {
     console.error('Error updating organizer logo:', error);

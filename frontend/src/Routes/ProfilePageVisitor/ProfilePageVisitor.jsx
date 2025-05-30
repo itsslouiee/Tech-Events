@@ -64,14 +64,11 @@ function ProfilePageVisitor() {
         // Helper to fetch about info safely
         const safeFetchAbout = async (organizerId) => {
           try {
-            const res = await fetch(`http://localhost:5000/public/organizer/${organizerId}/about`)
-            if (!res.ok) {
-              throw new Error(`HTTP error! status: ${res.status}`)
-            }
-            return res.json()
+            const response = await getPublicOrganizerAbout(organizerId);
+            return response;
           } catch (error) {
-            console.error('Error fetching about info:', error)
-            return { success: true, data: {} }
+            console.error('Error fetching about info:', error);
+            return { success: true, data: {} };
           }
         };
 
@@ -82,18 +79,18 @@ function ProfilePageVisitor() {
           if (
             aboutData.email || aboutData.phone || aboutData.website || aboutData.socialMedia
           ) {
-            let organizerInfo = { ...profileRes.data.organizerInfo }
-            organizerInfo = {
-              ...organizerInfo,
-              email: aboutData.email,
-              phone: aboutData.phone,
-              website: aboutData.website,
-              socialMedia: aboutData.socialMedia
-            }
-            setOrganizer(organizerInfo)
+            const currentOrganizer = { ...organizer };
+            const updatedOrganizer = {
+              ...currentOrganizer,
+              email: aboutData.email || currentOrganizer.email,
+              phone: aboutData.phone || currentOrganizer.phone,
+              website: aboutData.website || currentOrganizer.website,
+              socialMedia: aboutData.socialMedia || currentOrganizer.socialMedia
+            };
+            setOrganizer(updatedOrganizer);
           }
         } else {
-          console.error('About info fetch failed:', aboutResponse?.error)
+          console.error('About info fetch failed:', aboutResponse?.error);
         }
         
         // Handle profile error if not already handled
@@ -238,10 +235,10 @@ function ProfilePageVisitor() {
                       <span>{organizer.email}</span>
                     </div>
                   )}
-                  {organizer.phone && (
+                  {organizer.contacts?.phone && (
                     <div className="contact-item">
                       <Phone size={20} className="contact-icon" />
-                      <span>{organizer.phone}</span>
+                      <span>{organizer.contacts.phone}</span>
                     </div>
                   )}
                   {organizer.website && (

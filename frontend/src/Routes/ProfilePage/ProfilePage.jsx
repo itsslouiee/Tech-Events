@@ -126,6 +126,22 @@ function ProfilePage() {
     return () => clearTimeout(timer);
   }, []);
 
+  // Handler for canceling submitted events
+  const handleCancelEvent = async (eventId) => {
+    try {
+      await cancelEvent(eventId);
+      // Refresh the events list after successful cancellation
+      const response = await getOrganizerEvents();
+      if (response.success) {
+        setSubmittedEvents(response.data);
+        showSuccessMessage('Event successfully canceled');
+      }
+    } catch (error) {
+      console.error('Error canceling event:', error);
+      setError('Failed to cancel event');
+    }
+  };
+
   // Show success message for password change
   const showPasswordSuccessMessage = useCallback(() => {
     setShowPasswordSuccess(true);
@@ -167,22 +183,25 @@ function ProfilePage() {
     fetchOrganizerData()
   }, [])
 
+  // Fetch submitted events
+  const fetchSubmittedEvents = useCallback(async () => {
+    try {
+      setIsLoadingEvents(true)
+      const response = await getOrganizerEvents()
+      if (response.success) {
+        setSubmittedEvents(response.data)
+      }
+    } catch (error) {
+      console.error("Error fetching submitted events:", error)
+      setEventsError("Failed to load submitted events")
+    } finally {
+      setIsLoadingEvents(false)
+    }
+  }, []);
+
   // Fetch submitted events on component mount
   useEffect(() => {
-    const fetchSubmittedEvents = async () => {
-      try {
-        setIsLoadingEvents(true)
-        const response = await getOrganizerEvents()
-        if (response.success) {
-          setSubmittedEvents(response.data)
-        }
-      } catch (error) {
-        console.error("Error fetching submitted events:", error)
-        setEventsError("Failed to load submitted events")
-      } finally {
-        setIsLoadingEvents(false)
-      }
-    }
+    fetchSubmittedEvents();
 
     const fetchPosts = async () => {
       try {
@@ -194,9 +213,8 @@ function ProfilePage() {
       }
     }
 
-    fetchSubmittedEvents()
     fetchPosts()
-  }, [])
+  }, [fetchSubmittedEvents]);
 
   // Add this effect to handle body scroll when loading
   useEffect(() => {
@@ -728,7 +746,7 @@ function ProfilePage() {
                   {submittedEvents
                     .filter(event => event.status === 'approved')
                     .map((event) => (
-                      <EventCard key={event._id} event={event} />
+                      <EventCard key={event._id} event={event} isOwner={true} />
                   ))}
                 </div>
               ) : (
@@ -746,6 +764,7 @@ function ProfilePage() {
                   events={submittedEvents} 
                   isLoading={isLoadingEvents} 
                   error={eventsError}
+                  refreshEvents={fetchSubmittedEvents}
                 />
               </div>
             </div>
@@ -974,9 +993,6 @@ function ProfilePage() {
                   )}
                 </div>
                 <div className="form-actions">
-                  <button type="button" className="cancel-button" onClick={closeChangePassword}>
-                    Cancel
-                  </button>
                   <button type="submit" className="save-button" disabled={isChangingPassword}>
                     Save Changes
                   </button>
