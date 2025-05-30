@@ -5,6 +5,160 @@ import "./Form.css"
 import techeventslogo from "./Images/TechEvents.png"
 
 function Form({ selectedCategory, onBack }) {
+  const { search } = window.location
+  const params = new URLSearchParams(search)
+  const eventId = params.get('eventId')
+  const [isEditMode, setIsEditMode] = useState(!!eventId)
+  const [isFetching, setIsFetching] = useState(false)
+
+  useEffect(() => {
+    if (eventId) {
+      setIsFetching(true)
+      const token = localStorage.getItem('authToken')
+      if (!token) {
+        console.error('You need to be logged in to edit an event')
+        setIsFetching(false)
+        return
+      }
+
+      fetch(`http://localhost:5000/event/${eventId}`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      })
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Failed to fetch event')
+          }
+          return response.json()
+        })
+        .then(data => {
+          if (data.success) {
+            setValues(data.event)
+          } else {
+            console.error('Failed to fetch event:', data.message)
+            throw new Error(data.message || 'Failed to fetch event')
+          }
+        })
+        .catch(error => {
+          console.error('Error fetching event:', error)
+          throw error
+        })
+        .finally(() => setIsFetching(false))
+    }
+  }, [eventId])
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+
+    if (!validateForm()) {
+      const firstErrorField = Object.keys(errors)[0]
+      if (firstErrorField) {
+        const element = document.querySelector(`[name="${firstErrorField}"]`)
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth", block: "center" })
+          element.focus()
+        }
+      }
+      return
+    }
+
+    setIsSubmitting(true)
+    try {
+      const formData = new FormData()
+      
+      // Add all values
+      Object.entries(values).forEach(([key, value]) => {
+        if (value !== null && value !== undefined) {
+          if (Array.isArray(value)) {
+            value.forEach((item, index) => {
+              formData.append(`${key}[${index}]`, item)
+            })
+          } else {
+            formData.append(key, value)
+          }
+        }
+      })
+
+      // If in edit mode, update the event
+      if (isEditMode) {
+        const token = localStorage.getItem('authToken')
+        if (!token) {
+          throw new Error('You need to be logged in to edit an event')
+        }
+
+        const response = await fetch(`http://localhost:5000/event/edit/${eventId}`, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${token}`
+          },
+          body: formData
+        })
+        
+        const responseData = await response.json()
+        if (response.ok) {
+          showNotification('success', 'Success', 'Event updated successfully')
+          // Redirect back to profile page after successful update
+          setTimeout(() => {
+            window.location.href = '/profile'
+          }, 2000)
+        } else {
+          const errorMessage = responseData.message || 'Failed to update event'
+          showNotification('error', 'Error', errorMessage)
+          throw new Error(errorMessage)
+        }
+      } else {
+        // For new event submission
+        const response = await fetch('/api/event', {
+          method: 'POST',
+          body: formData
+        })
+
+        if (response.ok) {
+          setSubmitSuccess(true)
+          setSubmitError("")
+          showNotification('success', 'Success', 'Event submitted successfully')
+          // Clear form after successful submission
+          setValues({
+            eventName: "",
+            description: "",
+            startDate: "",
+            endDate: "",
+            deadline: "",
+            maxParticipants: 0,
+            location: "",
+            locationType: "Online",
+            cost: "Free",
+            category: selectedCategory === "Startup" ? "Startup & Innovation" : selectedCategory,
+            techField: "",
+            sponsoredBy: [{ name: "", logo: null }],
+            prizes: [""],
+            eligibility: "",
+            requirements: "",
+            logo: null,
+            verificationDoc: null,
+            organizerId: "",
+            additionalInfo: "",
+            city: "",
+            amount: "",
+          })
+            setErrors({})
+          setPdfUploaded(false)
+          setSponsorLogoUploaded([false])
+        } else {
+          const errorData = await response.json()
+          setSubmitError(errorData.message || 'Failed to submit event')
+          showNotification('error', 'Error', errorData.message || 'Failed to submit event')
+        }
+      }
+    } catch (error) {
+      setSubmitError(error.message)
+      showNotification('error', 'Error', error.message)
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
   const [selectedWilaya, setSelectedWilaya] = useState("")
   const [isSurprise, setIsSurprise] = useState(false)
   const [timelineErrors, setTimelineErrors] = useState({
@@ -185,176 +339,7 @@ function Form({ selectedCategory, onBack }) {
     }, 5000)
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
 
-    if (!validateForm()) {
-      const firstErrorField = Object.keys(errors)[0]
-      if (firstErrorField) {
-        const element = document.querySelector(`[name="${firstErrorField}"]`)
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth", block: "center" })
-          element.focus()
-        }
-      }
-      return
-    }
-
-    setIsSubmitting(true)
-    setSubmitError("")
-
-    try {
-      console.log("Starting form submission...")
-      const formData = new FormData()
-
-      // Log form values for debugging
-      console.log("Form values:", values)
-
-      // Required fields
-      const requiredFields = {
-        eventName: values.eventName,
-        description: values.description,
-        startDate: values.startDate,
-        endDate: values.endDate,
-        deadline: values.deadline,
-        techField: values.techField,
-        locationType: values.locationType,
-        cost: values.cost,
-        category: values.category || "other",
-      }
-
-      // Optional fields with defaults
-      const optionalFields = {
-        eventLink: values.eventLink || "",
-        additionalInfo: values.additionalInfo || "",
-        city: values.city || "",
-        amount: values.cost === "Paid" ? values.amount : "0",
-      }
-
-      // Append required fields
-      Object.entries(requiredFields).forEach(([key, value]) => {
-        if (value === undefined || value === null) {
-          console.error(`Missing required field: ${key}`)
-          throw new Error(`Missing required field: ${key}`)
-        }
-        formData.append(key, value)
-        console.log(`Appended required field: ${key} =`, value)
-      })
-
-      // Append optional fields
-      Object.entries(optionalFields).forEach(([key, value]) => {
-        if (value !== undefined && value !== null && value !== "") {
-          formData.append(key, value)
-          console.log(`Appended optional field: ${key} =`, value)
-        }
-      })
-
-      // Handle file uploads
-      if (!values.verificationDoc) {
-        console.error("Verification document is required")
-        throw new Error("Verification document is required")
-      }
-      formData.append("verificationDoc", values.verificationDoc)
-      console.log("Appended verification document")
-
-      if (values.logo) {
-        formData.append("logo", values.logo)
-        console.log("Appended logo file")
-      }
-
-      // Handle sponsors
-      values.sponsoredBy.forEach((sponsor, index) => {
-        if (sponsor.name) {
-          formData.append(`sponsors[${index}][name]`, sponsor.name)
-          console.log(`Appended sponsor ${index + 1} name:`, sponsor.name)
-
-          if (sponsor.logo) {
-            formData.append(`sponsors[${index}][logo]`, sponsor.logo)
-            console.log(`Appended logo for sponsor ${index + 1}`)
-          }
-        }
-      })
-
-      // Handle prizes
-      values.prizes.forEach((prize, index) => {
-        if (prize && prize.trim() !== "") {
-          formData.append(`prizes[${index}]`, prize.trim())
-          console.log(`Appended prize ${index + 1}:`, prize)
-        }
-      })
-
-      console.log("Sending request to server...")
-
-      // Get the authentication token from localStorage
-      const token = localStorage.getItem("authToken")
-      if (!token) {
-        throw new Error("You need to be logged in to submit an event")
-      }
-
-      const response = await fetch("http://localhost:5000/event/submit", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        body: formData,
-      })
-
-      console.log("Response status:", response.status)
-
-      let responseData
-      try {
-        const responseText = await response.text()
-        console.log("Raw response:", responseText)
-        responseData = responseText ? JSON.parse(responseText) : {}
-      } catch (parseError) {
-        console.error("Error parsing response:", parseError)
-        throw new Error("Invalid response from server")
-      }
-
-      if (!response.ok) {
-        console.error("Server error response:", responseData)
-        throw new Error(responseData.error || responseData.message || `Server responded with status ${response.status}`)
-      }
-
-      console.log("Success response:", responseData)
-      showNotification("success", "Success!", "Your event has been submitted successfully!")
-
-      // Reset form after successful submission
-      setValues({
-        eventName: "",
-        description: "",
-        startDate: "",
-        endDate: "",
-        deadline: "",
-        techField: "",
-        cost: "Free",
-        locationType: "Online",
-        eventLink: "",
-        sponsoredBy: [{ name: "", logo: null }],
-        prizes: [""],
-        verificationDoc: null,
-        logo: null,
-        additionalInfo: "",
-        city: "",
-        amount: "",
-        category: "Other",
-      })
-
-      setImageUploaded(false)
-      setPdfUploaded(false)
-    } catch (error) {
-      console.error("Error in form submission:", {
-        error: error.toString(),
-        message: error.message,
-        stack: error.stack,
-      })
-      const errorMessage = error.message || "Failed to submit event. Please try again."
-      showNotification("error", "Error", errorMessage)
-      setSubmitError(errorMessage)
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
 
   const removeLastSponsor = () => {
     setValues((prev) => ({
