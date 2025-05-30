@@ -729,7 +729,7 @@ function ProfilePage() {
                   {submittedEvents
                     .filter(event => event.status === 'approved')
                     .map((event) => (
-                      <EventCard key={event._id} event={event} />
+                      <EventCard key={event._id} event={event} isOwner={true} />
                   ))}
                 </div>
               ) : (

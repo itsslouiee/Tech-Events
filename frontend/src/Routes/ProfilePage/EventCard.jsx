@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
 import { MapPin, Calendar, Clock, ExternalLink, ArrowRight } from "lucide-react"
 
-const EventCard = ({ event }) => {
+const EventCard = ({ event, isOwner = false }) => {
   const navigate = useNavigate()
   const [imageError, setImageError] = useState(false);
   const [imageStatus, setImageStatus] = useState('loading');
@@ -112,6 +112,14 @@ const EventCard = ({ event }) => {
             View Event
             <ArrowRight size={16} className="button-icon-right" />
           </button>
+          {isOwner && (
+            <button className="delete-event-btn" onClick={(e) => {
+              e.stopPropagation();
+              console.log('Delete event:', event._id);
+            }}>
+              Delete
+            </button>
+          )}
         </div>
       </div>
     </div>

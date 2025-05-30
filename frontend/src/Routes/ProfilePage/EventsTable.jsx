@@ -1,8 +1,22 @@
 import React, { useState } from 'react';
-import { AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, X } from 'lucide-react';
+import { cancelEvent } from '../../services/eventService';
 
 const EventsTable = ({ events, isLoading, error }) => {
   const [notification, setNotification] = useState({ show: false, type: '', message: '' });
+  const [isCanceling, setIsCanceling] = useState(false);
+
+  const handleCancelEvent = async (eventId) => {
+    setIsCanceling(true);
+    try {
+      await cancelEvent(eventId);
+      setNotification({ show: true, type: 'success', message: 'Event canceled successfully' });
+    } catch (error) {
+      setNotification({ show: true, type: 'error', message: 'Error canceling event' });
+    } finally {
+      setIsCanceling(false);
+    }
+  };
 
   if (isLoading) {
     return (
@@ -44,6 +58,7 @@ const EventsTable = ({ events, isLoading, error }) => {
             <th>Location</th>
             <th>Cost</th>
             <th>Status</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -60,6 +75,18 @@ const EventsTable = ({ events, isLoading, error }) => {
                 <span className={`status-badge ${event.status || 'pending'}`}>
                   {(event.status || 'pending').charAt(0).toUpperCase() + (event.status || 'pending').slice(1)}
                 </span>
+              </td>
+              <td>
+                {event.status === 'pending' && (
+                  <button
+                    className="cancel-button"
+                    onClick={() => handleCancelEvent(event._id)}
+                    disabled={isCanceling}
+                  >
+                    <X size={16} />
+                    Cancel
+                  </button>
+                )}
               </td>
             </tr>
           ))}
