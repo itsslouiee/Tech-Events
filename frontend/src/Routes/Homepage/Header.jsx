@@ -1,9 +1,35 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import { getOrganizerProfile } from "../../services/organizerService"
 
-function Header({ isLoggedIn = true }) {
+function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [userProfile, setUserProfile] = useState(null)
+
+  useEffect(() => {
+    const fetchOrganizerProfile = async () => {
+      try {
+        const token = localStorage.getItem('token')
+        if (token) {
+          const response = await getOrganizerProfile()
+          if (response.success) {
+            setIsLoggedIn(true)
+            setUserProfile({
+              organizerLogo: response.data.logo,
+              name: response.data.organizationName,
+              email: response.data.email
+            })
+          }
+        }
+      } catch (error) {
+        console.error("Error fetching organizer profile:", error)
+      }
+    }
+
+    fetchOrganizerProfile()
+  }, [])
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen)
@@ -62,17 +88,21 @@ function Header({ isLoggedIn = true }) {
 
         <div className="header-right">
           <div className="cta-button">
-            <a href={isLoggedIn ? "/VerifyEmail" : "/login"} className="button primary-button" onClick={handlePostEvent}>
+            <a href={isLoggedIn ? "/form" : "/login"} className="button primary-button" onClick={handlePostEvent}>
               Post An Event
             </a>
           </div>
           
-          {isLoggedIn && (
+          {isLoggedIn && userProfile && (
             <a href="/profile" className="user-profile">
               <img
-                src="/images/avatar.png"
-                alt="User Profile"
+                src={userProfile.organizerLogo || "/images/avatar.png"}
+                alt={userProfile.name || "User Profile"}
                 className="profile-image"
+                onError={(e) => {
+                  console.log("Image failed to load, using default avatar");
+                  e.target.src = "/images/avatar.png";
+                }}
               />
             </a>
           )}
@@ -94,7 +124,7 @@ function Header({ isLoggedIn = true }) {
         <a href="#footer" onClick={(e) => { e.preventDefault(); scrollToSection('footer'); }} className="mobile-nav-link">
           About
         </a>
-        <a href={isLoggedIn ? "/post-event" : "/login"} className="mobile-nav-link cta" onClick={handlePostEvent}>
+        <a href={isLoggedIn ? "/form" : "/login"} className="mobile-nav-link cta" onClick={handlePostEvent}>
           Post An Event
         </a>
       </div>

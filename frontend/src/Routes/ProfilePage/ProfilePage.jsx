@@ -445,24 +445,23 @@ function ProfilePage() {
   // Add logout handler
   const handleLogout = async () => {
     try {
-      // Store the current path to redirect back after login if needed
-      localStorage.setItem('redirectAfterLogin', window.location.pathname);
-      
-      // Clear any sensitive data from localStorage
+      // Clear all authentication and user data from localStorage
+      localStorage.removeItem('token');
+      localStorage.removeItem('userData');
       localStorage.removeItem('organizerData');
       
       // Try to call the logout API, but don't wait for it
-      // This is a fire-and-forget approach to avoid the error message
       logout().catch(console.error);
       
-      // Clear the token and redirect immediately
-      localStorage.removeItem('authToken');
-      window.location.href = '/login';
+      // Redirect to homepage
+      window.location.href = '/';
     } catch (error) {
       console.error('Error during logout:', error);
       // Ensure we still redirect even if there's an error
-      localStorage.removeItem('authToken');
-      window.location.href = '/login';
+      localStorage.removeItem('token');
+      localStorage.removeItem('userData');
+      localStorage.removeItem('organizerData');
+      window.location.href = '/';
     }
   };
 

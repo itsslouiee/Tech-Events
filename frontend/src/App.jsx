@@ -13,18 +13,17 @@ import VerifyEmail from "./Routes/VerifyEmail/VerifyEmail";
 import OtpVerify from "./Routes/ForgetPassword/otpVerify";
 import ForgotPassword from "./Routes/ForgetPassword/forgetpassword";
 import NewPassword from "./Routes/ForgetPassword/NewPassword";
-import AdminLogin from "./Routes/LoginAdmin/adminlogin";
+import AdminLogin from "./Routes/LoginAdmin/adminlogin.jsx";
 import EventDetail from "./Routes/EventDetail/EventDetail";
 import ProfilePage from "./Routes/ProfilePage/ProfilePage.jsx";
 import ProfilePageVisitor from "./Routes/ProfilePageVisitor/ProfilePageVisitor.jsx";
 import EventFormWrapper from "./Routes/Form/event-form-wrapper.jsx";
 import React from "react";
 import { RouterProvider } from "react-router-dom";
-import { ToastProvider } from "./components/ui/Toast";
+import { ToastProvider } from "./Routes/Admin/ui/Toast.jsx";
 import { router } from "./router";
 
-
-export default function Rootlayout() {
+export function Rootlayout() {
   return (
     <div>
       <Header />
@@ -45,67 +44,6 @@ function Homepage() {
     </>
   );
 }
-
-export const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <Rootlayout />,
-    children: [
-      {
-        index: true,
-        element: <Homepage />,
-      },
-      {
-        path: "events",
-        element: <EventsPage />,
-      },
-    ],
-  },
-  {
-    path: "/login",
-    element: <Login />,
-  },
-  {
-    path: "/signup",
-    element: <Signup />,
-  },
-  {
-    path: "/verifyemail",
-    element: <VerifyEmail />,
-  },
-  {
-    path: "/forgotpassword",
-    element: <ForgotPassword />,
-  },
-  {
-    path: "/otpverify",
-    element: <OtpVerify />,
-  },
-  {
-    path: "/adminlogin",
-    element: <AdminLogin />,
-  },
-  {
-    path: "/newpassword",
-    element: <NewPassword />,
-  },
-  {
-    path: "/event/:eventId",
-    element: <EventDetail />,
-  },
-  {
-    path: "/profile",
-    element: <ProfilePage />,
-  },
-  {
-    path: "/form",
-    element: <EventFormWrapper />,
-  },
-  {
-    path: "/visitor/:organizerId",
-    element: <ProfilePageVisitor />,
-  },
-]);
 
 export default function App() {
   return (

@@ -35,14 +35,25 @@ export default function Login() {
         throw new Error(data.error || "Login failed");
       }
       // If login successful
-      console.log("Login successful:", data);
-      // Store token in localStorage (simple approach)
-      if (data.token) {
-        localStorage.setItem("authToken", data.token);
-      }
-      // Redirect to dashboard or home page
-      navigate("/Example");
+      console.log("Login successful - Full response:", data);
+      
+      // Store token and user data in localStorage
+      localStorage.setItem("token", data.token);
+      
+      // Make sure we're getting the correct logo URL from the response
+      const userData = {
+        organizerLogo: data.logo || data.organizerLogo || data.organizer?.logo,
+        name: data.organizationName || data.name || data.organizer?.name,
+        email: data.email || data.organizer?.email,
+      };
+      
+      console.log("Storing user data:", userData);
+      localStorage.setItem("userData", JSON.stringify(userData));
+
+      // Redirect to homepage
+      navigate("/");
     } catch (error) {
+      console.error("Login error:", error);
       setError(error.message);
     }
   };

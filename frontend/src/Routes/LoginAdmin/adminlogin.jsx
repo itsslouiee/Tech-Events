@@ -7,6 +7,7 @@ export default function AdminLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
 
@@ -17,13 +18,16 @@ export default function AdminLogin() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setLoading(true);
 
     if (!email || !password) {
       setError("Email and password are required");
+      setLoading(false);
       return;
     }
+
     try {
-      const response = await fetch("http://localhost:5000/auth/login", {
+      const response = await fetch("http://localhost:5000/admin/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -32,29 +36,25 @@ export default function AdminLogin() {
         credentials: "include",
       });
 
-      const contentType = response.headers.get("content-type");
-      let data;
-
-      if (contentType && contentType.includes("application/json")) {
-        data = await response.json();
-      } else {
-        const textResponse = await response.text();
-        console.error("Non-JSON response:", textResponse);
-        throw new Error("Server returned an invalid response");
-      }
+      const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Login failed");
+        throw new Error(data.message || "Login failed");
       }
 
-      console.log("Login successful:", data);
       if (data.token) {
-        localStorage.setItem("authToken", data.token);
+        localStorage.setItem("adminToken", data.token);
+        if (data.admin) {
+          localStorage.setItem("adminData", JSON.stringify(data.admin));
+        }
+        navigate("/admin/dashboard");
+      } else {
+        throw new Error("No token received from server");
       }
-
-      navigate("/example");
     } catch (error) {
       setError(error.message || "An error occurred during login");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -75,6 +75,7 @@ export default function AdminLogin() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
+              disabled={loading}
             />
           </div>
           <div className="form-group" id="group1">
@@ -87,6 +88,7 @@ export default function AdminLogin() {
                 placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                disabled={loading}
               />
               <span
                 className="password-toggle1"
@@ -95,7 +97,7 @@ export default function AdminLogin() {
                 {showPassword ? <FaEyeSlash /> : <FaEye />}
               </span>
             </div>
-          </div>{" "}
+          </div>
           <div className="errorpart">
             {error && (
               <div className="error-message1">
@@ -108,8 +110,12 @@ export default function AdminLogin() {
               </a>
             </div>
           </div>
-          <button type="submit" className="login-button3">
-            Log In
+          <button 
+            type="submit" 
+            className="login-button3"
+            disabled={loading}
+          >
+            {loading ? "Logging in..." : "Log In"}
           </button>
         </form>
       </div>
