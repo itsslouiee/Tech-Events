@@ -1,4 +1,4 @@
-import { apiConfig, getAuthHeaders } from "./config";
+import { API_BASE_URL, getAuthHeaders } from "./config";
 
 const handleResponse = async (response) => {
   if (!response.ok) {
@@ -14,8 +14,8 @@ const handleResponse = async (response) => {
 export const apiService = {
   async get(endpoint) {
     try {
-      console.log("Making GET request to:", `${apiConfig.baseURL}${endpoint}`);
-      const response = await fetch(`${apiConfig.baseURL}${endpoint}`, {
+      console.log("Making GET request to:", `${API_BASE_URL}${endpoint}`);
+      const response = await fetch(`${API_BASE_URL}${endpoint}`, {
         method: "GET",
         headers: getAuthHeaders(),
         credentials: "include",
@@ -30,8 +30,8 @@ export const apiService = {
 
   async post(endpoint, data) {
     try {
-      console.log("Making POST request to:", `${apiConfig.baseURL}${endpoint}`);
-      const response = await fetch(`${apiConfig.baseURL}${endpoint}`, {
+      console.log("Making POST request to:", `${API_BASE_URL}${endpoint}`);
+      const response = await fetch(`${API_BASE_URL}${endpoint}`, {
         method: "POST",
         headers: getAuthHeaders(),
         credentials: "include",
@@ -46,8 +46,8 @@ export const apiService = {
 
   async put(endpoint, data) {
     try {
-      console.log("Making PUT request to:", `${apiConfig.baseURL}${endpoint}`);
-      const response = await fetch(`${apiConfig.baseURL}${endpoint}`, {
+      console.log("Making PUT request to:", `${API_BASE_URL}${endpoint}`);
+      const response = await fetch(`${API_BASE_URL}${endpoint}`, {
         method: "PUT",
         headers: getAuthHeaders(),
         credentials: "include",
@@ -62,11 +62,8 @@ export const apiService = {
 
   async delete(endpoint) {
     try {
-      console.log(
-        "Making DELETE request to:",
-        `${apiConfig.baseURL}${endpoint}`
-      );
-      const response = await fetch(`${apiConfig.baseURL}${endpoint}`, {
+      console.log("Making DELETE request to:", `${API_BASE_URL}${endpoint}`);
+      const response = await fetch(`${API_BASE_URL}${endpoint}`, {
         method: "DELETE",
         headers: getAuthHeaders(),
         credentials: "include",

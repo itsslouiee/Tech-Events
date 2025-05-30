@@ -17,10 +17,10 @@ function Sidebar() {
   const { addToast } = useToast();
 
   const navigation = [
-    { name: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
-    { name: "Organizers", href: "/admin/organizers", icon: Users },
-    { name: "Events", href: "/admin/events", icon: Calendar },
-    { name: "Admins", href: "/admin/admins", icon: UserCog },
+    { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+    { name: "Organizers", href: "/organizers", icon: Users },
+    { name: "Events", href: "/events", icon: Calendar },
+    { name: "Admins", href: "/admins", icon: UserCog },
   ];
 
   const handleLogout = async () => {
