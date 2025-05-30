@@ -2,7 +2,7 @@ import React from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import ogo from "../../assets/ogo.png"; // adjust the path as needed
-import "../../adminPanel.css";
+import "../../styles/adminPanel.css";
 
 function Layout() {
   return (
