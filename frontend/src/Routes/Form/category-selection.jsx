@@ -232,8 +232,8 @@ function CategorySelection({ onCategorySelect }) {
               id="coding" 
               name="category" 
               value="Coding Competition"
-              checked={selectedCategory === "coding"}
-              onChange={() => setSelectedCategory("coding")}
+              checked={selectedCategory === "Coding Competition"}
+              onChange={() => setSelectedCategory("Coding Competition")}
               style={radioInputStyle}
             />
             <label htmlFor="coding" style={labelStyle}>Coding Competition</label>

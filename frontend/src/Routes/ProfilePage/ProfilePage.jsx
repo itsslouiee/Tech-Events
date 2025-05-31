@@ -1005,7 +1005,7 @@ function ProfilePage() {
 
       {/* Change Profile Image Modal */}
       {showChangeProfileImage && (
-        <div 
+        <div
           className={`modal-overlay ${isModalClosing && closingModal === "profileImage" ? "closing" : ""}`}
           onClick={(e) => e.target.className.includes("modal-overlay") && !isModalClosing && closeChangeProfileImage()}
         >
@@ -1059,24 +1059,16 @@ function ProfilePage() {
                 )}
               </div>
             </div>
-            <div className="modal-footer">
-              <button 
-                type="button"
-                className="cancel-button"
-                onClick={closeChangeProfileImage}
-                disabled={isUploading}
-              >
-                Cancel
-              </button>
-              <button 
-                type="button"
-                className="save-button"
-                onClick={saveProfileImage}
-                disabled={!selectedFile || isUploading}
-              >
-                {isUploading ? 'Uploading...' : 'Save Changes'}
-              </button>
-            </div>
+              <div className="modal-footer">
+                <button 
+                  type="button"
+                  className="save-button"
+                  onClick={saveProfileImage}
+                  disabled={!selectedFile || isUploading}
+                >
+                  {isUploading ? 'Uploading...' : 'Save Changes'}
+                </button>
+              </div>
           </div>
         </div>
       )}

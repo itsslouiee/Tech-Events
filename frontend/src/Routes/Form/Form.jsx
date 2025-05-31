@@ -90,12 +90,16 @@ function Form({ selectedCategory, onBack }) {
         const response = await fetch(`http://localhost:5000/event/edit/${eventId}`, {
           method: 'PUT',
           headers: {
-            Authorization: `Bearer ${token}`
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/json'
           },
           body: formData
         })
         
-        const responseData = await response.json()
+        const responseData = await response.json().catch(error => {
+          console.error('Error parsing response:', error)
+          throw new Error('Failed to parse server response')
+        })
         if (response.ok) {
           showNotification('success', 'Success', 'Event updated successfully')
           // Redirect back to profile page after successful update
@@ -109,9 +113,23 @@ function Form({ selectedCategory, onBack }) {
         }
       } else {
         // For new event submission
-        const response = await fetch('/api/event', {
+        const token = localStorage.getItem('authToken')
+        if (!token) {
+          throw new Error('You need to be logged in to submit an event')
+        }
+
+        const response = await fetch('http://localhost:5000/event/submit', {
           method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/json'
+          },
           body: formData
+        })
+
+        const responseData = await response.json().catch(error => {
+          console.error('Error parsing response:', error)
+          throw new Error('Failed to parse server response')
         })
 
         if (response.ok) {
@@ -142,13 +160,14 @@ function Form({ selectedCategory, onBack }) {
             city: "",
             amount: "",
           })
-            setErrors({})
+          setErrors({})
           setPdfUploaded(false)
           setSponsorLogoUploaded([false])
         } else {
-          const errorData = await response.json()
-          setSubmitError(errorData.message || 'Failed to submit event')
-          showNotification('error', 'Error', errorData.message || 'Failed to submit event')
+          const errorMessage = responseData.message || 'Failed to submit event'
+          setSubmitError(errorMessage)
+          showNotification('error', 'Error', errorMessage)
+          throw new Error(errorMessage)
         }
       }
     } catch (error) {
