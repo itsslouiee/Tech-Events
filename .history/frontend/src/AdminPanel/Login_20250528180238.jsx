@@ -1,0 +1,97 @@
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { adminService } from "../api/adminService";
+import Alert from "../components/ui/Alert";
+import Input from "../components/ui/Input";
+import Button from "../components/ui/Button";
+import { useAuth } from "../contexts/AuthContext";
+
+const Login = () => {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+  const [credentials, setCredentials] = useState({
+    email: "",
+    password: "",
+  });
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    setCredentials({
+      ...credentials,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    try {
+      const response = await adminService.login(credentials);
+      login(response.token);
+      navigate("/dashboard");
+    } catch (err) {
+      setError(err.message || "Failed to login");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="admin-panel-login-container">
+      <div className="admin-panel-login-card">
+        <h1 className="admin-panel-login-title">Admin Login</h1>
+
+        {error && (
+          <Alert variant="error" className="admin-panel-login-alert">
+            {error}
+          </Alert>
+        )}
+
+        <form onSubmit={handleSubmit} className="admin-panel-login-form">
+          <div className="admin-panel-form-group">
+            <label htmlFor="email" className="admin-panel-form-label">
+              Email
+            </label>
+            <Input
+              type="email"
+              id="email"
+              name="email"
+              value={credentials.email}
+              onChange={handleChange}
+              required
+              className="admin-panel-form-input"
+            />
+          </div>
+
+          <div className="admin-panel-form-group">
+            <label htmlFor="password" className="admin-panel-form-label">
+              Password
+            </label>
+            <Input
+              type="password"
+              id="password"
+              name="password"
+              value={credentials.password}
+              onChange={handleChange}
+              required
+              className="admin-panel-form-input"
+            />
+          </div>
+
+          <Button
+            type="submit"
+            disabled={loading}
+            className="admin-panel-login-button"
+          >
+            {loading ? "Logging in..." : "Login"}
+          </Button>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default Login;

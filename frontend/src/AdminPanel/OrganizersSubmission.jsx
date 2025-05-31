@@ -128,7 +128,7 @@ function OrganizersSubmission() {
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
-          <Link to="/organizers">
+          <Link to="/admin/organizers">
             <Button variant="link" className="admin-panel-link">
               See all Organizers
             </Button>

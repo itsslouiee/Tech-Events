@@ -113,7 +113,7 @@ function Events() {
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
-          <Link to="/events-submission" className="admin-panel-link">
+          <Link to="/admin/events-submission" className="admin-panel-link">
             See Submissions
           </Link>
         </div>

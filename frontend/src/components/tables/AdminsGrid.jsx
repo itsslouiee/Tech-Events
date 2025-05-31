@@ -1,8 +1,7 @@
 import React from "react";
 import { Mail } from "lucide-react";
-import Button from "../ui/Button";
 
-function AdminsGrid({ data }) {
+function AdminsGrid({ data, currentAdminId }) {
   return (
     <div className="admin-panel-grid">
       {data.map((admin) => (
@@ -26,11 +25,6 @@ function AdminsGrid({ data }) {
                 <span>{admin.email}</span>
               </div>
             </div>
-          </div>
-          <div className="admin-panel-grid-actions">
-            <Button variant="destructive" size="sm">
-              Delete
-            </Button>
           </div>
         </div>
       ))}

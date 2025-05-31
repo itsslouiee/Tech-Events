@@ -6,8 +6,8 @@
 
 .admin-panel-sidebar {
   width: 250px;
-  background-color: #1e1b4b;
-  color: white;
+  background-color: white;
+  color: #1e1b4b;
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
@@ -17,12 +17,13 @@
 
 .admin-panel-logo {
   margin-bottom: 2rem;
-  padding: 0.5rem;
 }
 
 .admin-panel-logo img {
   max-width: 100%;
   height: auto;
+  display: block;
+  margin: 0 auto;
 }
 
 .admin-panel-nav {
@@ -37,25 +38,26 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 1rem;
-  color: #e2e8f0;
+  color: #1e1b4b;
   text-decoration: none;
   border-radius: 0.375rem;
   transition: all 0.2s;
 }
 
 .admin-panel-nav-item:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: white;
+  background-color: #e0e0e0;
+  color: #1e1b4b;
 }
 
 .admin-panel-nav-item.active {
-  background-color: #4f46e5;
-  color: white;
+  background-color: #f5f4fa;
+  color: #1e1b4b;
 }
 
 .admin-panel-nav-icon {
   width: 1.25rem;
   height: 1.25rem;
+  color: #1e1b4b;
 }
 
 .admin-panel-footer {
@@ -72,15 +74,15 @@
   padding: 0.75rem 1rem;
   background: none;
   border: none;
-  color: #e2e8f0;
+  color: #1e1b4b;
   cursor: pointer;
   border-radius: 0.375rem;
   transition: all 0.2s;
 }
 
 .admin-panel-logout:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: white;
+  background-color: #e0e0e0;
+  color: #1e1b4b;
 }
 
 .admin-panel-main {
@@ -476,6 +478,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+}
+
+.admin-panel-table-cell-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .admin-panel-table-cell-image-fallback {
@@ -500,6 +509,9 @@
   font-size: 0.75rem;
   color: #64748b;
   margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .admin-panel-table-empty {
@@ -581,6 +593,13 @@
   font-size: 1.25rem;
   font-weight: 600;
   color: #64748b;
+  overflow: hidden;
+}
+
+.admin-panel-grid-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .admin-panel-grid-info {
@@ -596,6 +615,9 @@
 .admin-panel-grid-email {
   font-size: 0.875rem;
   color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .admin-panel-grid-actions {
