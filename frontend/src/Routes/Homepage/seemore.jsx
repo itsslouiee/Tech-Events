@@ -114,17 +114,16 @@ function SeemoreModal({ open, onClose }) {
           {!loading &&
             !error &&
             organizers.map((org) => (
-              <div key={org._id} style={{ marginBottom: 8 }}>
-                <OrgCard
-                  organizer={{
-                    id: org._id,
-                    name: org.organizationName,
-                    logoUrl: org.logo,
-                    eventCount: org.eventCount,
-                    link: `/organizers/${org._id}`,
-                  }}
-                />
-              </div>
+              <OrgCard
+                key={org._id}
+                organizer={{
+                  id: org._id,
+                  name: org.organizationName,
+                  logoUrl: org.logo,
+                  eventCount: org.eventCount,
+                  link: `/organizers/${org._id}`,
+                }}
+              />
             ))}
         </div>
       </div>

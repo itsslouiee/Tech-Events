@@ -55,16 +55,16 @@ function RecentEventsSection() {
 
   if (loading) {
     return (
-      <section className="section recent-events">
+      <section className="home-section recent-events">
         <div className="wave-top"></div>
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">Our Latest Events</h2>
-            <p className="section-description">
+        <div className="home-container">
+          <div className="home-section-header">
+            <h2 className="home-section-title">Our Latest Events</h2>
+            <p className="home-section-description">
               Check out the newest tech events you won't want to miss!
             </p>
           </div>
-          <div className="loading">Loading...</div>
+          <div className="home-loading">Loading...</div>
         </div>
       </section>
     );
@@ -72,16 +72,16 @@ function RecentEventsSection() {
 
   if (error) {
     return (
-      <section className="section recent-events">
+      <section className="home-section recent-events">
         <div className="wave-top"></div>
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">Our Latest Events</h2>
-            <p className="section-description">
+        <div className="home-container">
+          <div className="home-section-header">
+            <h2 className="home-section-title">Our Latest Events</h2>
+            <p className="home-section-description">
               Check out the newest tech events you won't want to miss!
             </p>
           </div>
-          <div className="error">{error}</div>
+          <div className="home-error">{error}</div>
         </div>
       </section>
     );
@@ -89,33 +89,33 @@ function RecentEventsSection() {
 
   if (!events || events.length === 0) {
     return (
-      <section className="section recent-events">
+      <section className="home-section recent-events">
         <div className="wave-top"></div>
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">Our Latest Events</h2>
-            <p className="section-description">
+        <div className="home-container">
+          <div className="home-section-header">
+            <h2 className="home-section-title">Our Latest Events</h2>
+            <p className="home-section-description">
               Check out the newest tech events you won't want to miss!
             </p>
           </div>
-          <div className="no-data">No events available at the moment</div>
+          <div className="home-no-data">No events available at the moment</div>
         </div>
       </section>
     );
   }
 
   return (
-    <section className="section recent-events">
+    <section className="home-section recent-events">
       <div className="wave-top"></div>
-      <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">Our Latest Events</h2>
-          <p className="section-description">
+      <div className="home-container">
+        <div className="home-section-header">
+          <h2 className="home-section-title">Our Latest Events</h2>
+          <p className="home-section-description">
             Check out the newest tech events you won't want to miss!
           </p>
         </div>
 
-        <div className="events-container" ref={containerRef}>
+        <div className="home-events-container" ref={containerRef}>
           {events.map((event) => (
             <EventCard
               key={event._id}
@@ -135,18 +135,18 @@ function RecentEventsSection() {
           ))}
         </div>
 
-        <div className="controls-container">
-          <div className="controls-center">
+        <div className="home-controls-container">
+          <div className="home-controls-center">
             <button
-              className="carousel-button prev-button"
+              className="home-carousel-button prev-button"
               onClick={scrollPrev}
               disabled={currentIndex === 0}
             >
               <i className="fas fa-chevron-left"></i>
             </button>
-            <div className="progress-track">
+            <div className="home-progress-track">
               <div
-                className="progress-indicator"
+                className="home-progress-indicator"
                 style={{
                   width: `50%`,
                   transform: `translateX(${currentIndex * 100}%)`,
@@ -154,14 +154,14 @@ function RecentEventsSection() {
               ></div>
             </div>
             <button
-              className="carousel-button next-button"
+              className="home-carousel-button next-button"
               onClick={scrollNext}
               disabled={currentIndex >= maxIndex}
             >
               <i className="fas fa-chevron-right"></i>
             </button>
           </div>
-          <a href="/events#filters" className="see-more-link">
+          <a href="/events#filters" className="home-see-more-link">
             see more <i className="fas fa-arrow-right"></i>
           </a>
         </div>

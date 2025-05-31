@@ -32,33 +32,33 @@ function CategoriesSection() {
   }, [currentIndex]);
 
   return (
-    <section className="section categories" id="categories">
-      <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">Event Categories</h2>
-          <p className="section-description">
+    <section className="home-section categories" id="categories">
+      <div className="home-container">
+        <div className="home-section-header">
+          <h2 className="home-section-title">Event Categories</h2>
+          <p className="home-section-description">
             Explore events by category and find your perfect tech experience!
           </p>
         </div>
 
-        <div className="categories-container" ref={containerRef}>
+        <div className="home-categories-container" ref={containerRef}>
           {categories.map((category) => (
             <CategoryCard key={category.id} category={category} />
           ))}
         </div>
 
-        <div className="controls-container">
-          <div className="controls-center">
+        <div className="home-controls-container">
+          <div className="home-controls-center">
             <button
-              className="carousel-button prev-button"
+              className="home-carousel-button prev-button"
               onClick={scrollPrev}
               disabled={currentIndex === 0}
             >
               <i className="fas fa-chevron-left"></i>
             </button>
-            <div className="progress-track">
+            <div className="home-progress-track">
               <div
-                className="progress-indicator"
+                className="home-progress-indicator"
                 style={{
                   width: "33.33%",
                   transform: `translateX(${currentIndex * 100}%)`,
@@ -66,7 +66,7 @@ function CategoriesSection() {
               ></div>
             </div>
             <button
-              className="carousel-button next-button"
+              className="home-carousel-button next-button"
               onClick={scrollNext}
               disabled={currentIndex >= 2}
             >

@@ -32,11 +32,11 @@ function TrendingOrganizersSection() {
 
   if (loading) {
     return (
-      <section className="section trending-organizers">
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">Trending Organizers</h2>
-            <p className="section-description">
+      <section className="home-section trending-organizers">
+        <div className="home-container">
+          <div className="home-section-header">
+            <h2 className="home-section-title">Trending Organizers</h2>
+            <p className="home-section-description">
               Discover the best and most popular clubs and enterprises in the
               Tech industry
             </p>
@@ -49,16 +49,16 @@ function TrendingOrganizersSection() {
 
   if (error) {
     return (
-      <section className="section trending-organizers">
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">Trending Organizers</h2>
-            <p className="section-description">
+      <section className="home-section trending-organizers">
+        <div className="home-container">
+          <div className="home-section-header">
+            <h2 className="home-section-title">Trending Organizers</h2>
+            <p className="home-section-description">
               Discover the best and most popular clubs and enterprises in the
               Tech industry
             </p>
           </div>
-          <div className="error">{error}</div>
+          <div className="home-error">{error}</div>
         </div>
       </section>
     );
@@ -67,16 +67,16 @@ function TrendingOrganizersSection() {
   // Only render the organizers grid if we have organizers
   if (!organizers || organizers.length === 0) {
     return (
-      <section className="section trending-organizers">
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">Trending Organizers</h2>
-            <p className="section-description">
+      <section className="home-section trending-organizers">
+        <div className="home-container">
+          <div className="home-section-header">
+            <h2 className="home-section-title">Trending Organizers</h2>
+            <p className="home-section-description">
               Discover the best and most popular clubs and enterprises in the
               Tech industry
             </p>
           </div>
-          <div className="no-data">
+          <div className="home-no-data">
             No trending organizers available at the moment
           </div>
         </div>
@@ -85,17 +85,17 @@ function TrendingOrganizersSection() {
   }
 
   return (
-    <section className="section trending-organizers">
-      <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">Trending Organizers</h2>
-          <p className="section-description">
+    <section className="home-section trending-organizers">
+      <div className="home-container">
+        <div className="home-section-header">
+          <h2 className="home-section-title">Trending Organizers</h2>
+          <p className="home-section-description">
             Discover the best and most popular clubs and enterprises in the Tech
             industry
           </p>
         </div>
 
-        <div className="organizers-grid">
+        <div className="home-organizers-grid">
           {organizers.map((organizer) => (
             <OrganizerCard
               key={organizer._id}
@@ -110,7 +110,7 @@ function TrendingOrganizersSection() {
           ))}
         </div>
 
-        <div className="see-all-container">
+        <div className="home-see-all-container">
           <button
             className="button primary-button"
             onClick={() => setShowModal(true)}

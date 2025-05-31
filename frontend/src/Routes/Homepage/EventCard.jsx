@@ -11,42 +11,42 @@ function EventCard({ event }) {
   };
 
   return (
-    <Link to={`/event/${event._id}`} className="homepage-event-card">
-      <div className="homepage-event-image-container">
+    <Link to={`/event/${event._id}`} className="home-event-card">
+      <div className="home-event-image-container">
         <img
           src={event.image || "/images/placeholder.png"}
           alt={event.title}
-          className="homepage-event-image"
+          className="home-event-image"
         />
-        <div className="homepage-event-image-overlay"></div>
-        <div className="homepage-event-logo-container">
+        <div className="home-event-image-overlay"></div>
+        <div className="home-event-logo-container">
           <img
             src={event.logo || "/images/avatar.png"}
             alt="Organizer Logo"
-            className="homepage-event-logo"
+            className="home-event-logo"
           />
         </div>
       </div>
-      <div className="homepage-event-header">
-        <h3 className="homepage-event-title">{event.title}</h3>
-        <div className="homepage-header-divider"></div>
+      <div className="home-event-header">
+        <h3 className="home-event-title">{event.title}</h3>
+        <div className="home-header-divider"></div>
       </div>
-      <div className="homepage-event-details">
-        <div className="homepage-event-detail">
+      <div className="home-event-details">
+        <div className="home-event-detail">
           <i className="fas fa-bell"></i>
           <span>Registration Deadline: {formatDate(event.deadline)}</span>
         </div>
-        <div className="homepage-event-detail">
+        <div className="home-event-detail">
           <i className="fas fa-calendar"></i>
           <span>
             {formatDate(event.startDate)} - {formatDate(event.endDate)}
           </span>
         </div>
-        <div className="homepage-event-detail">
+        <div className="home-event-detail">
           <i className="fas fa-map-marker-alt"></i>
           <span>{event.location}</span>
         </div>
-        <div className="homepage-event-detail">
+        <div className="home-event-detail">
           <i className="fas fa-award"></i>
           <span>{event.prize || "No prizes specified"}</span>
         </div>

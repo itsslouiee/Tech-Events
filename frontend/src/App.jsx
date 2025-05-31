@@ -101,14 +101,15 @@ export const router = createBrowserRouter([
         index: true,
         element: <Homepage />,
       },
+      {
+        path: "/events",
+        element: <EventsPage />,
+      },
     ],
   },
 
   // Routes without Header and Footer
-  {
-    path: "/events",
-    element: <EventsPage />,
-  },
+  
   {
     path: "/event/:eventId",
     element: <EventDetail />,

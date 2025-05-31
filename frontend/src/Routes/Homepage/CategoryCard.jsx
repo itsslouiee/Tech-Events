@@ -23,14 +23,14 @@ function CategoryCard({ category }) {
   };
 
   return (
-    <div className="category-card" onClick={handleClick} style={{ cursor: 'pointer' }}>
-      <img src={category.imageUrl} alt={category.title} className="category-image" />
-      <div className="category-overlay"></div>
-      <div className="category-content">
-        <h3 className="category-title">{category.title}</h3>
+    <div className="home-category-card" onClick={handleClick} style={{ cursor: 'pointer' }}>
+      <img src={category.imageUrl} alt={category.title} className="home-category-image" />
+      <div className="home-category-overlay"></div>
+      <div className="home-category-content">
+        <h3 className="home-category-title">{category.title}</h3>
         <div>
-          <p className="category-description">{category.description}</p>
-          <p className="click-for-more">Click for more</p>
+          <p className="home-category-description">{category.description}</p>
+          <p className="home-click-for-more">Click for more</p>
         </div>
       </div>
     </div>
