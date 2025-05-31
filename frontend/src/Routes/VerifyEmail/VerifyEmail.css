@@ -1,17 +1,17 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
-.waiting-email h1 {
+.verify-waiting-email h1 {
   font-family: "Poppins", sans-serif;
   font-size: 2.5rem;
   color: #170e4b;
 }
-.waiting-email p {
+.verify-waiting-email p {
   font-family: "Poppins", sans-serif;
   font-size: 1.5rem;
   color: #8d8bba;
   margin-left: 1rem;
   margin-top: 10px;
 }
-.waiting-email {
+.verify-waiting-email {
   background-color: white;
   padding: 3rem 7rem;
   margin-top: 170px;
@@ -23,7 +23,7 @@
   align-items: center;
   flex-direction: column;
 }
-.waiting {
+.verify-waiting {
   max-width: 1900px;
   margin: 0px, auto;
   padding: 0px, 1rem;

@@ -14,7 +14,7 @@ function Form({ selectedCategory, onBack }) {
   useEffect(() => {
     if (eventId) {
       setIsFetching(true);
-      const token = localStorage.getItem("token");
+      const token = localStorage.getItem("authToken");
       if (!token) {
         console.error("You need to be logged in to edit an event");
         setIsFetching(false);
@@ -82,7 +82,7 @@ function Form({ selectedCategory, onBack }) {
 
       // If in edit mode, update the event
       if (isEditMode) {
-        let token = localStorage.getItem("token");
+        const token = localStorage.getItem("authToken");
         if (!token) {
           throw new Error("You need to be logged in to edit an event");
         }
@@ -383,13 +383,13 @@ function Form({ selectedCategory, onBack }) {
   };
 
   return (
-    <div className="form-page">
+    <div className="formulaire-form-page">
       <style>
         @import
         url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
       </style>
       <img src={techeventslogo || "/placeholder.svg"} alt="logo" />
-      <div className="White-Container">
+      <div className="formulaire-White-Container">
         <button
           onClick={onBack}
           style={{
@@ -428,17 +428,17 @@ function Form({ selectedCategory, onBack }) {
 
         {/* Only show category if it's provided */}
         {selectedCategory && (
-          <div className="mb-6 text-[#615e9f]">
+          <div className="formulaire-mb-6 text-[#615e9f]">
             Category:{" "}
-            <span className="font-semibold">
+            <span className="formulaire-font-semibold">
               {selectedCategory.charAt(0).toUpperCase() +
                 selectedCategory.slice(1)}
             </span>
           </div>
         )}
         {submitSuccess ? (
-          <div className="success-message">
-            <div className="success-icon">
+          <div className="formulaire-success-message">
+            <div className="formulaire-success-icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="64"
@@ -460,9 +460,9 @@ function Form({ selectedCategory, onBack }) {
               admin approval. You'll be notified via email once it's approved
               and published.
             </p>
-            <div className="success-actions">
+            <div className="formulaire-success-actions">
               <button
-                className="action-btn primary"
+                className="formulaire-action-btn formulaire-primary"
                 onClick={() => {
                   window.location.reload();
                 }}
@@ -470,7 +470,7 @@ function Form({ selectedCategory, onBack }) {
                 Submit Another Event
               </button>
               <button
-                className="action-btn secondary"
+                className="formulaire-action-btn formulaire-secondary"
                 onClick={() => {
                   window.location.href = "/profile";
                 }}
@@ -480,10 +480,10 @@ function Form({ selectedCategory, onBack }) {
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit}>
-            <div className="form-container" ref={formContainerRef}>
-              <label htmlFor="eventName" className="Name-Label">
-                Event Name <span className="red">*</span>
+          <form onSubmit={handleSubmit} ref={formRef}>
+            <div className="formulaire-form-container" ref={formContainerRef}>
+              <label className="formulaire-Name-Label">
+                Event Name<span className="formulaire-red">*</span>
               </label>
               <input
                 onChange={(e) => handleChanges(e)}
@@ -491,13 +491,15 @@ function Form({ selectedCategory, onBack }) {
                 required
                 placeholder="Enter your event's name"
                 name="eventName"
-                className={`Event-Name ${errors.eventName ? "is-invalid" : ""}`}
+                className={`formulaire-Event-Name ${
+                  errors.eventName ? "formulaire-is-invalid" : ""
+                }`}
               />
               {errors.eventName && (
-                <div className="error">{errors.eventName}</div>
+                <div className="formulaire-error">{errors.eventName}</div>
               )}
-              <label htmlFor="techField" className="form-label">
-                Tech Field <span className="red">*</span>
+              <label htmlFor="techField" className="formulaire-form-label">
+                Tech Field <span className="formulaire-red">*</span>
               </label>
               <select
                 id="techField"
@@ -505,8 +507,8 @@ function Form({ selectedCategory, onBack }) {
                 name="techField"
                 value={values.techField}
                 onChange={handleChanges}
-                className={`form-select ${
-                  errors.techField ? "is-invalid" : ""
+                className={`formulaire-form-select ${
+                  errors.techField ? "formulaire-is-invalid" : ""
                 }`}
                 style={{
                   width: "80%",
@@ -531,11 +533,11 @@ function Form({ selectedCategory, onBack }) {
                 ))}
               </select>
               {errors.techField && (
-                <div className="error">{errors.techField}</div>
+                <div className="formulaire-error">{errors.techField}</div>
               )}
-              <label htmlFor="startDate" className="form-label">
+              <label htmlFor="startDate" className="formulaire-form-label">
                 {" "}
-                Start Date <span className="red">*</span>
+                Start Date <span className="formulaire-red">*</span>
               </label>
               <input
                 type="date"
@@ -545,11 +547,11 @@ function Form({ selectedCategory, onBack }) {
                 onChange={(e) => handleChanges(e)}
               />
               {errors.startDate && (
-                <div className="error">{errors.startDate}</div>
+                <div className="formulaire-error">{errors.startDate}</div>
               )}
-              <label htmlFor="endDate" className="form-label">
+              <label htmlFor="endDate" className="formulaire-form-label">
                 {" "}
-                End Date <span className="red">*</span>
+                End Date <span className="formulaire-red">*</span>
               </label>
               <input
                 type="date"
@@ -558,10 +560,12 @@ function Form({ selectedCategory, onBack }) {
                 name="endDate"
                 onChange={(e) => handleChanges(e)}
               />
-              {errors.endDate && <div className="error">{errors.endDate}</div>}
-              <label htmlFor="deadline" className="form-label">
+              {errors.endDate && (
+                <div className="formulaire-error">{errors.endDate}</div>
+              )}
+              <label htmlFor="deadline" className="formulaire-form-label">
                 {" "}
-                Deadline <span className="red">*</span>
+                Deadline <span className="formulaire-red">*</span>
               </label>
               <input
                 type="date"
@@ -571,52 +575,52 @@ function Form({ selectedCategory, onBack }) {
                 onChange={(e) => handleChanges(e)}
               />
               {errors.deadline && (
-                <div className="error">{errors.deadline}</div>
+                <div className="formulaire-error">{errors.deadline}</div>
               )}
-              <label className="form-label" htmlFor="description">
+              <label className="formulaire-form-label" htmlFor="description">
                 {" "}
-                Description <span className="red"> *</span>
+                Description <span className="formulaire-red"> *</span>
               </label>
               <textarea
                 onChange={(e) => handleChanges(e)}
                 required
                 name="description"
                 placeholder="Add a description to your event"
-                className="Description-textarea"
+                className="formulaire-Description-textarea"
                 id=""
                 minLength={20}
               ></textarea>
               {errors.description && (
-                <div className="error">{errors.description}</div>
+                <div className="formulaire-error">{errors.description}</div>
               )}
-              <label className="form-label" htmlFor="cost">
-                Cost <span className="red">*</span>
+              <label className="formulaire-form-label" htmlFor="cost">
+                Cost <span className="formulaire-red">*</span>
               </label>
-              <div className="Cost-container">
-                <label className="Free-Label">
+              <div className="formulaire-Cost-container">
+                <label className="formulaire-Free-Label">
                   <input
                     onChange={(e) => handleChanges(e)}
                     value="Free"
                     required
                     type="radio"
                     name="cost"
-                    className="Free-input"
+                    className="formulaire-Free-input"
                   />
                   Free
                 </label>
-                <label className="Paid-Label">
+                <label className="formulaire-Paid-Label">
                   <input
                     onChange={(e) => handleChanges(e)}
                     value="Paid"
                     type="radio"
                     name="cost"
-                    className="Paid-input"
+                    className="formulaire-Paid-input"
                   />
                   Paid
                 </label>
               </div>
               {values.cost === "Paid" && (
-                <div className="cost-amount">
+                <div className="formulaire-cost-amount">
                   <input
                     type="number"
                     name="amount"
@@ -628,39 +632,39 @@ function Form({ selectedCategory, onBack }) {
                     required
                   />
                   {errors.amount && (
-                    <div className="error">{errors.amount}</div>
+                    <div className="formulaire-error">{errors.amount}</div>
                   )}
                 </div>
               )}
-              <label htmlFor="locationType" className="form-label">
-                Location <span className="red">*</span>
+              <label htmlFor="locationType" className="formulaire-form-label">
+                Location <span className="formulaire-red">*</span>
               </label>
-              <div className="Location-container">
-                <label className="Online-Label">
+              <div className="formulaire-Location-container">
+                <label className="formulaire-Online-Label">
                   <input
                     onChange={(e) => handleChanges(e)}
                     required
                     type="radio"
                     value="Online"
                     name="locationType"
-                    className="Online-input"
+                    className="formulaire-Online-input"
                   />
                   Online
                 </label>
-                <label className="Onsite-Label">
+                <label className="formulaire-Onsite-Label">
                   <input
                     onChange={(e) => handleChanges(e)}
                     type="radio"
                     value="Onsite"
                     name="locationType"
-                    className="Onsite-input"
+                    className="formulaire-Onsite-input"
                   />
                   Onsite
                 </label>
               </div>
               {values.locationType === "Onsite" && (
                 <div
-                  className="wilaya-select"
+                  className="formulaire-wilaya-select"
                   style={{
                     marginTop: "10px",
                     display: "flex",
@@ -753,8 +757,8 @@ function Form({ selectedCategory, onBack }) {
                   </select>
                 </div>
               )}
-              <label htmlFor="eventLink" className="form-label">
-                Link <span className="red">*</span>
+              <label htmlFor="eventLink" className="formulaire-form-label">
+                Link <span className="formulaire-red">*</span>
               </label>
               <input
                 onChange={(e) => handleChanges(e)}
@@ -764,21 +768,27 @@ function Form({ selectedCategory, onBack }) {
                 name="eventLink"
               />
               {errors.eventLink && (
-                <div className="error">{errors.eventLink}</div>
+                <div className="formulaire-error">{errors.eventLink}</div>
               )}
-              <label htmlFor="verificationDoc" className="form-label">
-                Verification File <span className="red">*</span>
+              <label
+                htmlFor="verificationDoc"
+                className="formulaire-form-label"
+              >
+                Verification File <span className="formulaire-red">*</span>
               </label>
-              <label className="Verif-label" htmlFor="verificationDoc-input">
+              <label
+                className="formulaire-Verif-label"
+                htmlFor="verificationDoc-input"
+              >
                 <input
                   onChange={(e) => handleChanges(e)}
                   type="file"
                   name="verificationDoc"
                   id="verificationDoc-input"
-                  className="Eventimg-input"
+                  className="formulaire-Eventimg-input"
                   accept=".pdf,application/pdf"
                 />
-                <span className="block-icon">
+                <span className="formulaire-block-icon">
                   <i className="fa-solid fa-upload"></i>
                 </span>
                 <p style={{ color: "#4e4b83" }}>
@@ -786,15 +796,15 @@ function Form({ selectedCategory, onBack }) {
                 </p>
               </label>
               {pdfUploaded && (
-                <div className="upload-success">
+                <div className="formulaire-upload-success">
                   <i className="fas fa-check-circle"></i>
                   <span>PDF file added successfully!</span>
                 </div>
               )}
               {errors.verificationDoc && (
-                <div className="error">{errors.verificationDoc}</div>
+                <div className="formulaire-error">{errors.verificationDoc}</div>
               )}
-              <label htmlFor="sponsoredBy" className="form-label">
+              <label htmlFor="sponsoredBy" className="formulaire-form-label">
                 Sponsors
               </label>
               {values.sponsoredBy.map((_, index) => (
@@ -804,14 +814,17 @@ function Form({ selectedCategory, onBack }) {
                     type="text"
                     placeholder="Enter the sponsor's name"
                     name="sponsorName"
-                    className="Sponsortxt"
+                    className="formulaire-Sponsortxt"
                   />
-                  <label htmlFor="sponsorLogo" className="Sponsorimg-Label">
+                  <label
+                    htmlFor="sponsorLogo"
+                    className="formulaire-Sponsorimg-Label"
+                  >
                     <i className="fa-solid fa-upload"></i>
                     <input
                       onChange={(e) => handleChanges(e, index)}
                       type="file"
-                      className="Sponsorimg-input"
+                      className="formulaire-Sponsorimg-input"
                       id="sponsorLogo"
                       accept="image/*"
                       name="sponsorLogo"
@@ -819,7 +832,7 @@ function Form({ selectedCategory, onBack }) {
                     Add the sponsor's logo
                   </label>
                   {sponsorLogoUploaded[index] && (
-                    <div className="upload-success">
+                    <div className="formulaire-upload-success">
                       <i className="fas fa-check-circle"></i>
                       <span>Sponsor logo added successfully!</span>
                     </div>
@@ -828,7 +841,7 @@ function Form({ selectedCategory, onBack }) {
               ))}
               <button
                 type="button"
-                className="Add-sponsor-btn"
+                className="formulaire-Add-sponsor-btn"
                 onClick={addSponsor}
               >
                 + add sponsor
@@ -837,33 +850,33 @@ function Form({ selectedCategory, onBack }) {
                 <button
                   onClick={removeLastSponsor}
                   type="button"
-                  className="Remove-sponsor-btn"
+                  className="formulaire-Remove-sponsor-btn"
                 >
                   - remove sponsor
                 </button>
               )}
               <label htmlFor="logo">Logo</label>
-              <label className="Eventimg-Label" htmlFor="logo-input">
+              <label className="formulaire-Eventimg-Label" htmlFor="logo-input">
                 <input
                   onChange={(e) => handleChanges(e)}
                   type="file"
                   name="logo"
                   id="logo-input"
-                  className="Eventimg-input"
+                  className="formulaire-Eventimg-input"
                   accept="image/*"
                 />
-                <span className="block-icon">
+                <span className="formulaire-block-icon">
                   <i className="fa-solid fa-upload"></i>
                 </span>
                 Add a background image to your event
               </label>
               {imageUploaded && (
-                <div className="upload-success">
+                <div className="formulaire-upload-success">
                   <i className="fas fa-check-circle"></i>
                   <span>Image added successfully!</span>
                 </div>
               )}
-              <label htmlFor="prizes" className="form-label">
+              <label htmlFor="prizes" className="formulaire-form-label">
                 Prizes
               </label>
               <div
@@ -881,7 +894,7 @@ function Form({ selectedCategory, onBack }) {
                 <input
                   type="checkbox"
                   name="Event prizes"
-                  className="Surprize-radio"
+                  className="formulaire-Surprize-radio"
                   style={{ width: "auto", margin: "0" }}
                   onChange={() => setIsSurprise((prev) => !prev)}
                 />
@@ -889,15 +902,15 @@ function Form({ selectedCategory, onBack }) {
               </div>
               {!isSurprise &&
                 values.prizes.map((_, index) => (
-                  <div key={index} className="Eventprize-parent">
-                    <div className="Eventprize-container">
-                      <pre className="place">
+                  <div key={index} className="formulaire-Eventprize-parent">
+                    <div className="formulaire-Eventprize-container">
+                      <pre className="formulaire-place">
                         {" "}
                         Place number {index + 1} prize{" "}
                       </pre>
                       <input
                         onChange={(e) => handleChanges(e, index)}
-                        className="Eventprize-input"
+                        className="formulaire-Eventprize-input"
                         type="text"
                         name="prizes"
                         placeholder={`Place number ${index + 1} prize`}
@@ -908,7 +921,7 @@ function Form({ selectedCategory, onBack }) {
               {!isSurprise && (
                 <button
                   type="button"
-                  className="addprize-btn"
+                  className="formulaire-addprize-btn"
                   onClick={addPrize}
                 >
                   + add prize
@@ -917,82 +930,69 @@ function Form({ selectedCategory, onBack }) {
               {values.prizes.length > 1 && (
                 <button
                   type="button"
-                  className="removeprize-btn"
+                  className="formulaire-removeprize-btn"
                   onClick={removeLastPrize}
                 >
                   - remove prize
                 </button>
               )}
-              <label htmlFor="additionalInfo" className="form-label">
+              <label htmlFor="additionalInfo" className="formulaire-form-label">
                 Additional Info
               </label>
               <textarea
                 onChange={(e) => handleChanges(e)}
                 name="additionalInfo"
                 placeholder="Add a note to your event"
-                className="Addinfo-textarea"
+                className="formulaire-Addinfo-textarea"
                 id=""
               ></textarea>
-              <button onClick={(e) => handleSubmit(e)} type="submit">
+              {submitError && (
+                <div className="formulaire-submit-error-message">
+                  {submitError}
+                </div>
+              )}
+              <button
+                onClick={(e) => handleSubmit(e)}
+                type="submit"
+                className="formulaire-submit-btn"
+              >
                 submit
               </button>
             </div>
           </form>
         )}
         {isSubmitting && (
-          <div className="popup-center">
-            <div className="spinner-circle"></div>
+          <div className="formulaire-popup-center">
+            <div className="formulaire-spinner-circle"></div>
             <span>Submitting event</span>
-          </div>
-        )}
-        {submitError && (
-          <div className="error-message">
-            <div className="error-icon">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="48"
-                height="48"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="8" x2="12" y2="12"></line>
-                <line x1="12" y1="16" x2="12.01" y2="16"></line>
-              </svg>
-            </div>
-            <h4>Event Submission Error</h4>
-            <p>{submitError}</p>
-            <button className="action-btn" onClick={() => setSubmitError("")}>
-              Try Again
-            </button>
           </div>
         )}
         {notification.show && (
           <div
-            className={`notification ${notification.type} ${
-              notification.show ? "show" : ""
+            className={`formulaire-notification ${notification.type} ${
+              notification.show ? "formulaire-show" : ""
             }`}
           >
-            <div className="notification-icon">
+            <div className="formulaire-notification-icon">
               {notification.type === "success" ? (
                 <i className="fas fa-check-circle"></i>
               ) : (
                 <i className="fas fa-exclamation-circle"></i>
               )}
             </div>
-            <div className="notification-content">
-              <div className="notification-title">{notification.title}</div>
-              <div className="notification-message">{notification.message}</div>
+            <div className="formulaire-notification-content">
+              <div className="formulaire-notification-title">
+                {notification.title}
+              </div>
+              <div className="formulaire-notification-message">
+                {notification.message}
+              </div>
             </div>
             <button
               onClick={() =>
                 setNotification((prev) => ({ ...prev, show: false }))
               }
-              className="notification-close"
+              className="formulaire-notification-close"
               aria-label="Close notification"
             >
               <i className="fas fa-times"></i>

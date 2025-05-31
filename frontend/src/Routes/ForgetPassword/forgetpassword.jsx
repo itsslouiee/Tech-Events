@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import "./forgotpassword.css";
 import { useNavigate } from "react-router-dom";
 
-export default function ForgotPassword() {
+export default function ForgetPassword() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const navigate = useNavigate();
@@ -32,8 +32,7 @@ export default function ForgotPassword() {
         throw new Error(data.message || "Failed to send OTP");
       }
       navigate("/otpverify", { state: { email } });
-    }
-     catch (error) {
+    } catch (error) {
       setError(error.message);
     }
   };
@@ -56,17 +55,14 @@ export default function ForgotPassword() {
           </div>
           {error && (
             <div className="errorpart">
-              <div className="error-message">
+              <div className="error-message1">
                 <p>{error}</p>
               </div>
             </div>
           )}
 
-          <button
-            type="submit"
-            className="submit-button1"
-          >
-           Reset Password
+          <button type="submit" className="submit-button1">
+            Reset Password
           </button>
         </form>
 

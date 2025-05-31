@@ -20,7 +20,7 @@ import Login from "./Routes/Login/login";
 import Signup from "./Routes/signUp/signup";
 import VerifyEmail from "./Routes/VerifyEmail/VerifyEmail";
 import OtpVerify from "./Routes/ForgetPassword/otpVerify";
-import ForgotPassword from "./Routes/ForgetPassword/forgetpassword";
+import ForgetPassword from "./Routes/ForgetPassword/forgetpassword";
 import NewPassword from "./Routes/ForgetPassword/NewPassword";
 import AdminLogin from "./AdminPanel/Login.jsx";
 import EventDetail from "./Routes/EventDetail/EventDetail";
@@ -141,7 +141,7 @@ export const router = createBrowserRouter([
   },
   {
     path: "/forgotpassword",
-    element: <ForgotPassword />,
+    element: <ForgetPassword />,
   },
   {
     path: "/otpverify",

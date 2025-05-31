@@ -10,6 +10,7 @@ export default function OtpVerify() {
   const [otp5, setOtp5] = useState("");
   const [otp6, setOtp6] = useState("");
   const [error, setError] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
   const navigate = useNavigate();
 
   const handleChange = (e, setter, nextField) => {
@@ -26,21 +27,21 @@ export default function OtpVerify() {
     e.preventDefault();
     const otp = otp1 + otp2 + otp3 + otp4 + otp5 + otp6;
 
+    setError("");
+    setSuccessMessage("");
+
     if (otp.length !== 6) {
       setError("Please enter 6-digit code");
       return;
     }
 
     try {
-      const response = await fetch(
-        "http://localhost:5000/auth/verify-otp",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ otp }),
-          credentials: "include",
-        }
-      );
+      const response = await fetch("http://localhost:5000/auth/verify-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ otp }),
+        credentials: "include",
+      });
 
       const data = await response.json();
 
@@ -51,20 +52,19 @@ export default function OtpVerify() {
       setError(error.message);
     }
   };
-  
 
   const handleResend = async () => {
+    setError("");
+    setSuccessMessage("");
+
     try {
-      const response = await fetch(
-        "http://localhost:5000/auth/resendotp",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          credentials: "include",
-        }
-      );
+      const response = await fetch("http://localhost:5000/auth/resendotp", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+      });
 
       const data = await response.json();
 
@@ -72,7 +72,6 @@ export default function OtpVerify() {
         throw new Error(data.message || "Failed to resend OTP");
       }
 
-      // Clear existing OTP inputs
       setOtp1("");
       setOtp2("");
       setOtp3("");
@@ -80,30 +79,31 @@ export default function OtpVerify() {
       setOtp5("");
       setOtp6("");
 
-      // Focus first input field
       document.getElementById("otp1").focus();
 
-      // Show success message
-      setError("New OTP has been sent successfully");
+      setSuccessMessage("New OTP has been sent successfully");
     } catch (error) {
       setError(error.message);
     }
   };
 
   return (
-    <div className="verify-otp-container">
-      <div className="verify-otp-card">
+    <div className="otp-verify-otp-container">
+      <div className="otp-verify-otp-card">
         <h1>Verify Your OTP</h1>
         <p>Enter the 6-digit code sent to your email</p>
-        {error && <div className="error-message">{error}</div>}
+        {error && <div className="otp-error-message">{error}</div>}
+        {successMessage && (
+          <div className="otp-success-message">{successMessage}</div>
+        )}
 
         <form onSubmit={handleSubmit}>
-          <div className="otp-input-group">
+          <div className="otp-otp-input-group">
             <input
               id="otp1"
               type="text"
               maxLength="1"
-              className="otp-input"
+              className="otp-otp-input"
               value={otp1}
               onChange={(e) =>
                 handleChange(e, setOtp1, document.getElementById("otp2"))
@@ -114,7 +114,7 @@ export default function OtpVerify() {
               id="otp2"
               type="text"
               maxLength="1"
-              className="otp-input"
+              className="otp-otp-input"
               value={otp2}
               onChange={(e) =>
                 handleChange(e, setOtp2, document.getElementById("otp3"))
@@ -125,7 +125,7 @@ export default function OtpVerify() {
               id="otp3"
               type="text"
               maxLength="1"
-              className="otp-input"
+              className="otp-otp-input"
               value={otp3}
               onChange={(e) =>
                 handleChange(e, setOtp3, document.getElementById("otp4"))
@@ -136,7 +136,7 @@ export default function OtpVerify() {
               id="otp4"
               type="text"
               maxLength="1"
-              className="otp-input"
+              className="otp-otp-input"
               value={otp4}
               onChange={(e) =>
                 handleChange(e, setOtp4, document.getElementById("otp5"))
@@ -147,7 +147,7 @@ export default function OtpVerify() {
               id="otp5"
               type="text"
               maxLength="1"
-              className="otp-input"
+              className="otp-otp-input"
               value={otp5}
               onChange={(e) =>
                 handleChange(e, setOtp5, document.getElementById("otp6"))
@@ -158,28 +158,29 @@ export default function OtpVerify() {
               id="otp6"
               type="text"
               maxLength="1"
-              className="otp-input"
+              className="otp-otp-input"
               value={otp6}
               onChange={(e) => handleChange(e, setOtp6)}
               onFocus={(e) => e.target.select()}
             />
           </div>
-          <button type="submit" className="verify-button">
+          <button type="submit" className="otp-verify-button">
             Verify
           </button>
         </form>
 
-        <div className="resend-text">
+        <div className="otp-resend-text">
           Didn't receive the code?{" "}
-          <button
-            className="resend-link"
+          <a
+            href="#"
+            className="otp-resend-link"
             onClick={(e) => {
               e.preventDefault();
               handleResend();
             }}
           >
             Resend
-          </button>
+          </a>
         </div>
       </div>
     </div>

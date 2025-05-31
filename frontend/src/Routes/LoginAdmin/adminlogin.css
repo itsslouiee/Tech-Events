@@ -50,7 +50,7 @@
 }
 .admino-form-group input {
   /* display: block; */
-  width: 90%;
+  width: 99%;
   padding: 0.6rem 1rem;
   border: 1px solid #d1d5db;
   border-radius: 4px;
@@ -79,7 +79,7 @@
   display: flex;
   justify-content: flex-end;
 }
-.admino-forgot-password a {
+.admino-forgot-link {
   font-size: 0.6rem;
   font-weight: 500;
   color: #937494;
@@ -128,7 +128,10 @@ input:focus {
 }
 .admino-password-toggle {
   position: absolute;
-  margin-left: 22.5rem;
+  margin-left: -29px;
   margin-top: 0.7rem;
   color: #170e4b;
+}
+.admino-password-input-container {
+  /* Add styles for the password input container if needed */
 }
