@@ -15,6 +15,7 @@ const EventsTable = ({ events, isLoading, error, refreshEvents }) => {
   const [isCanceling, setIsCanceling] = useState(false);
 
   const handleCancelEvent = async (eventId) => {
+    console.log("Cancel button clicked for event:", eventId);
     setIsCanceling(true);
     try {
       await cancelEvent(eventId);

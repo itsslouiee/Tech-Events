@@ -1,16 +1,184 @@
-"use client"
+"use client";
 
-import { useState, useRef, useEffect } from "react"
-import "./Form.css"
-import techeventslogo from "./Images/TechEvents.png"
+import { useState, useRef, useEffect } from "react";
+import "./Form.css";
+import techeventslogo from "./Images/TechEvents.png";
 
 function Form({ selectedCategory, onBack }) {
-  const [selectedWilaya, setSelectedWilaya] = useState("")
-  const [isSurprise, setIsSurprise] = useState(false)
+  const { search } = window.location;
+  const params = new URLSearchParams(search);
+  const eventId = params.get("eventId");
+  const [isEditMode, setIsEditMode] = useState(!!eventId);
+  const [isFetching, setIsFetching] = useState(false);
+
+  useEffect(() => {
+    if (eventId) {
+      setIsFetching(true);
+      const token = localStorage.getItem("token");
+      if (!token) {
+        console.error("You need to be logged in to edit an event");
+        setIsFetching(false);
+        return;
+      }
+
+      fetch(`http://localhost:5000/event/${eventId}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Failed to fetch event");
+          }
+          return response.json();
+        })
+        .then((data) => {
+          if (data.success) {
+            setValues(data.event);
+          } else {
+            console.error("Failed to fetch event:", data.message);
+            throw new Error(data.message || "Failed to fetch event");
+          }
+        })
+        .catch((error) => {
+          console.error("Error fetching event:", error);
+          throw error;
+        })
+        .finally(() => setIsFetching(false));
+    }
+  }, [eventId]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!validateForm()) {
+      const firstErrorField = Object.keys(errors)[0];
+      if (firstErrorField) {
+        const element = document.querySelector(`[name="${firstErrorField}"]`);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth", block: "center" });
+          element.focus();
+        }
+      }
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const formData = new FormData();
+
+      // Add all values
+      Object.entries(values).forEach(([key, value]) => {
+        if (value !== null && value !== undefined) {
+          if (Array.isArray(value)) {
+            value.forEach((item, index) => {
+              formData.append(`${key}[${index}]`, item);
+            });
+          } else {
+            formData.append(key, value);
+          }
+        }
+      });
+
+      // If in edit mode, update the event
+      if (isEditMode) {
+        let token = localStorage.getItem("token");
+        if (!token) {
+          throw new Error("You need to be logged in to edit an event");
+        }
+
+        const response = await fetch(
+          `http://localhost:5000/event/edit/${eventId}`,
+          {
+            method: "PUT",
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+            body: formData,
+          }
+        );
+
+        const responseData = await response.json();
+        if (response.ok) {
+          showNotification("success", "Success", "Event updated successfully");
+          // Redirect back to profile page after successful update
+          setTimeout(() => {
+            window.location.href = "/profile";
+          }, 2000);
+        } else {
+          const errorMessage = responseData.message || "Failed to update event";
+          showNotification("error", "Error", errorMessage);
+          throw new Error(errorMessage);
+        }
+      } else {
+        // For new event submission
+        const response = await fetch("/api/event", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (response.ok) {
+          setSubmitSuccess(true);
+          setSubmitError("");
+          showNotification(
+            "success",
+            "Success",
+            "Event submitted successfully"
+          );
+          // Clear form after successful submission
+          setValues({
+            eventName: "",
+            description: "",
+            startDate: "",
+            endDate: "",
+            deadline: "",
+            maxParticipants: 0,
+            location: "",
+            locationType: "Online",
+            cost: "Free",
+            category:
+              selectedCategory === "Startup"
+                ? "Startup & Innovation"
+                : selectedCategory,
+            techField: "",
+            sponsoredBy: [{ name: "", logo: null }],
+            prizes: [""],
+            eligibility: "",
+            requirements: "",
+            logo: null,
+            verificationDoc: null,
+            organizerId: "",
+            additionalInfo: "",
+            city: "",
+            amount: "",
+          });
+          setErrors({});
+          setPdfUploaded(false);
+          setSponsorLogoUploaded([false]);
+        } else {
+          const errorData = await response.json();
+          setSubmitError(errorData.message || "Failed to submit event");
+          showNotification(
+            "error",
+            "Error",
+            errorData.message || "Failed to submit event"
+          );
+        }
+      }
+    } catch (error) {
+      setSubmitError(error.message);
+      showNotification("error", "Error", error.message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const [selectedWilaya, setSelectedWilaya] = useState("");
+  const [isSurprise, setIsSurprise] = useState(false);
   const [timelineErrors, setTimelineErrors] = useState({
     from: "",
     to: "",
-  })
+  });
 
   const techFields = [
     "Artificial Intelligence",
@@ -32,7 +200,7 @@ function Form({ selectedCategory, onBack }) {
     "Bioinformatics",
     "Startup & Entrepreneurship",
     "Other",
-  ]
+  ];
 
   const [values, setValues] = useState({
     eventName: "",
@@ -44,7 +212,10 @@ function Form({ selectedCategory, onBack }) {
     location: "",
     locationType: "Online",
     cost: "Free",
-    category: selectedCategory === "Startup" ? "Startup & Innovation" : selectedCategory,
+    category:
+      selectedCategory === "Startup"
+        ? "Startup & Innovation"
+        : selectedCategory,
     techField: "",
     sponsoredBy: [{ name: "", logo: null }],
     prizes: [""],
@@ -56,319 +227,160 @@ function Form({ selectedCategory, onBack }) {
     additionalInfo: "",
     city: "",
     amount: "",
-  })
+  });
 
-  const [errors, setErrors] = useState({})
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitSuccess, setSubmitSuccess] = useState(false)
-  const [submitError, setSubmitError] = useState("")
-  const [pdfUploaded, setPdfUploaded] = useState(false)
-  const [imageUploaded, setImageUploaded] = useState(false)
-  const [sponsorLogoUploaded, setSponsorLogoUploaded] = useState([])
-  const formRef = useRef(null)
-  const formContainerRef = useRef(null)
-  const yearRef = useRef()
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [pdfUploaded, setPdfUploaded] = useState(false);
+  const [imageUploaded, setImageUploaded] = useState(false);
+  const [sponsorLogoUploaded, setSponsorLogoUploaded] = useState([]);
+  const formRef = useRef(null);
+  const formContainerRef = useRef(null);
+  const yearRef = useRef();
 
-  const [notification, setNotification] = useState({ show: false, type: "", title: "", message: "" })
+  const [notification, setNotification] = useState({
+    show: false,
+    type: "",
+    title: "",
+    message: "",
+  });
 
   // Initialize sponsorLogoUploaded array when component mounts
   useEffect(() => {
-    setSponsorLogoUploaded(new Array(values.sponsoredBy.length).fill(false))
-  }, [values.sponsoredBy.length])
+    setSponsorLogoUploaded(new Array(values.sponsoredBy.length).fill(false));
+  }, [values.sponsoredBy.length]);
 
   const addSponsor = () => {
     setValues((prev) => ({
       ...prev,
       sponsoredBy: [...prev.sponsoredBy, { name: "", logo: "" }],
-    }))
-  }
+    }));
+  };
 
   const addPrize = () => {
-    const nextplace = values.prizes.length + 1
+    const nextplace = values.prizes.length + 1;
     setValues((prev) => ({
       ...prev,
       prizes: [...prev.prizes, ""],
-    }))
-  }
+    }));
+  };
 
   const handleChanges = (e, index = null) => {
-    const { name, value, files, type } = e.target
+    const { name, value, files, type } = e.target;
 
     if (name === "verificationDoc" && files?.[0]) {
-      setPdfUploaded(true)
-      setValues((prev) => ({ ...prev, [name]: files[0] }))
-      return
+      setPdfUploaded(true);
+      setValues((prev) => ({ ...prev, [name]: files[0] }));
+      return;
     }
 
     if (name === "logo" && files?.[0]) {
-      setImageUploaded(true)
-      setValues((prev) => ({ ...prev, [name]: files[0] }))
-      return
+      setImageUploaded(true);
+      setValues((prev) => ({ ...prev, [name]: files[0] }));
+      return;
     }
 
     if (name === "sponsorLogo" && index !== null && files?.[0]) {
-      const newUploadedState = [...sponsorLogoUploaded]
-      newUploadedState[index] = true
-      setSponsorLogoUploaded(newUploadedState)
+      const newUploadedState = [...sponsorLogoUploaded];
+      newUploadedState[index] = true;
+      setSponsorLogoUploaded(newUploadedState);
 
       setValues((prev) => {
-        const updatedSponsors = [...prev.sponsoredBy]
+        const updatedSponsors = [...prev.sponsoredBy];
         updatedSponsors[index] = {
           ...updatedSponsors[index],
           logo: files[0],
-        }
-        return { ...prev, sponsoredBy: updatedSponsors }
-      })
-      return
+        };
+        return { ...prev, sponsoredBy: updatedSponsors };
+      });
+      return;
     }
 
     if (name.startsWith("prizes") && index !== null) {
       setValues((prev) => {
-        const updatedPrizes = [...prev.prizes]
-        updatedPrizes[index] = value
-        return { ...prev, prizes: updatedPrizes }
-      })
+        const updatedPrizes = [...prev.prizes];
+        updatedPrizes[index] = value;
+        return { ...prev, prizes: updatedPrizes };
+      });
     } else if (name.startsWith("sponsorName") && index !== null) {
       setValues((prev) => {
-        const updatedSponsors = [...prev.sponsoredBy]
+        const updatedSponsors = [...prev.sponsoredBy];
         updatedSponsors[index] = {
           ...updatedSponsors[index],
           name: value,
-        }
-        return { ...prev, sponsoredBy: updatedSponsors }
-      })
+        };
+        return { ...prev, sponsoredBy: updatedSponsors };
+      });
     } else {
-      setValues((prev) => ({ ...prev, [name]: value }))
+      setValues((prev) => ({ ...prev, [name]: value }));
     }
-  }
+  };
 
   const validateForm = () => {
-    const newErrors = {}
+    const newErrors = {};
 
-    if (!values.eventName) newErrors.eventName = "Event name is required"
-    if (!values.description) newErrors.description = "Description is required"
-    if (!values.category) newErrors.category = "Category is required"
-    if (!values.techField) newErrors.techField = "Tech field is required"
-    if (!values.startDate) newErrors.startDate = "Start date is required"
-    if (!values.endDate) newErrors.endDate = "End date is required"
-    if (!values.deadline) newErrors.deadline = "Deadline is required"
-    if (!values.cost) newErrors.cost = "Please specify if the event is free or paid"
-    if (values.cost === "Paid" && !values.amount) newErrors.amount = "Please specify the amount"
-    if (!values.locationType) newErrors.locationType = "Location type is required"
-    if (values.locationType === "Onsite" && !values.city) newErrors.city = "City is required for onsite events"
-    if (!values.eventLink) newErrors.eventLink = "Event link is required"
-    if (!values.verificationDoc) newErrors.verificationDoc = "Verification document is required"
+    if (!values.eventName) newErrors.eventName = "Event name is required";
+    if (!values.description) newErrors.description = "Description is required";
+    if (!values.category) newErrors.category = "Category is required";
+    if (!values.techField) newErrors.techField = "Tech field is required";
+    if (!values.startDate) newErrors.startDate = "Start date is required";
+    if (!values.endDate) newErrors.endDate = "End date is required";
+    if (!values.deadline) newErrors.deadline = "Deadline is required";
+    if (!values.cost)
+      newErrors.cost = "Please specify if the event is free or paid";
+    if (values.cost === "Paid" && !values.amount)
+      newErrors.amount = "Please specify the amount";
+    if (!values.locationType)
+      newErrors.locationType = "Location type is required";
+    if (values.locationType === "Onsite" && !values.city)
+      newErrors.city = "City is required for onsite events";
+    if (!values.eventLink) newErrors.eventLink = "Event link is required";
+    if (!values.verificationDoc)
+      newErrors.verificationDoc = "Verification document is required";
 
-    setErrors(newErrors)
+    setErrors(newErrors);
 
     // Scroll to first error if there are any
     if (Object.keys(newErrors).length > 0) {
-      const firstErrorField = Object.keys(newErrors)[0]
-      const errorElement = formContainerRef.current?.querySelector(`[name="${firstErrorField}"]`)
+      const firstErrorField = Object.keys(newErrors)[0];
+      const errorElement = formContainerRef.current?.querySelector(
+        `[name="${firstErrorField}"]`
+      );
       if (errorElement) {
         errorElement.scrollIntoView({
           behavior: "smooth",
           block: "center",
-        })
-        errorElement.focus({ preventScroll: true })
+        });
+        errorElement.focus({ preventScroll: true });
       }
     }
 
-    return Object.keys(newErrors).length === 0
-  }
+    return Object.keys(newErrors).length === 0;
+  };
 
   const showNotification = (type, title, message) => {
-    setNotification({ show: true, type, title, message })
+    setNotification({ show: true, type, title, message });
     // Auto-hide after 5 seconds
     setTimeout(() => {
-      setNotification((prev) => ({ ...prev, show: false }))
-    }, 5000)
-  }
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-
-    if (!validateForm()) {
-      const firstErrorField = Object.keys(errors)[0]
-      if (firstErrorField) {
-        const element = document.querySelector(`[name="${firstErrorField}"]`)
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth", block: "center" })
-          element.focus()
-        }
-      }
-      return
-    }
-
-    setIsSubmitting(true)
-    setSubmitError("")
-
-    try {
-      console.log("Starting form submission...")
-      const formData = new FormData()
-
-      // Log form values for debugging
-      console.log("Form values:", values)
-
-      // Required fields
-      const requiredFields = {
-        eventName: values.eventName,
-        description: values.description,
-        startDate: values.startDate,
-        endDate: values.endDate,
-        deadline: values.deadline,
-        techField: values.techField,
-        locationType: values.locationType,
-        cost: values.cost,
-        category: values.category || "other",
-      }
-
-      // Optional fields with defaults
-      const optionalFields = {
-        eventLink: values.eventLink || "",
-        additionalInfo: values.additionalInfo || "",
-        city: values.city || "",
-        amount: values.cost === "Paid" ? values.amount : "0",
-      }
-
-      // Append required fields
-      Object.entries(requiredFields).forEach(([key, value]) => {
-        if (value === undefined || value === null) {
-          console.error(`Missing required field: ${key}`)
-          throw new Error(`Missing required field: ${key}`)
-        }
-        formData.append(key, value)
-        console.log(`Appended required field: ${key} =`, value)
-      })
-
-      // Append optional fields
-      Object.entries(optionalFields).forEach(([key, value]) => {
-        if (value !== undefined && value !== null && value !== "") {
-          formData.append(key, value)
-          console.log(`Appended optional field: ${key} =`, value)
-        }
-      })
-
-      // Handle file uploads
-      if (!values.verificationDoc) {
-        console.error("Verification document is required")
-        throw new Error("Verification document is required")
-      }
-      formData.append("verificationDoc", values.verificationDoc)
-      console.log("Appended verification document")
-
-      if (values.logo) {
-        formData.append("logo", values.logo)
-        console.log("Appended logo file")
-      }
-
-      // Handle sponsors
-      values.sponsoredBy.forEach((sponsor, index) => {
-        if (sponsor.name) {
-          formData.append(`sponsors[${index}][name]`, sponsor.name)
-          console.log(`Appended sponsor ${index + 1} name:`, sponsor.name)
-
-          if (sponsor.logo) {
-            formData.append(`sponsors[${index}][logo]`, sponsor.logo)
-            console.log(`Appended logo for sponsor ${index + 1}`)
-          }
-        }
-      })
-
-      // Handle prizes
-      values.prizes.forEach((prize, index) => {
-        if (prize && prize.trim() !== "") {
-          formData.append(`prizes[${index}]`, prize.trim())
-          console.log(`Appended prize ${index + 1}:`, prize)
-        }
-      })
-
-      console.log("Sending request to server...")
-
-      // Get the authentication token from localStorage
-      const token = localStorage.getItem("authToken")
-      if (!token) {
-        throw new Error("You need to be logged in to submit an event")
-      }
-
-      const response = await fetch("http://localhost:5000/event/submit", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        body: formData,
-      })
-
-      console.log("Response status:", response.status)
-
-      let responseData
-      try {
-        const responseText = await response.text()
-        console.log("Raw response:", responseText)
-        responseData = responseText ? JSON.parse(responseText) : {}
-      } catch (parseError) {
-        console.error("Error parsing response:", parseError)
-        throw new Error("Invalid response from server")
-      }
-
-      if (!response.ok) {
-        console.error("Server error response:", responseData)
-        throw new Error(responseData.error || responseData.message || `Server responded with status ${response.status}`)
-      }
-
-      console.log("Success response:", responseData)
-      showNotification("success", "Success!", "Your event has been submitted successfully!")
-
-      // Reset form after successful submission
-      setValues({
-        eventName: "",
-        description: "",
-        startDate: "",
-        endDate: "",
-        deadline: "",
-        techField: "",
-        cost: "Free",
-        locationType: "Online",
-        eventLink: "",
-        sponsoredBy: [{ name: "", logo: null }],
-        prizes: [""],
-        verificationDoc: null,
-        logo: null,
-        additionalInfo: "",
-        city: "",
-        amount: "",
-        category: "Other",
-      })
-
-      setImageUploaded(false)
-      setPdfUploaded(false)
-    } catch (error) {
-      console.error("Error in form submission:", {
-        error: error.toString(),
-        message: error.message,
-        stack: error.stack,
-      })
-      const errorMessage = error.message || "Failed to submit event. Please try again."
-      showNotification("error", "Error", errorMessage)
-      setSubmitError(errorMessage)
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
+      setNotification((prev) => ({ ...prev, show: false }));
+    }, 5000);
+  };
 
   const removeLastSponsor = () => {
     setValues((prev) => ({
       ...prev,
       sponsoredBy: prev.sponsoredBy.slice(0, -1),
-    }))
-  }
+    }));
+  };
 
   const removeLastPrize = () => {
     setValues((prev) => ({
       ...prev,
       prizes: prev.prizes.slice(0, -1),
-    }))
-  }
+    }));
+  };
 
   return (
     <div className="form-page">
@@ -397,14 +409,15 @@ function Form({ selectedCategory, onBack }) {
             transition: "all 0.3s ease",
           }}
           onMouseOver={(e) => {
-            e.currentTarget.style.backgroundColor = "#f5f4ff"
-            e.currentTarget.style.color = "#4e4b83"
-            e.currentTarget.style.boxShadow = "0 2px 8px rgba(107, 99, 201, 0.2)"
+            e.currentTarget.style.backgroundColor = "#f5f4ff";
+            e.currentTarget.style.color = "#4e4b83";
+            e.currentTarget.style.boxShadow =
+              "0 2px 8px rgba(107, 99, 201, 0.2)";
           }}
           onMouseOut={(e) => {
-            e.currentTarget.style.backgroundColor = "transparent"
-            e.currentTarget.style.color = "#615e9f"
-            e.currentTarget.style.boxShadow = "none"
+            e.currentTarget.style.backgroundColor = "transparent";
+            e.currentTarget.style.color = "#615e9f";
+            e.currentTarget.style.boxShadow = "none";
           }}
         >
           ← Back
@@ -418,7 +431,8 @@ function Form({ selectedCategory, onBack }) {
           <div className="mb-6 text-[#615e9f]">
             Category:{" "}
             <span className="font-semibold">
-              {selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)}
+              {selectedCategory.charAt(0).toUpperCase() +
+                selectedCategory.slice(1)}
             </span>
           </div>
         )}
@@ -442,14 +456,15 @@ function Form({ selectedCategory, onBack }) {
             </div>
             <h4>Event Submitted Successfully! 🎉</h4>
             <p>
-              Your event has been successfully submitted and is now pending admin approval. You'll be notified via email
-              once it's approved and published.
+              Your event has been successfully submitted and is now pending
+              admin approval. You'll be notified via email once it's approved
+              and published.
             </p>
             <div className="success-actions">
               <button
                 className="action-btn primary"
                 onClick={() => {
-                  window.location.reload()
+                  window.location.reload();
                 }}
               >
                 Submit Another Event
@@ -457,7 +472,7 @@ function Form({ selectedCategory, onBack }) {
               <button
                 className="action-btn secondary"
                 onClick={() => {
-                  window.location.href = "/profile"
+                  window.location.href = "/profile";
                 }}
               >
                 View My Events
@@ -478,7 +493,9 @@ function Form({ selectedCategory, onBack }) {
                 name="eventName"
                 className={`Event-Name ${errors.eventName ? "is-invalid" : ""}`}
               />
-              {errors.eventName && <div className="error">{errors.eventName}</div>}
+              {errors.eventName && (
+                <div className="error">{errors.eventName}</div>
+              )}
               <label htmlFor="techField" className="form-label">
                 Tech Field <span className="red">*</span>
               </label>
@@ -488,7 +505,9 @@ function Form({ selectedCategory, onBack }) {
                 name="techField"
                 value={values.techField}
                 onChange={handleChanges}
-                className={`form-select ${errors.techField ? "is-invalid" : ""}`}
+                className={`form-select ${
+                  errors.techField ? "is-invalid" : ""
+                }`}
                 style={{
                   width: "80%",
                   maxWidth: "400px",
@@ -511,7 +530,9 @@ function Form({ selectedCategory, onBack }) {
                   </option>
                 ))}
               </select>
-              {errors.techField && <div className="error">{errors.techField}</div>}
+              {errors.techField && (
+                <div className="error">{errors.techField}</div>
+              )}
               <label htmlFor="startDate" className="form-label">
                 {" "}
                 Start Date <span className="red">*</span>
@@ -523,7 +544,9 @@ function Form({ selectedCategory, onBack }) {
                 name="startDate"
                 onChange={(e) => handleChanges(e)}
               />
-              {errors.startDate && <div className="error">{errors.startDate}</div>}
+              {errors.startDate && (
+                <div className="error">{errors.startDate}</div>
+              )}
               <label htmlFor="endDate" className="form-label">
                 {" "}
                 End Date <span className="red">*</span>
@@ -547,7 +570,9 @@ function Form({ selectedCategory, onBack }) {
                 name="deadline"
                 onChange={(e) => handleChanges(e)}
               />
-              {errors.deadline && <div className="error">{errors.deadline}</div>}
+              {errors.deadline && (
+                <div className="error">{errors.deadline}</div>
+              )}
               <label className="form-label" htmlFor="description">
                 {" "}
                 Description <span className="red"> *</span>
@@ -561,7 +586,9 @@ function Form({ selectedCategory, onBack }) {
                 id=""
                 minLength={20}
               ></textarea>
-              {errors.description && <div className="error">{errors.description}</div>}
+              {errors.description && (
+                <div className="error">{errors.description}</div>
+              )}
               <label className="form-label" htmlFor="cost">
                 Cost <span className="red">*</span>
               </label>
@@ -600,7 +627,9 @@ function Form({ selectedCategory, onBack }) {
                     step="0.01"
                     required
                   />
-                  {errors.amount && <div className="error">{errors.amount}</div>}
+                  {errors.amount && (
+                    <div className="error">{errors.amount}</div>
+                  )}
                 </div>
               )}
               <label htmlFor="locationType" className="form-label">
@@ -630,12 +659,19 @@ function Form({ selectedCategory, onBack }) {
                 </label>
               </div>
               {values.locationType === "Onsite" && (
-                <div className="wilaya-select" style={{ marginTop: "10px", display: "flex", justifyContent: "center" }}>
+                <div
+                  className="wilaya-select"
+                  style={{
+                    marginTop: "10px",
+                    display: "flex",
+                    justifyContent: "center",
+                  }}
+                >
                   <select
                     name="city"
                     onChange={(e) => {
-                      setSelectedWilaya(e.target.value)
-                      setValues((prev) => ({ ...prev, city: e.target.value }))
+                      setSelectedWilaya(e.target.value);
+                      setValues((prev) => ({ ...prev, city: e.target.value }));
                     }}
                     value={selectedWilaya}
                     required
@@ -685,7 +721,9 @@ function Form({ selectedCategory, onBack }) {
                     <option value="Oran">Oran</option>
                     <option value="El Bayadh">El Bayadh</option>
                     <option value="Illizi">Illizi</option>
-                    <option value="Bordj Bou Arreridj">Bordj Bou Arreridj</option>
+                    <option value="Bordj Bou Arreridj">
+                      Bordj Bou Arreridj
+                    </option>
                     <option value="Boumerdes">Boumerdes</option>
                     <option value="El Tarf">El Tarf</option>
                     <option value="Tindouf">Tindouf</option>
@@ -701,7 +739,9 @@ function Form({ selectedCategory, onBack }) {
                     <option value="Ghardaia">Ghardaia</option>
                     <option value="Relizane">Relizane</option>
                     <option value="Timimoun">Timimoun</option>
-                    <option value="Bordj Badji Mokhtar">Bordj Badji Mokhtar</option>
+                    <option value="Bordj Badji Mokhtar">
+                      Bordj Badji Mokhtar
+                    </option>
                     <option value="Ouled Djellal">Ouled Djellal</option>
                     <option value="Beni Abbes">Beni Abbes</option>
                     <option value="In Salah">In Salah</option>
@@ -723,7 +763,9 @@ function Form({ selectedCategory, onBack }) {
                 placeholder="Enter your event's link"
                 name="eventLink"
               />
-              {errors.eventLink && <div className="error">{errors.eventLink}</div>}
+              {errors.eventLink && (
+                <div className="error">{errors.eventLink}</div>
+              )}
               <label htmlFor="verificationDoc" className="form-label">
                 Verification File <span className="red">*</span>
               </label>
@@ -739,7 +781,9 @@ function Form({ selectedCategory, onBack }) {
                 <span className="block-icon">
                   <i className="fa-solid fa-upload"></i>
                 </span>
-                <p style={{ color: "#4e4b83" }}>Upload your file in PDF format. Max size: 15 MB</p>
+                <p style={{ color: "#4e4b83" }}>
+                  Upload your file in PDF format. Max size: 15 MB
+                </p>
               </label>
               {pdfUploaded && (
                 <div className="upload-success">
@@ -747,7 +791,9 @@ function Form({ selectedCategory, onBack }) {
                   <span>PDF file added successfully!</span>
                 </div>
               )}
-              {errors.verificationDoc && <div className="error">{errors.verificationDoc}</div>}
+              {errors.verificationDoc && (
+                <div className="error">{errors.verificationDoc}</div>
+              )}
               <label htmlFor="sponsoredBy" className="form-label">
                 Sponsors
               </label>
@@ -780,11 +826,19 @@ function Form({ selectedCategory, onBack }) {
                   )}
                 </div>
               ))}
-              <button type="button" className="Add-sponsor-btn" onClick={addSponsor}>
+              <button
+                type="button"
+                className="Add-sponsor-btn"
+                onClick={addSponsor}
+              >
                 + add sponsor
               </button>
               {values.sponsoredBy.length > 1 && (
-                <button onClick={removeLastSponsor} type="button" className="Remove-sponsor-btn">
+                <button
+                  onClick={removeLastSponsor}
+                  type="button"
+                  className="Remove-sponsor-btn"
+                >
                   - remove sponsor
                 </button>
               )}
@@ -837,7 +891,10 @@ function Form({ selectedCategory, onBack }) {
                 values.prizes.map((_, index) => (
                   <div key={index} className="Eventprize-parent">
                     <div className="Eventprize-container">
-                      <pre className="place"> Place number {index + 1} prize </pre>
+                      <pre className="place">
+                        {" "}
+                        Place number {index + 1} prize{" "}
+                      </pre>
                       <input
                         onChange={(e) => handleChanges(e, index)}
                         className="Eventprize-input"
@@ -849,12 +906,20 @@ function Form({ selectedCategory, onBack }) {
                   </div>
                 ))}
               {!isSurprise && (
-                <button type="button" className="addprize-btn" onClick={addPrize}>
+                <button
+                  type="button"
+                  className="addprize-btn"
+                  onClick={addPrize}
+                >
                   + add prize
                 </button>
               )}
               {values.prizes.length > 1 && (
-                <button type="button" className="removeprize-btn" onClick={removeLastPrize}>
+                <button
+                  type="button"
+                  className="removeprize-btn"
+                  onClick={removeLastPrize}
+                >
                   - remove prize
                 </button>
               )}
@@ -907,7 +972,11 @@ function Form({ selectedCategory, onBack }) {
           </div>
         )}
         {notification.show && (
-          <div className={`notification ${notification.type} ${notification.show ? "show" : ""}`}>
+          <div
+            className={`notification ${notification.type} ${
+              notification.show ? "show" : ""
+            }`}
+          >
             <div className="notification-icon">
               {notification.type === "success" ? (
                 <i className="fas fa-check-circle"></i>
@@ -920,7 +989,9 @@ function Form({ selectedCategory, onBack }) {
               <div className="notification-message">{notification.message}</div>
             </div>
             <button
-              onClick={() => setNotification((prev) => ({ ...prev, show: false }))}
+              onClick={() =>
+                setNotification((prev) => ({ ...prev, show: false }))
+              }
               className="notification-close"
               aria-label="Close notification"
             >
@@ -930,7 +1001,7 @@ function Form({ selectedCategory, onBack }) {
         )}
       </div>
     </div>
-  )
+  );
 }
 
-export default Form
+export default Form;

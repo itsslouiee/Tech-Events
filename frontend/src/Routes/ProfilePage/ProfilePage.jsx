@@ -277,7 +277,7 @@ function ProfilePage() {
         // Update the organizer data with the new logo URL
         setOrganizer((prev) => ({
           ...prev,
-          logo: response.logoUrl || response.logo,
+          logo: response.data.logo, // The backend returns { success: true, data: { logo: url } }
         }));
 
         // Close the modal and reset states
@@ -449,7 +449,7 @@ function ProfilePage() {
           confirmPassword: "",
         });
 
-        // Close the change password modal
+        // Close the modal immediately
         closeChangePassword();
 
         // Show success message
@@ -539,9 +539,8 @@ function ProfilePage() {
   };
 
   const handleEditEvent = (eventId) => {
-    // Navigate to edit page or open edit modal
-    // For now, we'll just log it
-    console.log("Edit event:", eventId);
+    // Navigate to the edit form with the event ID
+    window.location.href = `/form?edit=${eventId}`;
   };
 
   if (isLoading) {
@@ -570,7 +569,7 @@ function ProfilePage() {
       <div className="profile-header">
         <div className="profile-logo" onClick={openChangeProfileImage}>
           {organizer.logo ? (
-            <img src={organizer.logo || "/placeholder.svg"} alt="Profile" />
+            <img src={organizer.logo} alt="Profile" />
           ) : (
             <div className="logo-text">
               <span>{organizer.organizationName?.charAt(0) || "O"}</span>
@@ -1217,14 +1216,6 @@ function ProfilePage() {
               </div>
             </div>
             <div className="modal-footer">
-              <button
-                type="button"
-                className="cancel-button"
-                onClick={closeChangeProfileImage}
-                disabled={isUploading}
-              >
-                Cancel
-              </button>
               <button
                 type="button"
                 className="save-button"

@@ -36,6 +36,7 @@ export const cancelEvent = async (eventId) => {
     const response = await axiosInstance.delete(`/event/${eventId}`);
     return response.data;
   } catch (error) {
+    console.error("Error canceling event:", error);
     throw error;
   }
 };

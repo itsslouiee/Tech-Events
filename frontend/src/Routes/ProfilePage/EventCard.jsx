@@ -71,11 +71,14 @@ const EventCard = ({ event, isOwner = false }) => {
       <div className="event-card-content">
         <div className="event-card-header">
           <h3 className="event-title">{event.eventName || "Untitled Event"}</h3>
-          <span className={`event-status ${event.status || "pending"}`}>
-            {event.status
-              ? event.status.charAt(0).toUpperCase() + event.status.slice(1)
-              : "Pending"}
-          </span>
+          {/* Only display status if the user is the owner */}
+          {isOwner && (
+            <span className={`event-status ${event.status || "pending"}`}>
+              {event.status
+                ? event.status.charAt(0).toUpperCase() + event.status.slice(1)
+                : "Pending"}
+            </span>
+          )}
         </div>
 
         <div className="event-details">
