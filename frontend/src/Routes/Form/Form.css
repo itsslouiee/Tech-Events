@@ -3,7 +3,7 @@
   box-sizing: border-box;
 }
 
-.formulaire-form-page {
+.form-page {
   background-color: #eeedf5;
   min-height: 100vh;
   text-align: center;
@@ -11,36 +11,37 @@
   padding: 0;
 }
 
-.formulaire-form-page .formulaire-White-Container {
+.form-page .White-Container {
   background-color: white;
   text-align: center;
   width: 90%;
   max-width: 800px;
   margin: 0 auto;
-  padding: 5px 0;
+  padding: 20px;
+  border-radius: 10px;
 }
 
-.formulaire-form-page h3 {
+.form-page h3 {
   color: #170e4b;
   font-size: clamp(24px, 5vw, 30px);
   padding-bottom: 0;
   margin-top: 20px;
 }
 
-.formulaire-form-page h4 {
+.form-page h4 {
   color: #6763c9;
   font-weight: 550;
   font-size: clamp(18px, 4vw, 22px);
   padding-top: 0;
 }
 
-.formulaire-form-page img {
+.form-page img {
   width: min(300px, 90%);
   padding-bottom: 25px;
   padding-top: 25px;
 }
 
-.formulaire-form-page input {
+.form-page input {
   border: 1px solid #4e4b83;
   border-radius: 9px;
   padding: 10px;
@@ -49,20 +50,96 @@
   height: 30px;
   margin-bottom: 10px;
   outline: none;
+}
+
+.form-page button[type="submit"] {
+  display: block;
+  width: 80%;
+  max-width: 300px;
+  margin: 50px auto;
+  border: none;
+  border-radius: 35px;
+  padding: 15px;
+  color: #fff;
+  background: #6f62c3;
+  font-size: clamp(18px, 4vw, 23px);
+  text-transform: capitalize;
+  font-weight: 350;
+  transition: background 0.3s;
+  cursor: pointer;
+}
+
+.form-page button[type="submit"]:hover {
+  background-color: rgb(174, 0, 255);
+}
+
+.form-page button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+/* Additional buttons styles */
+.form-page .submit-another-btn,
+.form-page .view-events-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 35px;
+  padding: 12px 28px;
+  color: #fff;
+  background: linear-gradient(135deg, #6f62c3 0%, #5f53b3 100%);
+  font-size: clamp(14px, 3vw, 16px);
+  text-transform: capitalize;
+  font-weight: 400;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  margin: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-decoration: none;
+}
+
+.form-page .submit-another-btn:hover,
+.form-page .view-events-btn:hover {
+  background: linear-gradient(135deg, #8d69ff 0%, #7a49ff 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.form-page .submit-another-btn:active,
+.form-page .view-events-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #5f53b3 0%, #4f4093 100%);
+}
+
+.form-page .submit-another-btn i,
+.form-page .view-events-btn i {
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+.form-page button[type="submit"]:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.form-page input {
   transition: border 0.3s;
   caret-color: rgba(0, 0, 0, 0.745);
 }
 
-.formulaire-form-page input::placeholder {
+.form-page input::placeholder {
   color: #8d8bbabf;
   font-size: 15px;
 }
 
-.formulaire-form-page input:focus {
+.form-page input:focus {
   border-color: #b8b5ff;
 }
 
-.formulaire-form-page .formulaire-Name-Label {
+.form-page .Name-Label {
   font-size: 18px;
   color: #615e9f;
   display: block;
@@ -74,7 +151,7 @@
   text-align: left;
 }
 
-.formulaire-form-page label {
+.form-page label {
   font-size: 18px;
   color: #615e9f;
   display: block;
@@ -86,17 +163,17 @@
   text-align: left;
 }
 
-.formulaire-form-page span.formulaire-red {
+.form-page span.red {
   color: red;
   font-size: 20px;
 }
 
-.formulaire-form-page span {
+.form-page span {
   font-size: 20px;
 }
 
-.formulaire-form-page .formulaire-From,
-.formulaire-form-page .formulaire-To {
+.form-page .From,
+.form-page .To {
   color: #615e9fd0;
   text-align: left;
   width: 80%;
@@ -106,12 +183,12 @@
   padding-top: 1%;
 }
 
-.formulaire-form-page .formulaire-To {
+.form-page .To {
   font-size: 13px;
 }
 
-.formulaire-form-page .formulaire-year1,
-.formulaire-form-page .formulaire-year2 {
+.form-page .year1,
+.form-page .year2 {
   width: 80px;
   height: 2px;
   margin-left: 10px;
@@ -119,13 +196,13 @@
   padding-left: 14px;
 }
 
-.formulaire-form-page .formulaire-year1::placeholder,
-.formulaire-form-page .formulaire-year2::placeholder {
+.form-page .year1::placeholder,
+.form-page .year2::placeholder {
   color: rgba(0, 0, 0, 0.651);
   font-weight: 550;
 }
 
-.formulaire-form-page select {
+.form-page select {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -145,11 +222,11 @@
   cursor: pointer;
 }
 
-.formulaire-form-page select:focus {
+.form-page select:focus {
   border-color: #b8b5ff;
 }
 
-.formulaire-form-page .formulaire-Event-Deadline {
+.form-page .Event-Deadline {
   width: 80%;
   max-width: 400px;
   margin: 0 auto;
@@ -157,12 +234,12 @@
   padding-top: 1%;
 }
 
-.formulaire-form-page .formulaire-TimeLabel {
+.form-page .TimeLabel {
   color: #8d8bbabf;
 }
 
-.formulaire-form-page .formulaire-Description-textarea,
-.formulaire-form-page .formulaire-Addinfo-textarea {
+.form-page .Description-textarea,
+.form-page .Addinfo-textarea {
   width: 80%;
   max-width: 500px;
   height: 200px;
@@ -175,20 +252,20 @@
   padding: 10px;
 }
 
-.formulaire-form-page .formulaire-Description-textarea::placeholder,
-.formulaire-form-page .formulaire-Addinfo-textarea::placeholder {
+.form-page .Description-textarea::placeholder,
+.form-page .Addinfo-textarea::placeholder {
   font-family: Inter;
   font-size: 13px;
   color: #8d8bbabf;
 }
 
-.formulaire-form-page .formulaire-Description-textarea:focus,
-.formulaire-form-page .formulaire-Addinfo-textarea:focus {
+.form-page .Description-textarea:focus,
+.form-page .Addinfo-textarea:focus {
   border-color: #b8b5ff;
 }
 
-.formulaire-form-page .formulaire-Cost-container,
-.formulaire-form-page .formulaire-Location-container {
+.form-page .Cost-container,
+.form-page .Location-container {
   width: 80%;
   max-width: 400px;
   margin: 0 auto;
@@ -196,10 +273,10 @@
   padding-top: 2%;
 }
 
-.formulaire-form-page .formulaire-Free-input,
-.formulaire-form-page .formulaire-Paid-input,
-.formulaire-form-page .formulaire-Online-input,
-.formulaire-form-page .formulaire-Onsite-input {
+.form-page .Free-input,
+.form-page .Paid-input,
+.form-page .Online-input,
+.form-page .Onsite-input {
   width: auto;
   height: 20px;
   margin-right: 10px;
@@ -208,8 +285,8 @@
   vertical-align: middle;
 }
 
-.formulaire-form-page .formulaire-Free-Label,
-.formulaire-form-page .formulaire-Online-Label {
+.form-page .Free-Label,
+.form-page .Online-Label {
   margin-right: 20px;
   color: black;
   font-size: 15px;
@@ -221,8 +298,8 @@
   margin-top: 0;
 }
 
-.formulaire-form-page .formulaire-Paid-Label,
-.formulaire-form-page .formulaire-Onsite-Label {
+.form-page .Paid-Label,
+.form-page .Onsite-Label {
   color: black;
   font-size: 15px;
   font-weight: bold;
@@ -232,18 +309,18 @@
   margin-top: 0;
 }
 
-.formulaire-form-page .formulaire-Sponsortxt {
+.form-page .Sponsortxt {
   width: 80%;
   max-width: 400px;
   margin: 0 auto;
   display: block;
 }
 
-.formulaire-form-page .formulaire-Sponsorimg-input {
+.form-page .Sponsorimg-input {
   display: none;
 }
 
-.formulaire-form-page .formulaire-Sponsorimg-Label {
+.form-page .Sponsorimg-Label {
   display: inline-block;
   font-size: 10px;
   cursor: pointer;
@@ -257,19 +334,19 @@
   max-width: 300px;
 }
 
-.formulaire-form-page label i {
+.form-page label i {
   font-size: 10px;
   margin-right: 10px;
 }
 
-.formulaire-form-page .formulaire-Sponsorimg-Label:hover {
+.form-page .Sponsorimg-Label:hover {
   background-color: #d3d0f0;
 }
 
-.formulaire-form-page .formulaire-Add-sponsor-btn,
-.formulaire-form-page .formulaire-Remove-sponsor-btn,
-.formulaire-form-page .formulaire-addprize-btn,
-.formulaire-form-page .formulaire-removeprize-btn {
+.form-page .Add-sponsor-btn,
+.form-page .Remove-sponsor-btn,
+.form-page .addprize-btn,
+.form-page .removeprize-btn {
   display: inline-block;
   margin: 10px 5px;
   border: none;
@@ -281,19 +358,19 @@
   cursor: pointer;
 }
 
-.formulaire-form-page .formulaire-Eventimg-input,
-.formulaire-form-page .formulaire-Verfile-input {
+.form-page .Eventimg-input,
+.form-page .Verfile-input {
   display: none;
 }
 
-.formulaire-form-page .formulaire-Verfile-span,
-.formulaire-form-page .formulaire-Eventimg-span {
+.form-page .Verfile-span,
+.form-page .Eventimg-span {
   color: #363086;
   font-size: 0.9rem;
 }
 
-.formulaire-form-page .formulaire-Eventimg-Label,
-.formulaire-form-page .formulaire-Verif-label {
+.form-page .Eventimg-Label,
+.form-page .Verif-label {
   background-color: #fff;
   border: 5px solid #3630868f;
   border-radius: 15px;
@@ -312,8 +389,8 @@
   gap: 10px;
 }
 
-.formulaire-form-page .formulaire-Eventimg-Label span,
-.formulaire-form-page .formulaire-Verif-label span {
+.form-page .Eventimg-Label span,
+.form-page .Verif-label span {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -322,7 +399,7 @@
   width: 100%;
 }
 
-.formulaire-form-page .formulaire-Verif-label p {
+.form-page .Verif-label p {
   font-size: 0.9rem;
   text-align: center;
   width: 100%;
@@ -330,7 +407,7 @@
   color: #666;
 }
 
-.formulaire-form-page .formulaire-block-icon {
+.form-page .block-icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -338,30 +415,30 @@
   padding: 10px;
 }
 
-.formulaire-form-page label span i {
+.form-page label span i {
   font-size: 30px;
   display: block;
   margin: 0 auto;
 }
 
-.formulaire-form-page .formulaire-Eventimg-Label:hover,
-.formulaire-form-page .formulaire-Verif-label:hover {
+.form-page .Eventimg-Label:hover,
+.form-page .Verif-label:hover {
   background-color: #d3d0f0a5;
 }
 
-.formulaire-form-page .formulaire-place {
+.form-page .place {
   text-align: left;
   color: #2e2d4bd0;
   font-size: 16px;
 }
 
-.formulaire-form-page .formulaire-Eventprize-parent {
+.form-page .Eventprize-parent {
   display: flex;
   justify-content: center;
   width: 100%;
 }
 
-.formulaire-form-page .formulaire-Eventprize-container {
+.form-page .Eventprize-container {
   display: flex;
   flex-direction: column;
   width: 80%;
@@ -370,33 +447,33 @@
 }
 
 @media (min-width: 768px) {
-  .formulaire-form-page .formulaire-Eventprize-container {
+  .form-page .Eventprize-container {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
   }
 }
 
-.formulaire-form-page .formulaire-Eventprize-input {
+.form-page .Eventprize-input {
   width: 100%;
   max-width: 400px;
   margin: 0 auto;
 }
 
 @media (min-width: 768px) {
-  .formulaire-form-page .formulaire-Eventprize-input {
+  .form-page .Eventprize-input {
     width: 60%;
   }
 }
 
-.formulaire-form-page .formulaire-addprize-btn:hover,
-.formulaire-form-page .formulaire-Add-sponsor-btn:hover,
-.formulaire-form-page .formulaire-Remove-sponsor-btn:hover,
-.formulaire-form-page .formulaire-removeprize-btn:hover {
+.form-page .addprize-btn:hover,
+.form-page .Add-sponsor-btn:hover,
+.form-page .Remove-sponsor-btn:hover,
+.form-page .removeprize-btn:hover {
   background-color: #d3d0f0;
 }
 
-.formulaire-form-page .formulaire-Surprizeradio-container {
+.form-page .Surprizeradio-container {
   margin-top: 20px;
   width: 80%;
   max-width: 400px;
@@ -404,7 +481,7 @@
   text-align: left;
 }
 
-.formulaire-form-page .formulaire-Surprize-radio {
+.form-page .Surprize-radio {
   width: auto;
   height: 20px;
   cursor: pointer;
@@ -413,7 +490,7 @@
   margin-right: 10px;
 }
 
-.formulaire-form-page .formulaire-checkmark-check {
+.form-page .checkmark-check {
   stroke-dasharray: 48;
   stroke-dashoffset: 48;
   stroke: #8b5cf6;
@@ -440,7 +517,7 @@
   }
 }
 
-.formulaire-form-page .formulaire-error-message {
+.form-page .error-message {
   position: fixed;
   top: 50%;
   left: 50%;
@@ -465,7 +542,7 @@
   border-bottom: 1px solid #f0f0f0;
 }
 
-.formulaire-form-page .formulaire-error-message h4 {
+.form-page .error-message h4 {
   margin: 0 0 0.5rem 0;
   font-size: 1.4rem;
   font-weight: 600;
@@ -476,19 +553,19 @@
   gap: 0.75rem;
 }
 
-.formulaire-form-page .formulaire-error-message h4 svg {
+.form-page .error-message h4 svg {
   color: #ff4d4f;
   font-size: 1.6rem;
 }
 
-.formulaire-form-page .formulaire-error-message p {
+.form-page .error-message p {
   margin: 0;
   color: #636e72;
   line-height: 1.6;
   font-size: 1rem;
 }
 
-.formulaire-form-page .formulaire-error-message button {
+.form-page .error-message button {
   margin-top: 1.25rem;
   background: #ff4d4f;
   color: white;
@@ -502,13 +579,13 @@
   box-shadow: 0 4px 12px rgba(255, 77, 79, 0.2);
 }
 
-.formulaire-form-page .formulaire-error-message button:hover {
+.form-page .error-message button:hover {
   background: #ff6b6b;
   transform: translateY(-1px);
   box-shadow: 0 6px 16px rgba(255, 77, 79, 0.25);
 }
 
-.formulaire-form-page .formulaire-error-message button:active {
+.form-page .error-message button:active {
   transform: translateY(0);
 }
 
@@ -529,20 +606,20 @@
 
 /* Media Queries for better responsiveness */
 @media (max-width: 768px) {
-  .formulaire-form-page select {
+  .form-page select {
     margin: 0 2px;
     padding: 7px 25px 7px 7px;
     font-size: 14px;
   }
 
-  .formulaire-form-page .formulaire-year1,
-  .formulaire-form-page .formulaire-year2 {
+  .form-page .year1,
+  .form-page .year2 {
     width: 60px;
     margin-left: 5px;
   }
 
-  .formulaire-form-page .formulaire-From,
-  .formulaire-form-page .formulaire-To {
+  .form-page .From,
+  .form-page .To {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -551,34 +628,34 @@
 }
 
 @media (max-width: 480px) {
-  .formulaire-form-page .formulaire-White-Container {
+  .form-page .White-Container {
     width: 95%;
     padding: 5px 0;
   }
 
   input,
   select,
-  .formulaire-form-page .formulaire-Description-textarea,
-  .formulaire-form-page .formulaire-Addinfo-textarea {
+  .form-page .Description-textarea,
+  .form-page .Addinfo-textarea {
     font-size: 14px;
   }
 
-  .formulaire-form-page .formulaire-Sponsorimg-Label,
-  .formulaire-form-page .formulaire-Add-sponsor-btn,
-  .formulaire-form-page .formulaire-Remove-sponsor-btn,
-  .formulaire-form-page .formulaire-addprize-btn,
-  .formulaire-form-page .formulaire-removeprize-btn {
+  .form-page .Sponsorimg-Label,
+  .form-page .Add-sponsor-btn,
+  .form-page .Remove-sponsor-btn,
+  .form-page .addprize-btn,
+  .form-page .removeprize-btn {
     font-size: 12px;
     padding: 8px;
   }
 
-  .formulaire-form-page .formulaire-Eventimg-Label {
+  .form-page .Eventimg-Label {
     height: auto;
     min-height: 100px;
     padding: 15px 10px;
   }
 
-  .formulaire-form-page .formulaire-block-icon {
+  .form-page .block-icon {
     padding: 10px;
   }
 
@@ -586,12 +663,12 @@
     font-size: 24px;
   }
 
-  .formulaire-form-page .formulaire-popup-center {
+  .form-page .popup-center {
     padding: 20px 30px;
     font-size: 18px;
   }
 
-  .formulaire-form-page .formulaire-checkmark {
+  .form-page .checkmark {
     width: 40px;
     height: 40px;
   }
@@ -599,28 +676,28 @@
 
 /* Add these styles to your Form.css file */
 
-.formulaire-category-container {
+.form-page .category-container {
   margin-top: 20px;
 }
 
-.formulaire-category-option {
+.form-page .category-option {
   margin-bottom: 15px;
   display: flex;
   align-items: center;
 }
 
-.formulaire-category-option label {
+.form-page .category-option label {
   font-size: 16px;
   color: #170e4b;
   cursor: pointer;
 }
 
-.formulaire-category-option input[type="radio"] {
+.form-page .category-option input[type="radio"] {
   accent-color: #615e9f;
 }
 
 /* Error message styling */
-.formulaire-error {
+.form-page .error {
   color: #dc3545;
   font-size: 0.85rem;
   margin: 0.25rem 0 1rem 0.5rem;
@@ -635,7 +712,7 @@
   transition: all 0.3s ease;
 }
 
-.formulaire-error::before {
+.form-page .error::before {
   content: "\f06a";
   font-family: "Font Awesome 6 Free";
   font-weight: 900;
@@ -643,7 +720,7 @@
 }
 
 /* Success message for file uploads */
-.formulaire-upload-success {
+.form-page .upload-success {
   color: #198754;
   font-size: 0.85rem;
   margin: 0.25rem 0 1rem 0.5rem;
@@ -657,7 +734,7 @@
   transition: all 0.3s ease;
 }
 
-.formulaire-upload-success::before {
+.form-page .upload-success::before {
   content: "\f058";
   font-family: "Font Awesome 6 Free";
   font-weight: 900;
@@ -665,7 +742,7 @@
 }
 
 /* Modern Loading Overlay */
-.formulaire-loading-overlay {
+.form-page .loading-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -684,7 +761,7 @@
   animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.formulaire-loading-container {
+.form-page .loading-container {
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(16px);
   padding: 3.5rem 4rem;
@@ -701,7 +778,7 @@
   overflow: hidden;
 }
 
-.formulaire-loading-container::before {
+.form-page .loading-container::before {
   content: "";
   position: absolute;
   top: 0;
@@ -712,7 +789,7 @@
   animation: progress 2s ease-in-out infinite;
 }
 
-.formulaire-loading-spinner {
+.form-page .loading-spinner {
   position: relative;
   margin: 0 auto 2rem;
   width: 80px;
@@ -722,7 +799,7 @@
   align-items: center;
 }
 
-.formulaire-spinner-circle {
+.form-page .spinner-circle {
   width: 40px;
   height: 40px;
   border: 5px solid rgba(107, 33, 168, 0.1);
@@ -731,7 +808,7 @@
   animation: spin 1.2s linear infinite;
 }
 
-.formulaire-spinner-circle::after {
+.form-page .spinner-circle::after {
   content: "";
   position: absolute;
   top: -5px;
@@ -744,7 +821,7 @@
   animation: spin 0.8s linear infinite;
 }
 
-.formulaire-spinner-text {
+.form-page .spinner-text {
   margin-top: 1.75rem;
   font-weight: 700;
   color: #fff;
@@ -753,7 +830,7 @@
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
-.formulaire-loading-message {
+.form-page .loading-message {
   color: rgba(255, 255, 255, 0.85);
   margin-top: 1rem;
   font-size: 1.1rem;
@@ -809,10 +886,10 @@
 }
 
 /* Adjust form elements spacing */
-.formulaire-Event-Name,
-.formulaire-Eventimg-input,
-.formulaire-Sponsorimg-input,
-.formulaire-Eventprize-input,
+.form-page .Event-Name,
+.form-page .Eventimg-input,
+.form-page .Sponsorimg-input,
+.form-page .Eventprize-input,
 select,
 input[type="date"],
 input[type="text"],
@@ -822,13 +899,13 @@ textarea {
 }
 
 /* Adjust spacing for form groups */
-.formulaire-form-label {
+.form-page .form-label {
   margin-bottom: 0.5rem;
   display: block;
 }
 
 /* Style for required field indicators */
-.formulaire-red {
+.form-page .red {
   color: #dc3545;
   margin-left: 2px;
 }
@@ -850,7 +927,7 @@ textarea {
 }
 
 /* Error message styling */
-.formulaire-error-message {
+.form-page .error-message {
   background-color: #fff5f5;
   border: 2px solid #ffcdd2;
   border-radius: 10px;
@@ -862,27 +939,27 @@ textarea {
   animation: fadeIn 0.3s ease-out;
 }
 
-.formulaire-error-message h4 {
+.form-page .error-message h4 {
   color: #d32f2f;
   margin-bottom: 0.75rem;
   font-size: 1.25rem;
   font-weight: 600;
 }
 
-.formulaire-error-message p {
+.form-page .error-message p {
   color: #5f2120;
   margin-bottom: 1.25rem;
   line-height: 1.5;
 }
 
-.formulaire-error-message .formulaire-error-icon {
+.form-page .error-message .error-icon {
   font-size: 2.5rem;
   color: #d32f2f;
   margin-bottom: 1rem;
   display: inline-block;
 }
 
-.formulaire-error-message .formulaire-action-btn {
+.form-page .error-message .error-action-btn {
   background-color: #d32f2f;
   color: white;
   border: none;
@@ -896,7 +973,7 @@ textarea {
   margin-top: 0.5rem;
 }
 
-.formulaire-error-message .formulaire-action-btn:hover {
+.form-page .error-message .error-action-btn:hover {
   background-color: #b71c1c;
 }
 
@@ -912,13 +989,13 @@ textarea {
 }
 
 /* Adjust the existing error class to be more specific */
-.formulaire-form-page .formulaire-error {
+.form-page .error {
   /* Remove any existing error styles that might conflict */
   all: unset;
 }
 
 /* Success message styling */
-.formulaire-success-message {
+.form-page .success-message {
   background: white;
   border-radius: 16px;
   padding: 2.5rem;
@@ -932,7 +1009,7 @@ textarea {
   animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.formulaire-success-message::before {
+.form-page .success-message::before {
   content: "";
   position: absolute;
   top: 0;
@@ -943,7 +1020,7 @@ textarea {
   animation: progressBar 2s ease-in-out;
 }
 
-.formulaire-success-message h4 {
+.form-page .success-message h4 {
   color: #1a1a1a;
   margin: 1.5rem 0 1rem;
   font-size: 1.75rem;
@@ -954,7 +1031,7 @@ textarea {
   background-clip: text;
 }
 
-.formulaire-success-message p {
+.form-page .success-message p {
   color: #4b5563;
   margin-bottom: 2rem;
   line-height: 1.6;
@@ -964,7 +1041,7 @@ textarea {
   margin-right: auto;
 }
 
-.formulaire-success-message .formulaire-success-icon {
+.form-page .success-message .success-icon {
   width: 80px;
   height: 80px;
   margin: 0 auto 1.5rem;
@@ -977,7 +1054,7 @@ textarea {
   animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
 }
 
-.formulaire-success-message .formulaire-success-actions {
+.form-page .success-message .success-actions {
   display: flex;
   gap: 1rem;
   justify-content: center;
@@ -985,7 +1062,7 @@ textarea {
   flex-wrap: wrap;
 }
 
-.formulaire-success-message .formulaire-action-btn {
+.form-page .success-message .success-action-btn {
   padding: 0.8rem 1.75rem;
   border-radius: 50px;
   font-weight: 600;
@@ -1000,24 +1077,24 @@ textarea {
   border: 2px solid transparent;
 }
 
-.formulaire-success-message .formulaire-action-btn.formulaire-primary {
+.form-page .success-message .success-action-btn.form-page-primary {
   background: linear-gradient(135deg, #10b981, #34d399);
   color: white;
   box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
 }
 
-.formulaire-success-message .formulaire-action-btn.formulaire-primary:hover {
+.form-page .success-message .success-action-btn.form-page-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
 }
 
-.formulaire-success-message .formulaire-action-btn.formulaire-secondary {
+.form-page .success-message .success-action-btn.form-page-secondary {
   background: white;
   color: #10b981;
   border: 2px solid #10b981;
 }
 
-.formulaire-success-message .formulaire-action-btn.formulaire-secondary:hover {
+.form-page .success-message .success-action-btn.form-page-secondary:hover {
   background: rgba(16, 185, 129, 0.05);
   transform: translateY(-2px);
 }
@@ -1063,28 +1140,28 @@ textarea {
 
 /* Responsive adjustments */
 @media (max-width: 576px) {
-  .formulaire-success-message {
+  .form-page .success-message {
     padding: 1.75rem 1.5rem;
     margin: 1.5rem 1rem;
   }
 
-  .formulaire-success-message h4 {
+  .form-page .success-message h4 {
     font-size: 1.5rem;
   }
 
-  .formulaire-success-message .formulaire-success-actions {
+  .form-page .success-message .success-actions {
     flex-direction: column;
     gap: 0.75rem;
   }
 
-  .formulaire-success-message .formulaire-action-btn {
+  .form-page .success-message .success-action-btn {
     width: 100%;
     padding: 0.75rem;
   }
 }
 
 /* Notification Styles */
-.formulaire-notification {
+.form-page .notification {
   position: fixed;
   top: 2rem;
   right: 2rem;
@@ -1101,36 +1178,36 @@ textarea {
   max-width: 400px;
 }
 
-.formulaire-notification.formulaire-show {
+.form-page .notification.form-page-show {
   transform: translateX(0);
 }
 
-.formulaire-notification.success {
+.form-page .notification.success {
   background: linear-gradient(135deg, #10b981, #059669);
   border-left: 5px solid #047857;
 }
 
-.formulaire-notification.error {
+.form-page .notification.error {
   background: linear-gradient(135deg, #ef4444, #dc2626);
   border-left: 5px solid #b91c1c;
 }
 
-.formulaire-notification-icon {
+.form-page .notification-icon {
   font-size: 1.5rem;
   flex-shrink: 0;
 }
 
-.formulaire-notification-content {
+.form-page .notification-content {
   flex-grow: 1;
 }
 
-.formulaire-notification-title {
+.form-page .notification-title {
   font-weight: 600;
   margin-bottom: 0.25rem;
   font-size: 1.1rem;
 }
 
-.formulaire-notification-message {
+.form-page .notification-message {
   font-size: 0.95rem;
   opacity: 0.9;
   line-height: 1.4;
@@ -1158,7 +1235,7 @@ textarea {
 @supports (
   (-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))
 ) {
-  .formulaire-form-page .formulaire-popup-center {
+  .form-page .popup-center {
     background: rgba(237, 233, 254, 0.6);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -1169,12 +1246,12 @@ textarea {
 @supports not (
   (-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))
 ) {
-  .formulaire-form-page .formulaire-popup-center {
+  .form-page .popup-center {
     background: rgba(237, 233, 254, 0.9);
   }
 }
 
-.formulaire-form-page .formulaire-popup-center {
+.form-page .popup-center {
   position: fixed;
   top: 50%;
   left: 50%;
@@ -1198,7 +1275,7 @@ textarea {
 }
 
 /* Add specific styles for the form submit button */
-.formulaire-submit-btn {
+.form-page .submit-btn {
   background-color: #343084;
   color: white;
   border: none;

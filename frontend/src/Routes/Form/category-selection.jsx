@@ -134,6 +134,11 @@ function CategorySelection({ onCategorySelect }) {
             onClick={() => setSelectedCategory("ctf")}
             onMouseEnter={() => setHoveredCategory("ctf")}
             onMouseLeave={() => setHoveredCategory(null)}
+            onMouseUp={() => {
+              if (onCategorySelect) {
+                onCategorySelect("CTF");
+              }
+            }}
           >
             <input 
               type="radio" 
@@ -232,8 +237,8 @@ function CategorySelection({ onCategorySelect }) {
               id="coding" 
               name="category" 
               value="Coding Competition"
-              checked={selectedCategory === "coding"}
-              onChange={() => setSelectedCategory("coding")}
+              checked={selectedCategory === "Coding Competition"}
+              onChange={() => setSelectedCategory("Coding Competition")}
               style={radioInputStyle}
             />
             <label htmlFor="coding" style={labelStyle}>Coding Competition</label>
