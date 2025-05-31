@@ -38,7 +38,7 @@ export default function Login() {
       console.log("Login successful - Full response:", data);
 
       // Store token and user data in localStorage
-      localStorage.setItem("token", data.token);
+      localStorage.setItem("authToken", data.token);
 
       // Make sure we're getting the correct logo URL from the response
       const userData = {

@@ -3,11 +3,24 @@ import axios from "axios";
 // Create the api instance with default config
 const api = axios.create({
   baseURL: "http://localhost:5000",
-  withCredentials: true,
   headers: {
     "Content-Type": "application/json",
   },
 });
+
+// Add a response interceptor to handle errors
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      // Token expired or invalid - clear localStorage and redirect to login
+      localStorage.removeItem("authToken");
+      localStorage.removeItem("userData");
+      window.location.href = "/login";
+    }
+    return Promise.reject(error);
+  }
+);
 
 // Create a separate instance for public endpoints that don't need auth
 const publicApi = axios.create({
@@ -21,11 +34,8 @@ const publicApi = axios.create({
 // Add a request interceptor to include the token for authenticated requests
 api.interceptors.request.use(
   (config) => {
-    const token =
-      localStorage.getItem("authToken") ||
-      localStorage.getItem("token") ||
-      localStorage.getItem("jwt");
-
+    const token = localStorage.getItem("authToken");
+    
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
