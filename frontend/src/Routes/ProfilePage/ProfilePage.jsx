@@ -129,16 +129,34 @@ function ProfilePage() {
   // Handler for canceling submitted events
   const handleCancelEvent = async (eventId) => {
     try {
-      await cancelEvent(eventId);
-      // Refresh the events list after successful cancellation
-      const response = await getOrganizerEvents();
-      if (response.success) {
-        setSubmittedEvents(response.data);
-        showSuccessMessage('Event successfully canceled');
+      const token = localStorage.getItem("authToken");
+      if (!token) {
+        throw new Error("You need to be logged in to cancel an event");
+      }
+
+      const response = await fetch(`http://localhost:5000/event/cancel/${eventId}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+      });
+
+      const data = await response.json();
+      
+      if (response.ok) {
+        // Refresh the events list after successful cancellation
+        const eventsResponse = await getOrganizerEvents();
+        if (eventsResponse.success) {
+          setSubmittedEvents(eventsResponse.data);
+          showSuccessMessage('Event successfully canceled');
+        }
+      } else {
+        throw new Error(data.message || 'Failed to cancel event');
       }
     } catch (error) {
       console.error('Error canceling event:', error);
-      setError('Failed to cancel event');
+      setError('Failed to cancel event: ' + error.message);
     }
   };
 
@@ -464,21 +482,25 @@ function ProfilePage() {
   const handleLogout = async () => {
     try {
       // Clear all authentication and user data from localStorage
-      localStorage.removeItem('token');
+      localStorage.removeItem('authToken');
       localStorage.removeItem('userData');
       localStorage.removeItem('organizerData');
       
       // Try to call the logout API, but don't wait for it
       logout().catch(console.error);
       
+      // Dispatch auth change event
+      window.dispatchEvent(new Event('authChange'));
+      
       // Redirect to homepage
       window.location.href = '/';
     } catch (error) {
       console.error('Error during logout:', error);
       // Ensure we still redirect even if there's an error
-      localStorage.removeItem('token');
+      localStorage.removeItem('authToken');
       localStorage.removeItem('userData');
       localStorage.removeItem('organizerData');
+      window.dispatchEvent(new Event('authChange'));
       window.location.href = '/';
     }
   };

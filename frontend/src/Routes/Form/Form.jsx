@@ -14,7 +14,7 @@ function Form({ selectedCategory, onBack }) {
   useEffect(() => {
     if (eventId) {
       setIsFetching(true)
-      const token = localStorage.getItem("token")
+      const token = localStorage.getItem("authToken")
       if (!token) {
         console.error("You need to be logged in to edit an event")
         setIsFetching(false)
@@ -82,7 +82,7 @@ function Form({ selectedCategory, onBack }) {
 
       // If in edit mode, update the event
       if (isEditMode) {
-        const token = localStorage.getItem("token")
+        const token = localStorage.getItem("authToken")
         if (!token) {
           throw new Error("You need to be logged in to edit an event")
         }
@@ -113,7 +113,7 @@ function Form({ selectedCategory, onBack }) {
         }
       } else {
         // For new event submission
-        const token = localStorage.getItem("token")
+        const token = localStorage.getItem("authToken")
         if (!token) {
           throw new Error("You need to be logged in to submit an event")
         }

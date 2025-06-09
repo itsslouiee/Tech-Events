@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "../Routes/LoginAdmin/adminLogin.css";
+import "../Routes/LoginAdmin/adminlogin.css";
 import { useNavigate } from "react-router-dom";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 

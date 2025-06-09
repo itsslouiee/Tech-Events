@@ -8,27 +8,67 @@ function Header() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userProfile, setUserProfile] = useState(null);
 
+  // Function to check authentication status
+  const checkAuthStatus = () => {
+    const token = localStorage.getItem("authToken");
+    setIsLoggedIn(!!token);
+    return !!token;
+  };
+
+  // Function to fetch profile data
+  const fetchProfileData = async () => {
+    try {
+      const response = await getOrganizerProfile();
+      if (response.success) {
+        setUserProfile({
+          organizerLogo: response.data.logo,
+          name: response.data.organizationName,
+          email: response.data.email,
+        });
+      }
+    } catch (error) {
+      console.error("Error fetching organizer profile:", error);
+      setUserProfile(null);
+    }
+  };
+
+  // Initial load and auth check
   useEffect(() => {
-    const fetchOrganizerProfile = async () => {
-      try {
-        const token = localStorage.getItem("token");
-        if (token) {
-          const response = await getOrganizerProfile();
-          if (response.success) {
-            setIsLoggedIn(true);
-            setUserProfile({
-              organizerLogo: response.data.logo,
-              name: response.data.organizationName,
-              email: response.data.email,
-            });
-          }
+    if (checkAuthStatus()) {
+      fetchProfileData();
+    }
+  }, []);
+
+  // Listen for storage changes (for token updates)
+  useEffect(() => {
+    const handleStorageChange = (e) => {
+      if (e.key === 'authToken') {
+        if (e.newValue) {
+          setIsLoggedIn(true);
+          fetchProfileData();
+        } else {
+          setIsLoggedIn(false);
+          setUserProfile(null);
         }
-      } catch (error) {
-        console.error("Error fetching organizer profile:", error);
       }
     };
 
-    fetchOrganizerProfile();
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, []);
+
+  // Listen for custom auth event
+  useEffect(() => {
+    const handleAuthChange = () => {
+      if (checkAuthStatus()) {
+        fetchProfileData();
+      } else {
+        setUserProfile(null);
+      }
+    };
+
+    window.addEventListener('authChange', handleAuthChange);
+    return () => window.removeEventListener('authChange', handleAuthChange);
   }, []);
 
   const toggleMobileMenu = () => {

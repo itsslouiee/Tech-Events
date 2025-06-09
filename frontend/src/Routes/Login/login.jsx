@@ -50,6 +50,9 @@ export default function Login() {
       console.log("Storing user data:", userData);
       localStorage.setItem("userData", JSON.stringify(userData));
 
+      // Dispatch auth change event
+      window.dispatchEvent(new Event('authChange'));
+
       // Redirect to homepage
       navigate("/");
     } catch (error) {
