@@ -1,8 +1,9 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 function OrgCard({ organizer }) {
   return (
-    <a href={organizer.link} className="orgcard-horizontal-modal">
+    <Link to={organizer.link} className="orgcard-horizontal-modal" style={{ textDecoration: "none", color: "inherit" }}>
       <div className="orgcard-horizontal-modal-logo-container">
         <img
           src={organizer.logoUrl || "/images/avatar.png"}
@@ -17,7 +18,7 @@ function OrgCard({ organizer }) {
         </p>
         <span className="orgcard-horizontal-modal-link">Explore</span>
       </div>
-    </a>
+    </Link>
   );
 }
 

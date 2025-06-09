@@ -121,7 +121,7 @@ function SeemoreModal({ open, onClose }) {
                   name: org.organizationName,
                   logoUrl: org.logo,
                   eventCount: org.eventCount,
-                  link: `/organizers/${org._id}`,
+                  link: `/visitor/${org._id}`,
                 }}
               />
             ))}
