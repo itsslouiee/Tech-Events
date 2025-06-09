@@ -82,7 +82,7 @@ const getOrganizerEvents = async (req, res) => {
       console.log('All events in database:', allEvents);
 
       const events = await Event.find(filter)
-        .sort({ startDate: 1 }) // Sort by start date (ascending)
+        .sort({ startDate: -1 }) // Sort by start date (ascending)
         .select('-__v -createdAt -updatedAt');
 
       console.log('Filtered events:', events);
