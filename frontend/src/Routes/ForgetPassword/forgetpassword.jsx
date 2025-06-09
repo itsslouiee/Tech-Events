@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./forgotpassword.css";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../../api/config";
 
 export default function ForgetPassword() {
   const [email, setEmail] = useState("");
@@ -17,7 +18,7 @@ export default function ForgetPassword() {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/auth/sendotp", {
+      const response = await fetch(`${API_BASE_URL}/auth/sendotp`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

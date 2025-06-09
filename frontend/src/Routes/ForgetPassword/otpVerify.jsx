@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./otpVerify.css";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../../api/config";
 
 export default function OtpVerify() {
   const [otp1, setOtp1] = useState("");
@@ -36,7 +37,7 @@ export default function OtpVerify() {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/auth/verify-otp", {
+      const response = await fetch(`${API_BASE_URL}/auth/verify-otp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ otp }),
@@ -58,7 +59,7 @@ export default function OtpVerify() {
     setSuccessMessage("");
 
     try {
-      const response = await fetch("http://localhost:5000/auth/resendotp", {
+      const response = await fetch(`${API_BASE_URL}/auth/resendotp`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./signup.css";
 import DownloadLogo from "../../assets/Download-logo.png";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../../api/config";
 
 export default function Signup() {
   const [email, setEmail] = useState("");
@@ -105,7 +106,7 @@ export default function Signup() {
         formDataToSend.append("verificationDoc", file);
       }
 
-      const response = await fetch("http://localhost:5000/organizer/signup", {
+      const response = await fetch(`${API_BASE_URL}/organizer/signup`, {
         method: "POST",
         body: formDataToSend,
       });

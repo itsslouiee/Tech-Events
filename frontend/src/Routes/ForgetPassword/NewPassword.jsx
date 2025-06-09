@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import "./NewPassword.css";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../../api/config";
+
 export default function NewPassword() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -23,7 +25,7 @@ export default function NewPassword() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/auth/resetPassword",
+        `${API_BASE_URL}/auth/resetPassword`,
         {
           method: "POST",
           headers: {

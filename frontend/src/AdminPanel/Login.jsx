@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "../Routes/LoginAdmin/adminlogin.css";
 import { useNavigate } from "react-router-dom";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { API_BASE_URL } from "../api/config";
 
 export default function AdminLogin() {
   const [email, setEmail] = useState("");
@@ -27,7 +28,7 @@ export default function AdminLogin() {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/admin/login", {
+      const response = await fetch(`${API_BASE_URL}/admin/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

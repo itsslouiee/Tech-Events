@@ -31,6 +31,7 @@ import {
 } from "../../services/organizerService"
 import EventsTable from './EventsTable';
 import EventCard from './EventCard';
+import { API_BASE_URL } from "../../api/config";
 
 function ProfilePage() {
   const [activeTab, setActiveTab] = useState("about")
@@ -134,7 +135,7 @@ function ProfilePage() {
         throw new Error("You need to be logged in to cancel an event");
       }
 
-      const response = await fetch(`http://localhost:5000/event/cancel/${eventId}`, {
+      const response = await fetch(`${API_BASE_URL}/event/cancel/${eventId}`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,

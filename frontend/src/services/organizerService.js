@@ -1,8 +1,9 @@
 import axios from "axios";
+import { API_BASE_URL } from "../api/config";
 
 // Create the api instance with default config
 const api = axios.create({
-  baseURL: "http://localhost:5000",
+  baseURL: API_BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },
@@ -24,7 +25,7 @@ api.interceptors.response.use(
 
 // Create a separate instance for public endpoints that don't need auth
 const publicApi = axios.create({
-  baseURL: "http://localhost:5000",
+  baseURL: API_BASE_URL,
   withCredentials: false, // No credentials needed for public endpoints
   headers: {
     "Content-Type": "application/json",

@@ -20,6 +20,7 @@ import {
 } from "lucide-react"
 import { getPublicOrganizerProfile, getPublicEvents } from "../../services/organizerService"
 import EventCard from "../ProfilePage/EventCard"
+import { API_BASE_URL } from "../../api/config"
 
 function ProfilePageVisitor() {
   const { organizerId } = useParams()
@@ -64,7 +65,7 @@ function ProfilePageVisitor() {
         // Helper to fetch about info safely
         const safeFetchAbout = async (organizerId) => {
           try {
-            const res = await fetch(`http://localhost:5000/public/organizer/${organizerId}/about`)
+            const res = await fetch(`${API_BASE_URL}/public/organizer/${organizerId}/about`)
             if (!res.ok) {
               throw new Error(`HTTP error! status: ${res.status}`)
             }
@@ -158,8 +159,8 @@ function ProfilePageVisitor() {
     eventName: event.name || event.eventName || "Event",
     startDate: event.startDate,
     startTime: event.startTime,
-    logo: event.image ? (event.image.startsWith('/') ? `http://localhost:5000${event.image}` : event.image) : 
-           event.thumbnail ? (event.thumbnail.startsWith('/') ? `http://localhost:5000${event.thumbnail}` : event.thumbnail) : 
+    logo: event.image ? (event.image.startsWith('/') ? `${API_BASE_URL}${event.image}` : event.image) : 
+           event.thumbnail ? (event.thumbnail.startsWith('/') ? `${API_BASE_URL}${event.thumbnail}` : event.thumbnail) : 
            "https://picsum.photos/800/400", // Fallback to placeholder if no image is available
     locationType: event.locationType || "Physical",
     city: event.city || event.location || "Location not specified",
