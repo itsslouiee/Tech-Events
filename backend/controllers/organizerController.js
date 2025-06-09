@@ -65,7 +65,7 @@ exports.getEvents = async (req, res) => {
       })
           .populate('organizerId', 'logo')
           .select('eventName logo startDate deadline location prizes')
-          .sort({ startDate: 1 });
+          .sort({ startDate: -1 });
 
       
       const formattedEvents = events.map(event => ({
