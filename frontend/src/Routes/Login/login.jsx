@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "./Login.css";
 import { useNavigate } from "react-router-dom";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { API_BASE_URL } from "../../api/config";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -22,7 +23,7 @@ export default function Login() {
       return;
     }
     try {
-      const response = await fetch("http://localhost:5000/organizer/login", {
+      const response = await fetch(`${API_BASE_URL}/organizer/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

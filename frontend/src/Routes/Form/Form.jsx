@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react"
 import "./Form.css"
 import techeventslogo from "./Images/TechEvents.png"
+import { API_BASE_URL } from "../../api/config"
 
 function Form({ selectedCategory, onBack }) {
   const { search } = window.location
@@ -21,7 +22,7 @@ function Form({ selectedCategory, onBack }) {
         return
       }
 
-      fetch(`http://localhost:5000/event/${eventId}`, {
+      fetch(`${API_BASE_URL}/event/${eventId}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -87,7 +88,7 @@ function Form({ selectedCategory, onBack }) {
           throw new Error("You need to be logged in to edit an event")
         }
 
-        const response = await fetch(`http://localhost:5000/event/edit/${eventId}`, {
+        const response = await fetch(`${API_BASE_URL}/event/edit/${eventId}`, {
           method: "PUT",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -118,7 +119,7 @@ function Form({ selectedCategory, onBack }) {
           throw new Error("You need to be logged in to submit an event")
         }
 
-        const response = await fetch("http://localhost:5000/event/submit", {
+        const response = await fetch(`${API_BASE_URL}/event/submit`, {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,

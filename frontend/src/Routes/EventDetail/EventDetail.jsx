@@ -5,6 +5,7 @@ import { IoLinkSharp, IoLocationSharp } from "react-icons/io5";
 import { MdOutlineMoneyOffCsred } from "react-icons/md";
 import { GiSandsOfTime } from "react-icons/gi";
 import { useParams } from "react-router-dom";
+import { API_BASE_URL } from "../../api/config";
 
 export default function EventDetail() {
   const [event, setEvent] = useState(null);
@@ -28,7 +29,7 @@ export default function EventDetail() {
         setError(null);
 
         const response = await fetch(
-          `http://localhost:5000/public/event/${eventId}`,
+          `${API_BASE_URL}/public/event/${eventId}`,
           {
             signal: abortController.signal,
           }
