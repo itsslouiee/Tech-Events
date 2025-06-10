@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const {verifyToken, verifyOrganizer} = require('../middlewares/auth');
 const {signup, login, logout, verifyEmail} = require('../controllers/organizerAuthController');
-const {changePassword } = require("../controllers/passwordController");
+const {sendOtp, verifyOtp, resetPassword, resendOtp, changePassword } = require("../controllers/passwordController");
 const {getOrganizerProfile, getInfoBase, getOrganizerSubEv, getAboutOrg, editIntro, editAbout, editOrgLogo, deleteOrganizerProfile} = require("../controllers/organizerController");
 const upload = require('../middlewares/upload'); // Importing multer setup
 const {getEventDetails, getOrganizerEvents, deleteEvent, getEvents} = require("../controllers/eventController");
@@ -15,6 +15,12 @@ router.post('/signup', upload.single('verificationDoc'), signup);
 router.get('/verify-email', verifyEmail);
 router.post('/login', login);
 router.post('/logout', verifyToken, verifyOrganizer, logout);
+
+// Organizer password reset routes
+router.post('/sendotp', sendOtp);
+router.post('/verify-otp', verifyOtp);
+router.post('/resetpassword', resetPassword);
+router.post('/resendotp', resendOtp);
 
 //Change password 
 router.put('/changepassword',verifyToken, verifyOrganizer, changePassword);

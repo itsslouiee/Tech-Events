@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./NewPassword.css";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { API_BASE_URL } from "../../api/config";
 
 export default function NewPassword() {
@@ -8,6 +8,9 @@ export default function NewPassword() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
   const navigate = useNavigate();
+  const location = useLocation();
+  const isAdmin = location.state?.isAdmin;
+  const isOrganizer = location.state?.isOrganizer;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -24,20 +27,24 @@ export default function NewPassword() {
     }
 
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/auth/resetPassword`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            newPassword,
-            confirmNewPassword: confirmPassword,
-          }),
-          credentials: "include",
-        }
-      );
+      let endpoint;
+      if (isAdmin) {
+        endpoint = `${API_BASE_URL}/admin/resetpassword`;
+      } else {
+        endpoint = `${API_BASE_URL}/organizer/resetpassword`;
+      }
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          newPassword,
+          confirmNewPassword: confirmPassword,
+        }),
+        credentials: "include",
+      });
 
       const contentType = response.headers.get("content-type");
       if (!contentType || !contentType.includes("application/json")) {
@@ -51,11 +58,12 @@ export default function NewPassword() {
         throw new Error(data.message || "Password reset failed");
       }
 
-      navigate("/login");
+      navigate(isAdmin ? "/admin/login" : "/login");
     } catch (error) {
       setError(error.message || "An error occurred during password reset");
     }
   };
+
   return (
     <div className="new-password-container">
       <div className="new-password-card">

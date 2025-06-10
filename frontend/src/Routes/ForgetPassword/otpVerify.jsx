@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./otpVerify.css";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { API_BASE_URL } from "../../api/config";
 
 export default function OtpVerify() {
@@ -13,6 +13,9 @@ export default function OtpVerify() {
   const [error, setError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const navigate = useNavigate();
+  const location = useLocation();
+  const isAdmin = location.state?.isAdmin;
+  const isOrganizer = location.state?.isOrganizer;
 
   const handleChange = (e, setter, nextField) => {
     const value = e.target.value;
@@ -37,7 +40,14 @@ export default function OtpVerify() {
     }
 
     try {
-      const response = await fetch(`${API_BASE_URL}/auth/verify-otp`, {
+      let endpoint;
+      if (isAdmin) {
+        endpoint = `${API_BASE_URL}/admin/verify-otp`;
+      } else {
+        endpoint = `${API_BASE_URL}/organizer/verify-otp`;
+      }
+
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ otp }),
@@ -48,7 +58,7 @@ export default function OtpVerify() {
 
       if (!response.ok) throw new Error(data.message || "Verification failed");
 
-      navigate("/newpassword");
+      navigate("/newpassword", { state: { isAdmin, isOrganizer } });
     } catch (error) {
       setError(error.message);
     }
@@ -59,7 +69,14 @@ export default function OtpVerify() {
     setSuccessMessage("");
 
     try {
-      const response = await fetch(`${API_BASE_URL}/auth/resendotp`, {
+      let endpoint;
+      if (isAdmin) {
+        endpoint = `${API_BASE_URL}/admin/resendotp`;
+      } else {
+        endpoint = `${API_BASE_URL}/organizer/resendotp`;
+      }
+
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const { verifyToken, verifyAdmin } = require("../middlewares/auth");
-const { changePassword } = require("../controllers/passwordController");
+const { sendOtp, verifyOtp, resetPassword, resendOtp,changePassword } = require("../controllers/passwordController");
 const { login, logout } = require("../controllers/adminAuthController");
 const {
   approveRegistration,
@@ -24,6 +24,13 @@ const {
 
 //admin auth routes
 router.post("/login", login);
+
+// Admin password reset routes
+router.post("/sendotp", sendOtp);
+router.post("/verify-otp", verifyOtp);
+router.post("/resetpassword", resetPassword);
+router.post("/resendotp", resendOtp);
+
 router.post("/logout", verifyToken, verifyAdmin, logout);
 
 //approve/reject registration routes

@@ -1,12 +1,15 @@
 import React, { useState } from "react";
 import "./forgotpassword.css";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { API_BASE_URL } from "../../api/config";
 
 export default function ForgetPassword() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const navigate = useNavigate();
+  const location = useLocation();
+  const isAdmin = location.pathname.includes('admin');
+  const isOrganizer = !isAdmin; // Default to organizer if not admin
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -18,7 +21,14 @@ export default function ForgetPassword() {
     }
 
     try {
-      const response = await fetch(`${API_BASE_URL}/auth/sendotp`, {
+      let endpoint;
+      if (isAdmin) {
+        endpoint = `${API_BASE_URL}/admin/sendotp`;
+      } else {
+        endpoint = `${API_BASE_URL}/organizer/sendotp`;
+      }
+
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -32,7 +42,9 @@ export default function ForgetPassword() {
       if (!response.ok) {
         throw new Error(data.message || "Failed to send OTP");
       }
-      navigate("/otpverify", { state: { email } });
+      
+      // Pass user type to OTP verify page
+      navigate("/otpverify", { state: { email, isAdmin, isOrganizer } });
     } catch (error) {
       setError(error.message);
     }
@@ -68,7 +80,7 @@ export default function ForgetPassword() {
         </form>
 
         <div className="back-link">
-          <a href="/login">Back to Login</a>
+          <a href={isAdmin ? "/admin/login" : "/login"}>Back to Login</a>
         </div>
       </div>
     </div>
